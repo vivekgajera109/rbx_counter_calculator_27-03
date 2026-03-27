@@ -51,76 +51,93 @@ class ProfessionalCard extends StatelessWidget {
           });
         }
       },
-      child: Material(
-        elevation: 6,
-        borderRadius: BorderRadius.circular(20),
-        shadowColor: AppColors.primary.withOpacity(0.3),
-        child: Container(
-          width: isFullWidth ? double.infinity : null,
-          padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [AppColors.primary, AppColors.secondary],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(20),
+      child: Container(
+        width: isFullWidth ? double.infinity : null,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.surface.withOpacity(0.7),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+            color: AppColors.neonBlue.withOpacity(0.12),
+            width: 1,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 47,
-                    height: 47,
-                    decoration: BoxDecoration(
-                      color: AppColors.white.withOpacity(0.2),
-                      // shape: BoxShape.circle,
-                      borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.neonBlue.withOpacity(0.06),
+              blurRadius: 20,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        AppColors.neonBlue.withOpacity(0.15),
+                        AppColors.neonPurple.withOpacity(0.1),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
                     ),
-                    padding: const EdgeInsets.all(8),
-                    child: SvgPicture.asset(
-                      icon,
-                      color: AppColors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                      color: AppColors.neonBlue.withOpacity(0.2),
                     ),
                   ),
-                  if (showAdsTag)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 6, vertical: 3),
-                      decoration: BoxDecoration(
-                        color: AppColors.white.withOpacity(0.3),
-                        borderRadius: BorderRadius.circular(8),
+                  padding: const EdgeInsets.all(10),
+                  child: SvgPicture.asset(
+                    icon,
+                    color: AppColors.neonBlue,
+                  ),
+                ),
+                if (showAdsTag)
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: AppColors.neonPurple.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: AppColors.neonPurple.withOpacity(0.3),
                       ),
-                      child: Text('Ad',
-                          style: AppTextStyle.normalRegular12
-                              .copyWith(color: AppColors.white)),
                     ),
-                ],
-              ),
-              height10,
-              Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: AppColors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-              ),
-              height05,
-              Text(
-                subtitle,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.white.withOpacity(0.9),
-                    ),
-              ),
-            ],
-          ),
+                    child: Text('Ad',
+                        style: AppTextStyle.normalRegular12
+                            .copyWith(color: AppColors.neonPurple)),
+                  ),
+              ],
+            ),
+            height10,
+            Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: AppColors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+            height05,
+            Text(
+              subtitle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.subTextColor,
+                    fontSize: 11,
+                  ),
+            ),
+          ],
         ),
       ),
     );
@@ -139,76 +156,93 @@ class ProfessionalCalulatorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      elevation: 6,
-      borderRadius: BorderRadius.circular(20),
-      shadowColor: AppColors.primary.withOpacity(0.3),
-      child: Container(
-        width: isFullWidth ? double.infinity : null,
-        padding: const EdgeInsets.all(15),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [AppColors.primary, AppColors.secondary],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(20),
+    return Container(
+      width: isFullWidth ? double.infinity : null,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface.withOpacity(0.7),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppColors.neonPurple.withOpacity(0.12),
+          width: 1,
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 47,
-                  height: 47,
-                  decoration: BoxDecoration(
-                    color: AppColors.white.withOpacity(0.2),
-                    // shape: BoxShape.circle,
-                    borderRadius: BorderRadius.circular(15),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.neonPurple.withOpacity(0.06),
+            blurRadius: 20,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      AppColors.neonPurple.withOpacity(0.15),
+                      AppColors.neonBlue.withOpacity(0.1),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                   ),
-                  padding: const EdgeInsets.all(8),
-                  child: SvgPicture.asset(
-                    card.icon,
-                    color: AppColors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: AppColors.neonPurple.withOpacity(0.2),
                   ),
                 ),
-                if (card.isGame == true)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: AppColors.white.withOpacity(0.3),
-                      borderRadius: BorderRadius.circular(8),
+                padding: const EdgeInsets.all(10),
+                child: SvgPicture.asset(
+                  card.icon,
+                  color: AppColors.neonPurple,
+                ),
+              ),
+              if (card.isGame == true)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.neonPurple.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: AppColors.neonPurple.withOpacity(0.3),
                     ),
-                    child: Text('Ad',
-                        style: AppTextStyle.normalRegular12
-                            .copyWith(color: AppColors.white)),
                   ),
-              ],
-            ),
-            height10,
-            Text(
-              card.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppColors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  ),
-            ),
-            height05,
-            Text(
-              card.subtitle,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.white.withOpacity(0.9),
-                  ),
-            ),
-          ],
-        ),
+                  child: Text('Ad',
+                      style: AppTextStyle.normalRegular12
+                          .copyWith(color: AppColors.neonPurple)),
+                ),
+            ],
+          ),
+          height10,
+          Text(
+            card.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: AppColors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+          height05,
+          Text(
+            card.subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: AppColors.subTextColor,
+                  fontSize: 11,
+                ),
+          ),
+        ],
       ),
     );
   }
@@ -220,7 +254,7 @@ Future<void> openLink(String url) async {
   try {
     if (!await launchUrl(
       uri,
-      mode: LaunchMode.externalApplication, // open in external browser
+      mode: LaunchMode.externalApplication,
     )) {
       throw Exception("Could not launch $url");
     }

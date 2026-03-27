@@ -1,0 +1,2 @@
+D:/Link App/rbx_counter_calculator_27-03/android/app/.cxx/Debug/6y215e6u/x86/CMakeFiles/edit_cache.dir
+D:/Link App/rbx_counter_calculator_27-03/android/app/.cxx/Debug/6y215e6u/x86/CMakeFiles/rebuild_cache.dir

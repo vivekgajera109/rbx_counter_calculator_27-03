@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -6,6 +8,7 @@ import 'package:rbx_counter/Provider/calculator_provider.dart';
 import 'package:rbx_counter/common/Ads/ads_card.dart';
 import 'package:rbx_counter/common/common_app_bar/common_app_bar.dart';
 import 'package:rbx_counter/common/common_button/common_button.dart';
+import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 
 class CalculatorScreen extends StatefulWidget {
@@ -27,9 +30,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
     return Scaffold(
       bottomNavigationBar: NativeAdsScreen(),
-      // appBar: AppBar(
-      //   title: Text(widget.model.title),
-      // ),
       appBar: CommonAppBar(title: widget.model.title, showBackButton: true),
       body: SingleChildScrollView(
         child: Padding(
@@ -40,15 +40,19 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             children: [
               Text(
                 "Enter your ${widget.model.from}",
-                style: Theme.of(context).textTheme.bodyLarge,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                      color: AppColors.subTextColor,
+                    ),
               ),
               TextField(
                 controller: controller,
                 keyboardType: TextInputType.number,
+                style: const TextStyle(color: AppColors.white, fontSize: 16),
                 decoration: InputDecoration(
                   labelText: "Enter ${widget.model.from}",
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
+                  prefixIcon: Icon(
+                    Icons.calculate_outlined,
+                    color: AppColors.neonBlue.withOpacity(0.6),
                   ),
                 ),
               ),
@@ -60,27 +64,42 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   });
                 },
                 title: 'Convert to ${widget.model.to}',
-                // child: Text("Convert to ${widget.model.to}"),
               ),
               if (result != null)
                 Container(
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade200,
-                    border: Border.all(color: Colors.grey),
-                    borderRadius: BorderRadius.circular(10),
+                    color: AppColors.surface.withOpacity(0.7),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: AppColors.neonGreen.withOpacity(0.2),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.neonGreen.withOpacity(0.08),
+                        blurRadius: 20,
+                      ),
+                    ],
                   ),
-                  padding: const EdgeInsets.all(20),
-                  // margin: const EdgeInsets.only(top: 20),
+                  padding: const EdgeInsets.all(24),
                   child: Column(
-                    spacing: 10,
+                    spacing: 12,
                     children: [
                       Text(
-                        "Convert ${widget.model.to} Amount",
-                        style: Theme.of(context).textTheme.bodyLarge,
+                        "Converted ${widget.model.to} Amount",
+                        style:
+                            Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                  color: AppColors.subTextColor,
+                                ),
                       ),
                       Text(
                         "${result?.toDouble()} ${widget.model.to}",
-                        style: Theme.of(context).textTheme.headlineMedium,
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium
+                            ?.copyWith(
+                              color: AppColors.neonGreen,
+                              fontWeight: FontWeight.bold,
+                            ),
                       ),
                       CommonOutlineButton(
                         onTap: () async {
@@ -89,7 +108,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                                 (value) => log("Link opened"),
                               )
                               .catchError(
-                                (error) => log("Error opening link: $error"),
+                                (error) =>
+                                    log("Error opening link: $error"),
                               );
                           Future.delayed(const Duration(seconds: 1), () {
                             setState(() {
@@ -100,7 +120,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                           });
                         },
                         title: 'Done',
-                        // child: Text("Reset"),
                       ),
                     ],
                   ),

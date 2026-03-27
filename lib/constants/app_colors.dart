@@ -1,31 +1,53 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color white = Color(0xFFFFFFFF); // White
-  static const Color black = Color(0xFF000000); // Black
-  static const Color primary = Color(0xFF1E3A8A); // Navy Blue
-  static const Color secondary = Color(0xFF3B82F6); // Sky Blue
-  static const Color background = Color(0xFFE5E7EB); // Light Gray
-  // static const Color background = Color(0xFFE5E7EB); // Light Gray
-  static const Color buttonsColor = Color(0xFF10B981); // Emerald Green
-  static const Color textColor = Color(0xFF111827); // Charcoal
-  static const Color subTextColor = Color(0xFF6B7280); // Cool Gray
+  // Core Colors
+  static const Color white = Color(0xFFF8FAFC);
+  static const Color black = Color(0xFF000000);
+
+  // Dark Theme Backgrounds
+  static const Color background = Color(0xFF0F172A);
+  static const Color surface = Color(0xFF1E293B);
+  static const Color surfaceLight = Color(0xFF334155);
+
+  // Neon Accents
+  static const Color neonBlue = Color(0xFF00D4FF);
+  static const Color neonPurple = Color(0xFFA855F7);
+  static const Color neonGreen = Color(0xFF00FF88);
+  static const Color neonPink = Color(0xFFFF006E);
+  static const Color neonOrange = Color(0xFFFF9F43);
+
+  // Legacy name mappings (keep API compatibility)
+  static const Color primary = Color(0xFF00D4FF);
+  static const Color secondary = Color(0xFFA855F7);
+  static const Color buttonsColor = Color(0xFF00FF88);
+
+  // Text Colors
+  static const Color textColor = Color(0xFFF8FAFC);
+  static const Color subTextColor = Color(0xFF94A3B8);
+
+  // Gradients
+  static const List<Color> neonGradient = [neonBlue, neonPurple];
+  static const List<Color> greenGradient = [Color(0xFF00FF88), Color(0xFF00D4FF)];
+  static const List<Color> purpleGradient = [Color(0xFF8B5CF6), Color(0xFFEC4899)];
+  static const List<Color> surfaceGradient = [Color(0xFF1E293B), Color(0xFF0F172A)];
 }
 
 class AppTheme {
   static final ThemeData theme = ThemeData(
     useMaterial3: true,
     fontFamily: 'Inter',
+    brightness: Brightness.dark,
     scaffoldBackgroundColor: AppColors.background,
-    colorScheme: ColorScheme(
-      brightness: Brightness.light, // fixed mode
-      primary: AppColors.primary,
-      onPrimary: AppColors.white,
-      secondary: AppColors.secondary,
+    colorScheme: const ColorScheme(
+      brightness: Brightness.dark,
+      primary: AppColors.neonBlue,
+      onPrimary: AppColors.background,
+      secondary: AppColors.neonPurple,
       onSecondary: AppColors.white,
-      surface: AppColors.white,
+      surface: AppColors.surface,
       onSurface: AppColors.textColor,
-      error: Colors.red,
+      error: Color(0xFFFF4D6A),
       onError: AppColors.white,
     ),
     textTheme: const TextTheme(
@@ -95,7 +117,7 @@ class AppTheme {
       ),
     ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.primary,
+      backgroundColor: Colors.transparent,
       elevation: 0,
       centerTitle: true,
       titleTextStyle: TextStyle(
@@ -107,21 +129,52 @@ class AppTheme {
       iconTheme: IconThemeData(color: AppColors.white),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: AppColors.primary,
-      foregroundColor: AppColors.white,
+      backgroundColor: AppColors.neonBlue,
+      foregroundColor: AppColors.background,
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+        backgroundColor: AppColors.neonBlue,
+        foregroundColor: AppColors.background,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(16)),
         ),
         textStyle: const TextStyle(
           fontFamily: 'Inter',
           fontWeight: FontWeight.w600,
           fontSize: 16,
         ),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.surface,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: AppColors.surfaceLight),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: AppColors.surfaceLight),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: const BorderSide(color: AppColors.neonBlue, width: 1.5),
+      ),
+      labelStyle: const TextStyle(color: AppColors.subTextColor),
+      hintStyle: const TextStyle(color: AppColors.subTextColor),
+    ),
+    cardTheme: CardThemeData(
+      color: AppColors.surface,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(24),
       ),
     ),
   );

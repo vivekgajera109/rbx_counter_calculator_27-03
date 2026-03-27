@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -15,37 +17,12 @@ import 'package:rbx_counter/helper/remote_config_service.dart';
 class SpinWheelScreen extends StatelessWidget {
   const SpinWheelScreen({super.key});
 
-  // void _showResultDialog(BuildContext context, String result) {
-  //   showDialog(
-  //     context: context,
-  //     builder: (_) => AlertDialog(
-  //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-  //       title: const Text(
-  //         '🎉 Congratulations!',
-  //         style:
-  //             TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
-  //       ),
-  //       content: Text(
-  //         'You won: $result',
-  //         style: const TextStyle(color: AppColors.textColor),
-  //       ),
-  //       actions: [
-  //         TextButton(
-  //           onPressed: () => Navigator.pop(context),
-  //           child:
-  //               const Text("OK", style: TextStyle(color: AppColors.secondary)),
-  //         )
-  //       ],
-  //     ),
-  //   );
-  // }
-
   void _showResultDialog(BuildContext context, String result) {
     final provider = Provider.of<SpinWheelProvider>(context, listen: false);
 
     CommonDialog.show(
       context,
-      success: result != "0", // true if non-zero
+      success: result != "0",
       title: result != "0" ? "🎉 Congratulations!" : "😢 Try Again",
       message: result != "0"
           ? "You won $result RBX!\nTotal RBX: ${provider.reward}"
@@ -70,106 +47,134 @@ class SpinWheelScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<SpinWheelProvider>();
 
+    // Alternating neon colors for wheel segments
+    final List<Color> segmentColors = [
+      AppColors.neonBlue,
+      AppColors.neonPurple,
+      const Color(0xFF6366F1),
+      const Color(0xFF0EA5E9),
+    ];
+
     return Scaffold(
       bottomNavigationBar: BanerAdsScreen(),
       appBar: CommonAppBar(title: "Spin & Wheel", showBackButton: true),
       body: ListView(
-        physics: BouncingScrollPhysics(),
-        // mainAxisAlignment: MainAxisAlignment.center,
+        physics: const BouncingScrollPhysics(),
         children: [
           height10,
-          CommonOutlineButton(
-            radius: 0,
-            title: "RBX Reward: ${provider.reward}",
-            width: double.infinity,
-            onTap: null,
+          // Reward display card
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 15),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              decoration: BoxDecoration(
+                color: AppColors.surface.withOpacity(0.7),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: AppColors.neonGreen.withOpacity(0.15),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.monetization_on_rounded,
+                      color: AppColors.neonGreen, size: 22),
+                  const SizedBox(width: 8),
+                  Text(
+                    "RBX Reward: ${provider.reward}",
+                    style: const TextStyle(
+                      color: AppColors.neonGreen,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
           height20,
-
           height20,
-          SizedBox(
-            height: 300,
-            child: FortuneWheel(
-              onAnimationEnd: () {
-                _showResultDialog(
-                    context, provider.items[provider.selected].toString());
-              },
-              selected: provider.selectedStream, // stream from provider
-              animateFirst: false,
-              duration: const Duration(seconds: 4),
-
-              hapticImpact: HapticImpact.medium,
-              physics: CircularPanPhysics(
-                duration: const Duration(seconds: 4),
-                curve: Curves.decelerate,
-              ),
-              styleStrategy: UniformStyleStrategy(
-                  borderColor: AppColors.white // border color
-                  ,
-                  borderWidth: 3 // border width
-                  ),
-              items: [
-                for (var item in provider.items)
-                  FortuneItem(
-                    child: Text(
-                      item.toString(),
-                      style: const TextStyle(
-                        fontSize: 16,
-                        color: AppColors.white,
-                      ),
-                    ),
-                    style: FortuneItemStyle(
-                      color: provider.items.indexOf(item) % 2 == 0
-                          ? AppColors.primary
-                          : AppColors.secondary, // alternate colors
-                      borderColor: AppColors.white,
-                      borderWidth: 3,
-                    ),
-                  ),
-              ],
-              indicators: const <FortuneIndicator>[
-                FortuneIndicator(
-                  alignment: Alignment.topCenter,
-                  child: TriangleIndicator(color: AppColors.buttonsColor),
+          // Wheel with glow
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 25),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.neonBlue.withOpacity(0.15),
+                  blurRadius: 40,
+                  spreadRadius: 5,
+                ),
+                BoxShadow(
+                  color: AppColors.neonPurple.withOpacity(0.1),
+                  blurRadius: 60,
+                  spreadRadius: 10,
                 ),
               ],
+            ),
+            child: SizedBox(
+              height: 300,
+              child: FortuneWheel(
+                onAnimationEnd: () {
+                  _showResultDialog(
+                      context, provider.items[provider.selected].toString());
+                },
+                selected: provider.selectedStream,
+                animateFirst: false,
+                duration: const Duration(seconds: 4),
+                hapticImpact: HapticImpact.medium,
+                physics: CircularPanPhysics(
+                  duration: const Duration(seconds: 4),
+                  curve: Curves.decelerate,
+                ),
+                styleStrategy: UniformStyleStrategy(
+                  borderColor: AppColors.surface,
+                  borderWidth: 2,
+                ),
+                items: [
+                  for (var i = 0; i < provider.items.length; i++)
+                    FortuneItem(
+                      child: Text(
+                        provider.items[i].toString(),
+                        style: const TextStyle(
+                          fontSize: 16,
+                          color: AppColors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      style: FortuneItemStyle(
+                        color: segmentColors[i % segmentColors.length],
+                        borderColor: AppColors.surface,
+                        borderWidth: 2,
+                      ),
+                    ),
+                ],
+                indicators: <FortuneIndicator>[
+                  FortuneIndicator(
+                    alignment: Alignment.topCenter,
+                    child: TriangleIndicator(
+                      color: AppColors.neonGreen,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 40),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15.0),
             child: provider.isSpinning
-                ? Column(
+                ? const Column(
                     children: [
-                      const CircularProgressIndicator(color: AppColors.primary),
+                      CircularProgressIndicator(color: AppColors.neonBlue),
                     ],
                   )
                 : CommonOutlineButton(
-                    title: "Spin Now",
+                    title: "🎡 Spin Now",
                     onTap:
                         provider.isSpinning ? null : () => provider.spinWheel(),
                   ),
           ),
-          // ElevatedButton(
-          //   style: ElevatedButton.styleFrom(
-          //     backgroundColor: AppColors.buttonsColor,
-          //     shape: RoundedRectangleBorder(
-          //       borderRadius: BorderRadius.circular(12),
-          //     ),
-          //     padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
-          //   ),
-          //   onPressed: provider.isSpinning ? null : () => provider.spinWheel(),
-          //   child: provider.isSpinning
-          //       ? const CircularProgressIndicator(color: AppColors.white)
-          //       : const Text(
-          //           '🎡 Spin Now',
-          //           style: TextStyle(
-          //             fontSize: 18,
-          //             fontWeight: FontWeight.bold,
-          //             color: AppColors.white,
-          //           ),
-          //         ),
-          // ),
         ],
       ),
     );

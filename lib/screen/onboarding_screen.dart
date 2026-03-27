@@ -15,21 +15,27 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<OnboardingProvider>(
       builder: (context, onboardingProvider, child) {
+        // Dark gradient color sets for each page
+        final List<List<Color>> pageGradients = [
+          [const Color(0xFF0F172A), const Color(0xFF1E3A5F)],
+          [const Color(0xFF1A1040), const Color(0xFF2D1B69)],
+          [const Color(0xFF0F2027), const Color(0xFF203A43)],
+        ];
+
         return Scaffold(
           body: Stack(
             children: [
               LiquidSwipe(
-                pages: onboardingProvider.pages.map((page) {
-                  print(onboardingProvider.currentPage);
+                pages: onboardingProvider.pages.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final page = entry.value;
+                  final gradientColors = pageGradients[
+                      index.clamp(0, pageGradients.length - 1)];
+
                   return Container(
-                    // color: page.bgColor,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: onboardingProvider.currentPage == 0
-                            ? [Color(0xFF1E3A8A), Color(0xFF2563EB)]
-                            : onboardingProvider.currentPage == 1
-                                ? [Color(0xFF3B82F6), Color(0xFF88BEFF)]
-                                : [Color(0xFFF59E0B), Color(0xFFFFE29A)],
+                        colors: gradientColors,
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -65,9 +71,9 @@ class OnboardingScreen extends StatelessWidget {
                           child: Text(
                             page.subtitle,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
-                              color: AppColors.white,
+                              color: AppColors.white.withOpacity(0.7),
                               height: 1.5,
                             ),
                           ),
@@ -85,7 +91,32 @@ class OnboardingScreen extends StatelessWidget {
                 slideIconWidget: onboardingProvider.currentPage ==
                         onboardingProvider.pages.length - 1
                     ? null
-                    : const Icon(Icons.arrow_back_ios, color: AppColors.white),
+                    : const Icon(Icons.arrow_back_ios,
+                        color: AppColors.white),
+              ),
+              // Page indicators
+              Positioned(
+                bottom: 100,
+                left: 0,
+                right: 0,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    onboardingProvider.pages.length,
+                    (index) => AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      width: onboardingProvider.currentPage == index ? 28 : 8,
+                      height: 8,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: onboardingProvider.currentPage == index
+                            ? AppColors.neonBlue
+                            : AppColors.white.withOpacity(0.3),
+                      ),
+                    ),
+                  ),
+                ),
               ),
               Positioned(
                 bottom: 40,
@@ -100,13 +131,16 @@ class OnboardingScreen extends StatelessWidget {
                         pushAndRemoveUntilWithAnimation(
                             context, const HomeScreen());
                       },
-                      child: const Text(
+                      child: Text(
                         "Skip",
-                        style: TextStyle(color: AppColors.white, fontSize: 16),
+                        style: TextStyle(
+                          color: AppColors.white.withOpacity(0.6),
+                          fontSize: 16,
+                        ),
                       ),
                     ),
-                    ElevatedButton(
-                      onPressed: () async {
+                    GestureDetector(
+                      onTap: () async {
                         if (onboardingProvider.currentPage ==
                             onboardingProvider.pages.length - 1) {
                           await onboardingProvider.completeOnboarding();
@@ -119,23 +153,32 @@ class OnboardingScreen extends StatelessWidget {
                           );
                         }
                       },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                      child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 25, vertical: 12),
-                      ),
-                      child: Text(
-                        onboardingProvider.currentPage ==
-                                onboardingProvider.pages.length - 1
-                            ? "Done"
-                            : "Next",
-                        style: TextStyle(
-                          color: onboardingProvider
-                              .pages[onboardingProvider.currentPage].bgColor,
-                          fontWeight: FontWeight.bold,
+                            horizontal: 28, vertical: 14),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: AppColors.neonGradient,
+                          ),
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.neonBlue.withOpacity(0.3),
+                              blurRadius: 15,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          onboardingProvider.currentPage ==
+                                  onboardingProvider.pages.length - 1
+                              ? "Get Started"
+                              : "Next",
+                          style: const TextStyle(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
                         ),
                       ),
                     ),

@@ -23,7 +23,7 @@ class CommonButton extends StatelessWidget {
     this.onPressed,
     this.backgroundColor,
     this.textColor,
-    this.borderRadius = 10,
+    this.borderRadius = 16,
     this.style,
     this.margin,
     this.boxShadow = true,
@@ -32,29 +32,27 @@ class CommonButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDisabled = onPressed == null;
-    final baseColor = backgroundColor ?? AppColors.white;
 
     return GestureDetector(
       onTap: onPressed,
       child: Container(
         margin: margin ?? const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadius!),
-          color: isDisabled ? baseColor.withOpacity(0.5) : baseColor,
+          color: backgroundColor ?? AppColors.surface,
           border: Border.all(
             color: isDisabled
-                ? AppColors.primary.withOpacity(0.5)
-                : AppColors.primary,
-            width: 1.2,
+                ? AppColors.neonBlue.withOpacity(0.2)
+                : AppColors.neonBlue.withOpacity(0.4),
+            width: 1,
           ),
           boxShadow: boxShadow && !isDisabled
               ? [
                   BoxShadow(
-                    color: AppColors.black.withOpacity(0.4),
-                    spreadRadius: -2,
-                    blurRadius: 8,
-                    offset: const Offset(1, 3),
+                    color: AppColors.neonBlue.withOpacity(0.15),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
                   ),
                 ]
               : [],
@@ -65,14 +63,14 @@ class CommonButton extends StatelessWidget {
             style: style?.copyWith(
                   fontFamily: "Inter",
                   color: isDisabled
-                      ? (textColor ?? AppColors.primary.withOpacity(0.5))
-                      : textColor ?? AppColors.primary,
+                      ? (textColor ?? AppColors.neonBlue.withOpacity(0.5))
+                      : textColor ?? AppColors.neonBlue,
                 ) ??
                 AppTextStyle.bold20.copyWith(
                   fontFamily: "Inter",
                   color: isDisabled
-                      ? (textColor ?? AppColors.primary.withOpacity(0.5))
-                      : textColor ?? AppColors.primary,
+                      ? (textColor ?? AppColors.neonBlue.withOpacity(0.5))
+                      : textColor ?? AppColors.neonBlue,
                 ),
           ),
         ),
@@ -110,6 +108,8 @@ class CommonOutlineButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool hasBorderOverride = borderColor != null && borderColor != Colors.transparent;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -118,13 +118,26 @@ class CommonOutlineButton extends StatelessWidget {
         alignment: Alignment.center,
         margin: const EdgeInsets.symmetric(vertical: 5),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [AppColors.primary, AppColors.secondary],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+          gradient: hasBorderOverride
+              ? null
+              : LinearGradient(
+                  colors: AppColors.neonGradient,
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+          color: hasBorderOverride ? AppColors.surface : null,
+          border: Border.all(
+            color: borderColor ?? AppColors.neonBlue.withOpacity(0.3),
+            width: hasBorderOverride ? 2 : 0.5,
           ),
-          border: Border.all(color: borderColor ?? AppColors.primary),
-          borderRadius: BorderRadius.circular(radius ?? 15),
+          borderRadius: BorderRadius.circular(radius ?? 16),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.neonBlue.withOpacity(0.12),
+              blurRadius: 15,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: child ??
             Text(
@@ -180,15 +193,17 @@ class CommonOutlineIconButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 8),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: color ?? AppColors.white,
-          border: Border.all(color: borderColor ?? AppColors.primary),
-          borderRadius: BorderRadius.circular(5),
+          color: color ?? AppColors.surface,
+          border: Border.all(
+            color: borderColor ?? AppColors.neonBlue.withOpacity(0.3),
+          ),
+          borderRadius: BorderRadius.circular(12),
           boxShadow: boxShadow
               ? [
                   BoxShadow(
-                    color: AppColors.black.withOpacity(0.5),
-                    blurRadius: 5,
-                    offset: const Offset(1, 3),
+                    color: AppColors.neonBlue.withOpacity(0.15),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
                   )
                 ]
               : [],
@@ -196,20 +211,17 @@ class CommonOutlineIconButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              color: textColor ?? AppColors.primary,
-            ),
+            Icon(icon, color: textColor ?? AppColors.neonBlue),
             width05,
             Text(
               title,
               style: style?.copyWith(
                     fontFamily: "Inter",
-                    color: textColor ?? AppColors.primary,
+                    color: textColor ?? AppColors.neonBlue,
                   ) ??
                   AppTextStyle.normalRegular15.copyWith(
                     fontFamily: "Inter",
-                    color: textColor ?? AppColors.primary,
+                    color: textColor ?? AppColors.neonBlue,
                   ),
             ),
           ],
@@ -232,8 +244,10 @@ class LocationButton extends StatelessWidget {
         height: 37,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
-          color: AppColors.primary,
-          borderRadius: BorderRadius.circular(5),
+          gradient: LinearGradient(
+            colors: AppColors.neonGradient,
+          ),
+          borderRadius: BorderRadius.circular(12),
         ),
         alignment: Alignment.center,
         child: const Icon(

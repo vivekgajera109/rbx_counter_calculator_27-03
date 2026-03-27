@@ -11,7 +11,7 @@ class CommonDialog {
     required String title,
     required String message,
     required String buttonText,
-    String? lottieAsset, // optional Lottie file
+    String? lottieAsset,
     VoidCallback? onButtonPressed,
   }) {
     showDialog(
@@ -19,38 +19,36 @@ class CommonDialog {
       barrierDismissible: false,
       builder: (context) {
         return Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.transparent,
           child: Container(
             decoration: BoxDecoration(
-              gradient: success
-                  ? LinearGradient(
-                      colors: [AppColors.primary, AppColors.secondary],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    )
-                  : LinearGradient(
-                      colors: [AppColors.white, AppColors.white],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-              borderRadius: BorderRadius.circular(20),
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: success
+                    ? AppColors.neonGreen.withOpacity(0.2)
+                    : AppColors.neonPink.withOpacity(0.2),
+                width: 1,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black26,
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
+                  color: success
+                      ? AppColors.neonGreen.withOpacity(0.1)
+                      : AppColors.neonPink.withOpacity(0.1),
+                  blurRadius: 30,
+                  spreadRadius: 0,
                 ),
               ],
             ),
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (lottieAsset != null && success)
                   Lottie.asset(
                     lottieAsset,
-                    width: 150,
-                    height: 150,
+                    width: 140,
+                    height: 140,
                     repeat: true,
                   ),
                 const SizedBox(height: 16),
@@ -58,7 +56,7 @@ class CommonDialog {
                   title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: success ? AppColors.white : AppColors.primary,
+                    color: success ? AppColors.neonGreen : AppColors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
@@ -68,35 +66,51 @@ class CommonDialog {
                   message,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: success
-                        ? AppColors.white.withOpacity(0.9)
-                        : AppColors.secondary,
-                    fontSize: 16,
+                    color: AppColors.subTextColor,
+                    fontSize: 15,
+                    height: 1.5,
                   ),
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: onButtonPressed ??
+                  child: GestureDetector(
+                    onTap: onButtonPressed ??
                         () {
                           Navigator.pop(context);
                         },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: success
-                          ? AppColors.buttonsColor
-                          : AppColors.subTextColor,
+                    child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: success
+                              ? AppColors.greenGradient
+                              : [AppColors.surfaceLight, AppColors.surface],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: success
+                            ? [
+                                BoxShadow(
+                                  color:
+                                      AppColors.neonGreen.withOpacity(0.25),
+                                  blurRadius: 15,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ]
+                            : [],
                       ),
-                    ),
-                    child: Text(
-                      buttonText,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.white,
+                      alignment: Alignment.center,
+                      child: Text(
+                        buttonText,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: success
+                              ? AppColors.background
+                              : AppColors.white,
+                        ),
                       ),
                     ),
                   ),

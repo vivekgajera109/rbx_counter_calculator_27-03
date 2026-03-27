@@ -26,11 +26,12 @@ class TipsAndTricksScreen extends StatelessWidget {
           final tips = context.watch<TipsProvider>().tips;
           return Scaffold(
             bottomNavigationBar: BanerAdsScreen(),
-            appBar: CommonAppBar(title: "Tips & Tricks", showBackButton: true),
+            appBar:
+                CommonAppBar(title: "Tips & Tricks", showBackButton: true),
             body: ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: tips.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, __) => const SizedBox(height: 10),
               itemBuilder: (context, index) {
                 final TipsModel item = tips[index];
                 return GestureDetector(
@@ -65,34 +66,40 @@ class TipsAndTricksScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 14),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [AppColors.primary, AppColors.secondary],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                      color: AppColors.surface.withOpacity(0.7),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: AppColors.neonBlue.withOpacity(0.1),
                       ),
-                      border: Border.all(color: AppColors.primary),
-                      borderRadius: BorderRadius.circular(15),
                     ),
                     child: Row(
                       children: [
                         Container(
-                          width: 47,
-                          height: 47,
+                          width: 44,
+                          height: 44,
                           decoration: BoxDecoration(
-                            color: AppColors.white.withOpacity(0.2),
-                            // shape: BoxShape.circle,
-                            borderRadius: BorderRadius.circular(15),
+                            gradient: LinearGradient(
+                              colors: [
+                                AppColors.neonBlue.withOpacity(0.15),
+                                AppColors.neonPurple.withOpacity(0.1),
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(13),
+                            border: Border.all(
+                              color: AppColors.neonBlue.withOpacity(0.2),
+                            ),
                           ),
                           padding: const EdgeInsets.all(8),
                           child: SvgPicture.asset(
-                            item.isAd ? AppIcons.playGame : AppIcons.tipsTricks,
-                            color: AppColors
-                                .white, //item.isAd ? AppColors.secondary : AppColors.primary,
-                            width: 28,
-                            height: 28,
+                            item.isAd
+                                ? AppIcons.playGame
+                                : AppIcons.tipsTricks,
+                            color: AppColors.neonBlue,
+                            width: 24,
+                            height: 24,
                           ),
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 14),
                         Expanded(
                           child: Text(
                             item.title,
@@ -102,20 +109,32 @@ class TipsAndTricksScreen extends StatelessWidget {
                                 ?.copyWith(
                                   color: AppColors.white,
                                   fontWeight: FontWeight.w600,
+                                  fontSize: 15,
                                 ),
                           ),
                         ),
                         if (item.isAd)
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 3),
+                                horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppColors.white.withOpacity(0.3),
+                              color: AppColors.neonPurple.withOpacity(0.15),
                               borderRadius: BorderRadius.circular(8),
+                              border: Border.all(
+                                color:
+                                    AppColors.neonPurple.withOpacity(0.25),
+                              ),
                             ),
                             child: Text('Ad',
                                 style: AppTextStyle.normalRegular12
-                                    .copyWith(color: AppColors.white)),
+                                    .copyWith(
+                                        color: AppColors.neonPurple)),
+                          )
+                        else
+                          Icon(
+                            Icons.chevron_right_rounded,
+                            color: AppColors.subTextColor,
+                            size: 22,
                           ),
                       ],
                     ),

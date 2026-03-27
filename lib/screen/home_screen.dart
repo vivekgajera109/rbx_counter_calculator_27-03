@@ -5,7 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:rbx_counter/common/Ads/ads_card.dart';
 import 'package:rbx_counter/common/common_app_bar/common_app_bar.dart';
-import 'package:rbx_counter/common/common_button/common_button.dart';
+import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/constants/app_icons.dart';
 import 'package:rbx_counter/constants/static_decoration.dart';
 import 'package:rbx_counter/helper/navigation_helper/navigation_helper.dart';
@@ -42,22 +42,31 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(title: const Text('Home')),
-      // bottomNavigationBar: AdsScreen(),
       appBar: CommonAppBar(
-        title: "RBX Calculator",
+        title: "RBX Counter",
         actions: [
           GestureDetector(
             onTap: () async {
               await checkAdsAndOpenUrl(context);
-
               navigateWithAnimation(context, const SettingScreen());
             },
-            child: SvgPicture.asset(
-              AppIcons.settings,
-              color: Colors.white,
-              height: 24,
-              width: 24,
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppColors.neonBlue.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: AppColors.neonBlue.withOpacity(0.2),
+                ),
+              ),
+              padding: const EdgeInsets.all(8),
+              child: SvgPicture.asset(
+                AppIcons.settings,
+                color: AppColors.neonBlue,
+                height: 22,
+                width: 22,
+              ),
             ),
           ),
         ],
@@ -71,26 +80,127 @@ class _HomeScreenState extends State<HomeScreen> {
               _loadReward();
               return Column(
                 children: [
-                  height10,
-                  CommonOutlineButton(
-                    radius: 0,
-                    title: "RBX Reward: $totalReward",
-                    width: double.infinity,
-                    onTap: null,
+                  // ===== LARGE ROBUX COUNTER CARD =====
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(15, 15, 15, 5),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            AppColors.neonGreen.withOpacity(0.12),
+                            AppColors.neonBlue.withOpacity(0.08),
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: AppColors.neonGreen.withOpacity(0.2),
+                          width: 1,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.neonGreen.withOpacity(0.08),
+                            blurRadius: 30,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 56,
+                            height: 56,
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: AppColors.greenGradient,
+                              ),
+                              borderRadius: BorderRadius.circular(16),
+                              boxShadow: [
+                                BoxShadow(
+                                  color:
+                                      AppColors.neonGreen.withOpacity(0.3),
+                                  blurRadius: 12,
+                                ),
+                              ],
+                            ),
+                            child: const Icon(
+                              Icons.monetization_on_rounded,
+                              color: AppColors.background,
+                              size: 30,
+                            ),
+                          ),
+                          width15,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Total RBX Reward",
+                                  style: TextStyle(
+                                    color: AppColors.subTextColor,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                height05,
+                                Text(
+                                  "$totalReward RBX",
+                                  style: const TextStyle(
+                                    color: AppColors.neonGreen,
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: AppColors.neonGreen.withOpacity(0.15),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.trending_up_rounded,
+                                  color: AppColors.neonGreen,
+                                  size: 16,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  "Active",
+                                  style: TextStyle(
+                                    color: AppColors.neonGreen,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
+                  // ===== FEATURE GRID =====
                   Expanded(
                     child: ListView.builder(
                       padding: const EdgeInsets.all(15),
                       itemCount: totalSections,
                       itemBuilder: (context, sectionIndex) {
-                        // Get the items for this section
                         final startIndex = sectionIndex * 5;
                         final endIndex =
                             (startIndex + 5).clamp(0, homeItems.length);
                         final sectionItems =
                             homeItems.sublist(startIndex, endIndex);
 
-                        // First item is full-width
                         final fullWidthItem =
                             sectionItems.isNotEmpty ? sectionItems[0] : null;
                         final gridItems = sectionItems.length > 1
@@ -109,15 +219,14 @@ class _HomeScreenState extends State<HomeScreen> {
                                 isFullWidth: true,
                               ),
                               height10,
-
-                              /// 🔹 Ad show karo FullWidth item pachhi
                               const NativeAdsScreen(),
                               height10,
                             ],
                             if (gridItems.isNotEmpty)
                               GridView.builder(
                                 shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
+                                physics:
+                                    const NeverScrollableScrollPhysics(),
                                 itemCount: gridItems.length,
                                 gridDelegate:
                                     const SliverGridDelegateWithFixedCrossAxisCount(

@@ -23,7 +23,6 @@ class AllCalculatorScren extends StatelessWidget {
         builder: (context, calculatorProvider, child) {
           final calculators = calculatorProvider.calculators;
 
-          // Break calculators into chunks of 4 items
           final chunks = <List<CalculatorModel>>[];
           for (var i = 0; i < calculators.length; i += 4) {
             final end =
@@ -33,17 +32,15 @@ class AllCalculatorScren extends StatelessWidget {
 
           return ListView.builder(
             padding: const EdgeInsets.all(12),
-            itemCount: chunks.length * 2 - 1, // 4 items + 1 ad
+            itemCount: chunks.length * 2 - 1,
             itemBuilder: (context, index) {
               if (index.isOdd) {
-                // 🔹 Show Ad after every 4 items
                 return const Padding(
                   padding: EdgeInsets.symmetric(vertical: 10),
                   child: NativeAdsScreen(),
                 );
               }
 
-              // 🔹 Show Grid of 4 calculators
               final chunkIndex = index ~/ 2;
               final chunk = chunks[chunkIndex];
 
@@ -55,7 +52,7 @@ class AllCalculatorScren extends StatelessWidget {
                   crossAxisCount: 2,
                   mainAxisSpacing: 10,
                   crossAxisSpacing: 10,
-                  childAspectRatio: 1 / 1, // ✅ fix same size
+                  childAspectRatio: 1 / 1,
                 ),
                 itemBuilder: (context, i) {
                   final model = chunk[i];

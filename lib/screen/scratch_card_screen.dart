@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import 'package:rbx_counter/Provider/scratch_provider.dart';
 import 'package:rbx_counter/common/Ads/ads_card.dart';
 import 'package:rbx_counter/common/common_app_bar/common_app_bar.dart';
-import 'package:rbx_counter/common/common_button/common_button.dart';
 import 'package:rbx_counter/common/common_dialog/common_dialog.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/constants/static_decoration.dart';
@@ -53,57 +52,72 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
         String cardText = provider.lastSuccess
             ? "🎁 You won +${provider.lastReward} RBX!"
             : "😢 Sorry, No RBX this time. Try again!";
-        return Scratcher(
-          image: Image.asset(
-              "assets/icons/scratch_overlay.jpeg"), // remove default overlay if using color
-          brushSize: 40,
-          threshold: 50,
-          color: AppColors.background, // Scratch overlay color
-          onThreshold: () {
-            if (!isScratched) {
-              provider.onScratchCompleted();
-              setState(() => isScratched = true);
-              _showResultDialog(context);
-            }
-          },
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 400),
-            height: 220,
-            width: 320,
-            decoration: BoxDecoration(
-              gradient: provider.lastSuccess
-                  ? LinearGradient(
-                      colors: [AppColors.primary, AppColors.secondary],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    )
-                  : LinearGradient(
-                      colors: [
-                        AppColors.subTextColor.withOpacity(0.3),
-                        AppColors.textColor.withOpacity(0.3),
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              cardText,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: provider.lastSuccess
-                    ? AppColors.buttonsColor
-                    : AppColors.textColor,
-                fontSize: 20,
-                shadows: [
-                  Shadow(
-                    blurRadius: 4,
-                    color: AppColors.subTextColor.withOpacity(0.4),
-                    offset: const Offset(2, 2),
+        return Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.neonPurple.withOpacity(0.15),
+                blurRadius: 30,
+                spreadRadius: 0,
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: Scratcher(
+              image: Image.asset("assets/icons/scratch_overlay.jpeg"),
+              brushSize: 40,
+              threshold: 50,
+              color: AppColors.surface,
+              onThreshold: () {
+                if (!isScratched) {
+                  provider.onScratchCompleted();
+                  setState(() => isScratched = true);
+                  _showResultDialog(context);
+                }
+              },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 400),
+                height: 220,
+                width: 320,
+                decoration: BoxDecoration(
+                  gradient: provider.lastSuccess
+                      ? LinearGradient(
+                          colors: [
+                            AppColors.neonGreen.withOpacity(0.15),
+                            AppColors.neonBlue.withOpacity(0.1),
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        )
+                      : LinearGradient(
+                          colors: [
+                            AppColors.surface,
+                            AppColors.surfaceLight.withOpacity(0.5),
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color: provider.lastSuccess
+                        ? AppColors.neonGreen.withOpacity(0.3)
+                        : AppColors.surfaceLight.withOpacity(0.3),
                   ),
-                ],
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  cardText,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: provider.lastSuccess
+                            ? AppColors.neonGreen
+                            : AppColors.subTextColor,
+                        fontSize: 20,
+                      ),
+                ),
               ),
             ),
           ),
@@ -116,7 +130,6 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: NativeAdsScreen(),
-      // backgroundColor: Colors.blue.shade50,
       appBar: CommonAppBar(title: "Scratch Card", showBackButton: true),
       body: ChangeNotifierProvider(
         create: (_) => ScratchProvider(),
@@ -125,14 +138,49 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
             return Column(
               children: [
                 height10,
-                CommonOutlineButton(
-                  radius: 0,
-                  title: "RBX Reward: ${provider.reward}",
-                  width: double.infinity,
-                  onTap: null,
+                // Reward display
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 14),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface.withOpacity(0.7),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: AppColors.neonGreen.withOpacity(0.15),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.monetization_on_rounded,
+                            color: AppColors.neonGreen, size: 22),
+                        const SizedBox(width: 8),
+                        Text(
+                          "RBX Reward: ${provider.reward}",
+                          style: const TextStyle(
+                            color: AppColors.neonGreen,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 20),
-                Expanded(child: _buildScratchCard(context)),
+                // Scratch instructions
+                Text(
+                  "Scratch to reveal your reward!",
+                  style: TextStyle(
+                    color: AppColors.subTextColor,
+                    fontSize: 14,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Expanded(child: Center(child: _buildScratchCard(context))),
               ],
             );
           });
