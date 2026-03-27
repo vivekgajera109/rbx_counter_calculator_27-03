@@ -1,0 +1,2 @@
+C:/Users/Vivek/AndroidStudioProjects/rbx_counter_calculator_27-03/android/app/.cxx/RelWithDebInfo/y1c6a185/x86/CMakeFiles/edit_cache.dir
+C:/Users/Vivek/AndroidStudioProjects/rbx_counter_calculator_27-03/android/app/.cxx/RelWithDebInfo/y1c6a185/x86/CMakeFiles/rebuild_cache.dir
