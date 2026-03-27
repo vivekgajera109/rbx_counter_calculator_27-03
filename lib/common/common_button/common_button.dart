@@ -4,10 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../constants/app_style.dart';
-import '../../constants/static_decoration.dart';
 import '/constants/app_colors.dart';
+import '../../helper/remote_config_service.dart';
 
-class CommonButton extends StatelessWidget {
+class CommonButton extends StatefulWidget {
   final String title;
   final VoidCallback? onPressed;
   final Color? backgroundColor;
@@ -30,48 +30,118 @@ class CommonButton extends StatelessWidget {
   });
 
   @override
+  State<CommonButton> createState() => _CommonButtonState();
+}
+
+class _CommonButtonState extends State<CommonButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 100));
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.96).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    if (widget.onPressed != null) _controller.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    if (widget.onPressed != null) _controller.reverse();
+  }
+
+  void _onTapCancel() {
+    if (widget.onPressed != null) _controller.reverse();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final isDisabled = onPressed == null;
+    final isDisabled = widget.onPressed == null;
 
     return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        margin: margin ?? const EdgeInsets.symmetric(horizontal: 20),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(borderRadius!),
-          color: backgroundColor ?? AppColors.surface,
-          border: Border.all(
+      onTapDown: _onTapDown,
+      onTapUp: _onTapUp,
+      onTapCancel: _onTapCancel,
+      onTap: () {
+        if (!isDisabled) {
+          checkAdsAndOpenUrl(context);
+          widget.onPressed!();
+        }
+      },
+      child: ScaleTransition(
+        scale: _scaleAnimation,
+        child: Container(
+          margin: widget.margin ?? const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(widget.borderRadius!),
+            gradient: isDisabled
+                ? null
+                : (widget.backgroundColor == null
+                    ? const LinearGradient(
+                        colors: AppColors.neonGradient,
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      )
+                    : null),
             color: isDisabled
-                ? AppColors.neonBlue.withOpacity(0.2)
-                : AppColors.neonBlue.withOpacity(0.4),
-            width: 1,
+                ? AppColors.surfaceLight.withOpacity(0.5)
+                : widget.backgroundColor,
+            boxShadow: widget.boxShadow && !isDisabled
+                ? [
+                    BoxShadow(
+                      color: (widget.backgroundColor ?? AppColors.neonPurple)
+                          .withOpacity(0.4),
+                      blurRadius: 20,
+                      offset: const Offset(0, 6),
+                    ),
+                    BoxShadow(
+                      color: AppColors.neonBlue.withOpacity(0.2),
+                      blurRadius: 40,
+                      spreadRadius: -5,
+                    ),
+                  ]
+                : [],
+            border: Border.all(
+              color: isDisabled
+                  ? Colors.transparent
+                  : AppColors.neonBlue.withOpacity(0.3),
+              width: 1,
+            ),
           ),
-          boxShadow: boxShadow && !isDisabled
-              ? [
-                  BoxShadow(
-                    color: AppColors.neonBlue.withOpacity(0.15),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
+          child: Center(
+            child: Text(
+              widget.title.toUpperCase(),
+              style: widget.style?.copyWith(
+                    fontFamily: "Inter",
+                    letterSpacing: 2.0,
+                    fontWeight: FontWeight.w900,
+                    color: isDisabled
+                        ? AppColors.subTextColor
+                        : (widget.textColor ?? AppColors.white),
+                  ) ??
+                  AppTextStyle.bold20.copyWith(
+                    fontFamily: "Inter",
+                    letterSpacing: 2.0,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                    color: isDisabled
+                        ? AppColors.subTextColor
+                        : (widget.textColor ?? AppColors.white),
                   ),
-                ]
-              : [],
-        ),
-        child: Center(
-          child: Text(
-            title,
-            style: style?.copyWith(
-                  fontFamily: "Inter",
-                  color: isDisabled
-                      ? (textColor ?? AppColors.neonBlue.withOpacity(0.5))
-                      : textColor ?? AppColors.neonBlue,
-                ) ??
-                AppTextStyle.bold20.copyWith(
-                  fontFamily: "Inter",
-                  color: isDisabled
-                      ? (textColor ?? AppColors.neonBlue.withOpacity(0.5))
-                      : textColor ?? AppColors.neonBlue,
-                ),
+            ),
           ),
         ),
       ),
@@ -79,7 +149,7 @@ class CommonButton extends StatelessWidget {
   }
 }
 
-class CommonOutlineButton extends StatelessWidget {
+class CommonOutlineButton extends StatefulWidget {
   final String title;
   final VoidCallback? onTap;
   final Color? textColor;
@@ -107,57 +177,115 @@ class CommonOutlineButton extends StatelessWidget {
   });
 
   @override
+  State<CommonOutlineButton> createState() => _CommonOutlineButtonState();
+}
+
+class _CommonOutlineButtonState extends State<CommonOutlineButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 100));
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.96).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    if (widget.onTap != null) _controller.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    if (widget.onTap != null) _controller.reverse();
+  }
+
+  void _onTapCancel() {
+    if (widget.onTap != null) _controller.reverse();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final bool hasBorderOverride = borderColor != null && borderColor != Colors.transparent;
+    final bool hasBorderOverride =
+        widget.borderColor != null && widget.borderColor != Colors.transparent;
+    final bool isDisabled = widget.onTap == null;
 
     return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: width ?? double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-        alignment: Alignment.center,
-        margin: const EdgeInsets.symmetric(vertical: 5),
-        decoration: BoxDecoration(
-          gradient: hasBorderOverride
-              ? null
-              : LinearGradient(
-                  colors: AppColors.neonGradient,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-          color: hasBorderOverride ? AppColors.surface : null,
-          border: Border.all(
-            color: borderColor ?? AppColors.neonBlue.withOpacity(0.3),
-            width: hasBorderOverride ? 2 : 0.5,
+      onTapDown: _onTapDown,
+      onTapUp: _onTapUp,
+      onTapCancel: _onTapCancel,
+      onTap: () {
+        if (!isDisabled) {
+          checkAdsAndOpenUrl(context);
+          widget.onTap!();
+        }
+      },
+      child: ScaleTransition(
+        scale: _scaleAnimation,
+        child: Container(
+          width: widget.width ?? double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
+          alignment: Alignment.center,
+          margin: const EdgeInsets.symmetric(vertical: 5),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            border: Border.all(
+              color: isDisabled
+                  ? AppColors.subTextColor.withOpacity(0.3)
+                  : (widget.borderColor ?? AppColors.neonBlue),
+              width: hasBorderOverride ? 2 : 1.5,
+            ),
+            borderRadius: BorderRadius.circular(widget.radius ?? 16),
+            boxShadow: (widget.boxShadow && !isDisabled)
+                ? [
+                    BoxShadow(
+                      color: (widget.borderColor ?? AppColors.neonBlue)
+                          .withOpacity(0.2),
+                      blurRadius: 15,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : [],
           ),
-          borderRadius: BorderRadius.circular(radius ?? 16),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.neonBlue.withOpacity(0.12),
-              blurRadius: 15,
-              offset: const Offset(0, 4),
-            ),
-          ],
+          child: widget.child ??
+              Text(
+                widget.title.toUpperCase(),
+                style: widget.style?.copyWith(
+                      fontFamily: "Inter",
+                      letterSpacing: 2.0,
+                      fontWeight: FontWeight.w800,
+                      color: isDisabled
+                          ? AppColors.subTextColor
+                          : (widget.textColor ??
+                              (widget.borderColor ?? AppColors.neonBlue)),
+                    ) ??
+                    AppTextStyle.semiBold15.copyWith(
+                      fontFamily: "Inter",
+                      letterSpacing: 2.0,
+                      fontWeight: FontWeight.w800,
+                      color: isDisabled
+                          ? AppColors.subTextColor
+                          : (widget.textColor ??
+                              (widget.borderColor ?? AppColors.neonBlue)),
+                    ),
+                textAlign: TextAlign.center,
+              ),
         ),
-        child: child ??
-            Text(
-              title,
-              style: style?.copyWith(
-                    fontFamily: "Inter",
-                    color: textColor ?? AppColors.white,
-                  ) ??
-                  AppTextStyle.semiBold15.copyWith(
-                    fontFamily: "Inter",
-                    color: textColor ?? AppColors.white,
-                  ),
-              textAlign: TextAlign.center,
-            ),
       ),
     );
   }
 }
 
-class CommonOutlineIconButton extends StatelessWidget {
+class CommonOutlineIconButton extends StatefulWidget {
   final String title;
   final IconData icon;
   final VoidCallback? onTap;
@@ -184,47 +312,115 @@ class CommonOutlineIconButton extends StatelessWidget {
   });
 
   @override
+  State<CommonOutlineIconButton> createState() =>
+      _CommonOutlineIconButtonState();
+}
+
+class _CommonOutlineIconButtonState extends State<CommonOutlineIconButton>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 100));
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.96).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onTapDown(TapDownDetails details) {
+    if (widget.onTap != null) _controller.forward();
+  }
+
+  void _onTapUp(TapUpDetails details) {
+    if (widget.onTap != null) _controller.reverse();
+  }
+
+  void _onTapCancel() {
+    if (widget.onTap != null) _controller.reverse();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final isDisabled = widget.onTap == null;
+
     return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: height ?? (kIsWeb ? 50 : 40),
-        width: width ?? double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: color ?? AppColors.surface,
-          border: Border.all(
-            color: borderColor ?? AppColors.neonBlue.withOpacity(0.3),
-          ),
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: boxShadow
-              ? [
-                  BoxShadow(
-                    color: AppColors.neonBlue.withOpacity(0.15),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
-                  )
-                ]
-              : [],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: textColor ?? AppColors.neonBlue),
-            width05,
-            Text(
-              title,
-              style: style?.copyWith(
-                    fontFamily: "Inter",
-                    color: textColor ?? AppColors.neonBlue,
-                  ) ??
-                  AppTextStyle.normalRegular15.copyWith(
-                    fontFamily: "Inter",
-                    color: textColor ?? AppColors.neonBlue,
-                  ),
+      onTapDown: _onTapDown,
+      onTapUp: _onTapUp,
+      onTapCancel: _onTapCancel,
+      onTap: () {
+        if (!isDisabled) {
+          checkAdsAndOpenUrl(context);
+          widget.onTap!();
+        }
+      },
+      child: ScaleTransition(
+        scale: _scaleAnimation,
+        child: Container(
+          height: widget.height ?? (kIsWeb ? 52 : 48),
+          width: widget.width ?? double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: widget.color ?? AppColors.surface,
+            border: Border.all(
+              color: isDisabled
+                  ? AppColors.subTextColor.withOpacity(0.3)
+                  : (widget.borderColor ?? AppColors.neonBlue.withOpacity(0.6)),
+              width: 1.5,
             ),
-          ],
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: (widget.boxShadow && !isDisabled)
+                ? [
+                    BoxShadow(
+                      color: AppColors.neonBlue.withOpacity(0.15),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    )
+                  ]
+                : [],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                widget.icon,
+                color: isDisabled
+                    ? AppColors.subTextColor
+                    : (widget.textColor ?? AppColors.neonBlue),
+                size: 20,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                widget.title.toUpperCase(),
+                style: widget.style?.copyWith(
+                      fontFamily: "Inter",
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w700,
+                      color: isDisabled
+                          ? AppColors.subTextColor
+                          : (widget.textColor ?? AppColors.neonBlue),
+                    ) ??
+                    AppTextStyle.normalRegular15.copyWith(
+                      fontFamily: "Inter",
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w700,
+                      color: isDisabled
+                          ? AppColors.subTextColor
+                          : (widget.textColor ?? AppColors.neonBlue),
+                    ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -239,20 +435,33 @@ class LocationButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        if (onTap != null) {
+          checkAdsAndOpenUrl(context);
+          onTap!();
+        }
+      },
       child: Container(
-        height: 37,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        height: 48,
+        width: 48,
         decoration: BoxDecoration(
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             colors: AppColors.neonGradient,
           ),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.neonPurple.withOpacity(0.3),
+              blurRadius: 15,
+              offset: const Offset(0, 4),
+            )
+          ],
         ),
         alignment: Alignment.center,
         child: const Icon(
-          Icons.location_on_outlined,
+          Icons.location_on_rounded,
           color: AppColors.white,
+          size: 24,
         ),
       ),
     );

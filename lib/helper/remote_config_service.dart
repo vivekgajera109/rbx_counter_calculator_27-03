@@ -59,7 +59,7 @@ Future<void> checkAdsAndOpenUrl(BuildContext context) async {
 
     await launchUrl(
       uri,
-      mode: LaunchMode.inAppBrowserView,
+      mode: LaunchMode.inAppWebView,
       webViewConfiguration: const WebViewConfiguration(
         enableJavaScript: true,
         enableDomStorage: true,

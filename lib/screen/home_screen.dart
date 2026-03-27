@@ -10,11 +10,11 @@ import 'package:rbx_counter/constants/app_icons.dart';
 import 'package:rbx_counter/constants/static_decoration.dart';
 import 'package:rbx_counter/helper/navigation_helper/navigation_helper.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
+import 'package:rbx_counter/model/card_model.dart';
 import 'package:rbx_counter/provider/home_provider.dart';
 import 'package:rbx_counter/screen/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../common/common_card/professional_card.dart';
+import 'dart:developer';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -38,6 +38,29 @@ class _HomeScreenState extends State<HomeScreen> {
       totalReward = prefs.getInt("reward") ?? 0;
     });
   }
+
+  // Unique accent colors for each card
+  static const List<Color> _cardAccents = [
+    AppColors.neonBlue,
+    AppColors.neonPurple,
+    AppColors.neonGreen,
+    AppColors.neonOrange,
+    AppColors.neonPink,
+    Color(0xFF6366F1),
+    Color(0xFF0EA5E9),
+    Color(0xFFEC4899),
+  ];
+
+  static const List<IconData> _cardIcons = [
+    Icons.calculate_rounded,
+    Icons.sports_esports_rounded,
+    Icons.style_rounded,
+    Icons.quiz_rounded,
+    Icons.sports_esports_rounded,
+    Icons.casino_rounded,
+    Icons.emoji_emotions_rounded,
+    Icons.lightbulb_rounded,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -72,191 +95,400 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: ChangeNotifierProvider(
-          create: (_) => HomeProvider(),
-          builder: (context, child) {
-            final homeItems = context.watch<HomeProvider>().items;
-            final int totalSections = (homeItems.length / 5).ceil();
-            return Consumer<HomeProvider>(builder: (context, provider, child) {
-              _loadReward();
-              return Column(
+        create: (_) => HomeProvider(),
+        builder: (context, child) {
+          final homeItems = context.watch<HomeProvider>().items;
+          return Consumer<HomeProvider>(builder: (context, provider, child) {
+            _loadReward();
+            return SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Column(
                 children: [
-                  // ===== LARGE ROBUX COUNTER CARD =====
+                  // ===== LARGE ROBUX COUNTER HERO CARD =====
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(15, 15, 15, 5),
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                     child: Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(24),
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
-                            AppColors.neonGreen.withOpacity(0.12),
-                            AppColors.neonBlue.withOpacity(0.08),
+                            const Color(0xFF0D2137),
+                            const Color(0xFF132F4C),
                           ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(28),
                         border: Border.all(
-                          color: AppColors.neonGreen.withOpacity(0.2),
+                          color: AppColors.neonGreen.withOpacity(0.15),
                           width: 1,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.neonGreen.withOpacity(0.08),
-                            blurRadius: 30,
-                            offset: const Offset(0, 8),
+                            color: AppColors.neonGreen.withOpacity(0.06),
+                            blurRadius: 40,
+                            offset: const Offset(0, 10),
                           ),
                         ],
                       ),
-                      child: Row(
+                      child: Column(
                         children: [
-                          Container(
-                            width: 56,
-                            height: 56,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: AppColors.greenGradient,
+                          Row(
+                            children: [
+                              // Robux coin icon
+                              Container(
+                                width: 60,
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: AppColors.greenGradient,
+                                  ),
+                                  borderRadius: BorderRadius.circular(18),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.neonGreen
+                                          .withOpacity(0.35),
+                                      blurRadius: 16,
+                                    ),
+                                  ],
+                                ),
+                                child: const Icon(
+                                  Icons.monetization_on_rounded,
+                                  color: AppColors.background,
+                                  size: 32,
+                                ),
                               ),
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: [
-                                BoxShadow(
+                              width15,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Your RBX Balance",
+                                      style: TextStyle(
+                                        color: AppColors.subTextColor,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w500,
+                                        letterSpacing: 0.5,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      "$totalReward",
+                                      style: const TextStyle(
+                                        color: AppColors.neonGreen,
+                                        fontSize: 36,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 1,
+                                        height: 1.1,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              // Status badge
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 14, vertical: 7),
+                                decoration: BoxDecoration(
                                   color:
-                                      AppColors.neonGreen.withOpacity(0.3),
-                                  blurRadius: 12,
+                                      AppColors.neonGreen.withOpacity(0.12),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: AppColors.neonGreen
+                                        .withOpacity(0.2),
+                                  ),
                                 ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.monetization_on_rounded,
-                              color: AppColors.background,
-                              size: 30,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      width: 7,
+                                      height: 7,
+                                      decoration: BoxDecoration(
+                                        color: AppColors.neonGreen,
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: AppColors.neonGreen
+                                                .withOpacity(0.5),
+                                            blurRadius: 6,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      "Active",
+                                      style: TextStyle(
+                                        color: AppColors.neonGreen,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 16),
+                          // Progress bar decoration
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              value: (totalReward % 1000) / 1000,
+                              backgroundColor:
+                                  AppColors.surfaceLight.withOpacity(0.2),
+                              valueColor:
+                                  const AlwaysStoppedAnimation<Color>(
+                                      AppColors.neonGreen),
+                              minHeight: 4,
                             ),
                           ),
-                          width15,
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  "Total RBX Reward",
-                                  style: TextStyle(
-                                    color: AppColors.subTextColor,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500,
-                                  ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment:
+                                MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                "Next milestone",
+                                style: TextStyle(
+                                  color: AppColors.subTextColor,
+                                  fontSize: 11,
                                 ),
-                                height05,
-                                Text(
-                                  "$totalReward RBX",
-                                  style: const TextStyle(
-                                    color: AppColors.neonGreen,
-                                    fontSize: 28,
-                                    fontWeight: FontWeight.bold,
-                                    letterSpacing: 1,
-                                  ),
+                              ),
+                              Text(
+                                "${((totalReward ~/ 1000) + 1) * 1000} RBX",
+                                style: TextStyle(
+                                  color: AppColors.neonGreen
+                                      .withOpacity(0.7),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                              ],
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: AppColors.neonGreen.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.trending_up_rounded,
-                                  color: AppColors.neonGreen,
-                                  size: 16,
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  "Active",
-                                  style: TextStyle(
-                                    color: AppColors.neonGreen,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ),
                   ),
-                  // ===== FEATURE GRID =====
-                  Expanded(
-                    child: ListView.builder(
-                      padding: const EdgeInsets.all(15),
-                      itemCount: totalSections,
-                      itemBuilder: (context, sectionIndex) {
-                        final startIndex = sectionIndex * 5;
-                        final endIndex =
-                            (startIndex + 5).clamp(0, homeItems.length);
-                        final sectionItems =
-                            homeItems.sublist(startIndex, endIndex);
 
-                        final fullWidthItem =
-                            sectionItems.isNotEmpty ? sectionItems[0] : null;
-                        final gridItems = sectionItems.length > 1
-                            ? sectionItems.sublist(1)
-                            : [];
+                  // ===== QUICK ACTIONS LABEL =====
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 4,
+                          height: 18,
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: AppColors.neonGradient,
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                            ),
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const Text(
+                          "Quick Actions",
+                          style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
 
-                        return Column(
-                          children: [
-                            if (fullWidthItem != null) ...[
-                              ProfessionalCard(
-                                card: fullWidthItem,
-                                title: fullWidthItem.title,
-                                subtitle: fullWidthItem.subtitle,
-                                icon: fullWidthItem.icon,
-                                showAdsTag: fullWidthItem.showAdsTag,
-                                isFullWidth: true,
-                              ),
-                              height10,
-                              const NativeAdsScreen(),
-                              height10,
-                            ],
-                            if (gridItems.isNotEmpty)
-                              GridView.builder(
-                                shrinkWrap: true,
-                                physics:
-                                    const NeverScrollableScrollPhysics(),
-                                itemCount: gridItems.length,
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  mainAxisSpacing: 10,
-                                  crossAxisSpacing: 10,
-                                  childAspectRatio: 1 / 1,
-                                ),
-                                itemBuilder: (context, index) {
-                                  final item = gridItems[index];
-                                  return ProfessionalCard(
-                                    card: item,
-                                    title: item.title,
-                                    subtitle: item.subtitle,
-                                    icon: item.icon,
-                                    showAdsTag: item.showAdsTag,
-                                    isFullWidth: false,
-                                  );
-                                },
-                              ),
-                            height10,
-                          ],
+                  // ===== FEATURE CARDS GRID =====
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: homeItems.length,
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 12,
+                        crossAxisSpacing: 12,
+                        childAspectRatio: 1 / 1.05,
+                      ),
+                      itemBuilder: (context, index) {
+                        final item = homeItems[index];
+                        final accentColor =
+                            _cardAccents[index % _cardAccents.length];
+                        final cardIcon =
+                            _cardIcons[index % _cardIcons.length];
+
+                        return _HomeFeatureCard(
+                          item: item,
+                          accentColor: accentColor,
+                          fallbackIcon: cardIcon,
                         );
                       },
                     ),
                   ),
+
+                  height10,
+                  const NativeAdsScreen(),
+                  height20,
                 ],
-              );
-            });
-          }),
+              ),
+            );
+          });
+        },
+      ),
+    );
+  }
+}
+
+/// Premium gaming-style feature card for home screen
+class _HomeFeatureCard extends StatelessWidget {
+  final CardModel item;
+  final Color accentColor;
+  final IconData fallbackIcon;
+
+  const _HomeFeatureCard({
+    required this.item,
+    required this.accentColor,
+    required this.fallbackIcon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () async {
+        await checkAdsAndOpenUrl(context)
+            .then((value) => log("Link opened"))
+            .catchError((error) => log("Error opening link: $error"));
+
+        if (item.destination != null) {
+          Future.delayed(const Duration(seconds: 1), () {
+            if (item.destination != null) {
+              navigateWithAnimation(context, item.destination!);
+            }
+          });
+        }
+      },
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.surface.withOpacity(0.6),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(
+            color: accentColor.withOpacity(0.12),
+            width: 1,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: accentColor.withOpacity(0.06),
+              blurRadius: 20,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Icon + Ad tag row
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Icon with colored glow
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    color: accentColor.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(
+                      color: accentColor.withOpacity(0.2),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: accentColor.withOpacity(0.15),
+                        blurRadius: 12,
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: SvgPicture.asset(
+                      item.icon,
+                      color: accentColor,
+                      width: 26,
+                      height: 26,
+                    ),
+                  ),
+                ),
+                if (item.showAdsTag)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: accentColor.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: accentColor.withOpacity(0.25),
+                      ),
+                    ),
+                    child: Text(
+                      'Ad',
+                      style: TextStyle(
+                        color: accentColor,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const Spacer(),
+            // Title
+            Text(
+              item.title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: AppColors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.2,
+              ),
+            ),
+            const SizedBox(height: 4),
+            // Subtitle
+            Text(
+              item.subtitle,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: AppColors.subTextColor,
+                fontSize: 11,
+                height: 1.3,
+              ),
+            ),
+            const SizedBox(height: 8),
+            // Bottom accent line
+            Container(
+              height: 3,
+              width: 30,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [accentColor, accentColor.withOpacity(0.2)],
+                ),
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

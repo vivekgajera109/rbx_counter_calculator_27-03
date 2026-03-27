@@ -5,8 +5,6 @@ import 'package:provider/provider.dart';
 import 'package:rbx_counter/Provider/quiz_provider.dart';
 import 'package:rbx_counter/common/Ads/ads_card.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
-import 'package:rbx_counter/constants/app_style.dart';
-import 'package:rbx_counter/constants/static_decoration.dart';
 import 'package:rbx_counter/helper/navigation_helper/navigation_helper.dart';
 import '../common/common_app_bar/common_app_bar.dart';
 import 'quiz_completed_screen.dart';
@@ -37,44 +35,55 @@ class QuizScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                height20,
-                // Question progress
+                const SizedBox(height: 16),
+                
+                // Progress Header HUD
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 14),
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                     decoration: BoxDecoration(
-                      color: AppColors.surface.withOpacity(0.7),
-                      borderRadius: BorderRadius.circular(16),
+                      gradient: LinearGradient(
+                        colors: [
+                          AppColors.neonBlue.withOpacity(0.12),
+                          const Color(0xFF132F4C),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: AppColors.neonBlue.withOpacity(0.15),
+                        color: AppColors.neonBlue.withOpacity(0.2),
                       ),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Question ${provider.currentIndex + 1}/${provider.questions.length}",
+                          "Question ${provider.currentIndex + 1} of ${provider.questions.length}",
                           style: const TextStyle(
-                            color: AppColors.neonBlue,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
+                            color: AppColors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.5,
                           ),
                         ),
-                        // Progress bar
-                        SizedBox(
-                          width: 120,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: LinearProgressIndicator(
-                              value: (provider.currentIndex + 1) /
-                                  provider.questions.length,
-                              backgroundColor:
-                                  AppColors.surfaceLight.withOpacity(0.3),
-                              valueColor: const AlwaysStoppedAnimation<Color>(
-                                  AppColors.neonBlue),
-                              minHeight: 6,
+                        // Circular progress representation
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: AppColors.neonBlue.withOpacity(0.3), width: 3),
+                          ),
+                          child: Center(
+                            child: Text(
+                               "${((provider.currentIndex + 1) / provider.questions.length * 100).toInt()}%",
+                               style: const TextStyle(
+                                 color: AppColors.neonBlue,
+                                 fontSize: 10,
+                                 fontWeight: FontWeight.bold,
+                               ),
                             ),
                           ),
                         ),
@@ -82,48 +91,93 @@ class QuizScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                height20,
+                
+                const SizedBox(height: 30),
+                
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Column(
                     children: [
-                      // Question card
+                      // Massive Question Card
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(24),
+                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
                         decoration: BoxDecoration(
-                          color: AppColors.surface.withOpacity(0.5),
-                          borderRadius: BorderRadius.circular(20),
+                          color: AppColors.surface.withOpacity(0.6),
+                          borderRadius: BorderRadius.circular(28),
                           border: Border.all(
-                            color: AppColors.neonPurple.withOpacity(0.15),
+                            color: AppColors.neonPurple.withOpacity(0.2),
+                            width: 1.5,
                           ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.neonPurple.withOpacity(0.08),
+                              blurRadius: 30,
+                              offset: const Offset(0, 10),
+                            ),
+                          ],
                         ),
-                        child: Text(
-                          currentQuestion.question,
-                          style:
-                              AppTextStyle.semiBold20.copyWith(fontSize: 19),
-                          textAlign: TextAlign.center,
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: AppColors.neonPurple.withOpacity(0.15),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                "CHALLENGE",
+                                style: TextStyle(
+                                  color: AppColors.neonPurple,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 1.5,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 20),
+                            Text(
+                              currentQuestion.question,
+                              style: const TextStyle(
+                                color: AppColors.white,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w700,
+                                height: 1.3,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      // Options
+                      
+                      const SizedBox(height: 30),
+                      
+                      // Answer Toggles
                       ...currentQuestion.options.map(
                         (option) {
-                          Color borderColor = Colors.transparent;
-                          Color bgColor = AppColors.surface.withOpacity(0.7);
-                          Color textColor = AppColors.white;
+                          bool isCorrectOption = option == currentQuestion.correctAnswer;
+                          bool isSelectedOption = option == provider.selectedOption;
+                          bool hasResponded = provider.selectedOption != null;
 
-                          if (provider.selectedOption != null) {
-                            if (option == currentQuestion.correctAnswer) {
+                          Color borderColor = AppColors.surfaceLight.withOpacity(0.3);
+                          Color bgColor = AppColors.surface.withOpacity(0.5);
+                          Color textColor = AppColors.subTextColor;
+                          IconData trailingIcon = Icons.radio_button_unchecked_rounded;
+                          Color iconColor = AppColors.subTextColor.withOpacity(0.5);
+
+                          if (hasResponded) {
+                            if (isCorrectOption) {
                               borderColor = AppColors.neonGreen;
-                              bgColor =
-                                  AppColors.neonGreen.withOpacity(0.1);
-                              textColor = AppColors.neonGreen;
-                            } else if (option == provider.selectedOption) {
+                              bgColor = AppColors.neonGreen.withOpacity(0.12);
+                              textColor = AppColors.white;
+                              trailingIcon = Icons.check_circle_rounded;
+                              iconColor = AppColors.neonGreen;
+                            } else if (isSelectedOption) {
                               borderColor = AppColors.neonPink;
-                              bgColor =
-                                  AppColors.neonPink.withOpacity(0.1);
-                              textColor = AppColors.neonPink;
+                              bgColor = AppColors.neonPink.withOpacity(0.12);
+                              textColor = AppColors.white;
+                              trailingIcon = Icons.cancel_rounded;
+                              iconColor = AppColors.neonPink;
                             }
                           }
 
@@ -133,34 +187,36 @@ class QuizScreen extends StatelessWidget {
                                     provider.answerQuestion(option);
                                   }
                                 : null,
-                            child: Container(
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
                               width: double.infinity,
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 16),
-                              margin:
-                                  const EdgeInsets.symmetric(vertical: 5),
+                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+                              margin: const EdgeInsets.only(bottom: 12),
                               decoration: BoxDecoration(
                                 color: bgColor,
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: borderColor == Colors.transparent
-                                      ? AppColors.surfaceLight
-                                          .withOpacity(0.4)
-                                      : borderColor,
-                                  width: borderColor == Colors.transparent
-                                      ? 1
-                                      : 2,
+                                  color: borderColor,
+                                  width: hasResponded && (isCorrectOption || isSelectedOption) ? 2 : 1.5,
                                 ),
+                                boxShadow: hasResponded && (isCorrectOption || isSelectedOption) 
+                                  ? [BoxShadow(color: borderColor.withOpacity(0.15), blurRadius: 15)]
+                                  : [],
                               ),
-                              child: Text(
-                                option,
-                                style: TextStyle(
-                                  color: textColor,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
-                                  fontFamily: "Inter",
-                                ),
-                                textAlign: TextAlign.center,
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      option,
+                                      style: TextStyle(
+                                        color: textColor,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                  Icon(trailingIcon, color: iconColor, size: 24),
+                                ],
                               ),
                             ),
                           );

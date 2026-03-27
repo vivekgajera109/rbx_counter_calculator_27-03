@@ -10,7 +10,6 @@ import 'package:rbx_counter/common/Ads/ads_card.dart';
 import 'package:rbx_counter/common/common_app_bar/common_app_bar.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/constants/app_icons.dart';
-import 'package:rbx_counter/constants/app_style.dart';
 import 'package:rbx_counter/helper/navigation_helper/navigation_helper.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 import 'tips_and_tricks_description_screen.dart';
@@ -31,27 +30,22 @@ class TipsAndTricksScreen extends StatelessWidget {
             body: ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: tips.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 10),
+              separatorBuilder: (_, __) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final TipsModel item = tips[index];
+                final isAd = item.isAd;
+                final accentColor = isAd ? AppColors.neonPurple : AppColors.neonBlue;
+
                 return GestureDetector(
                   onTap: () async {
-                    if (item.isAd) {
+                    if (isAd) {
                       await checkAdsAndOpenUrl(context)
-                          .then(
-                            (value) => log("Link opened"),
-                          )
-                          .catchError(
-                            (error) => log("Error opening link: $error"),
-                          );
+                          .then((value) => log("Link opened"))
+                          .catchError((error) => log("Error opening link: $error"));
                     } else {
                       await checkAdsAndOpenUrl(context)
-                          .then(
-                            (value) => log("Link opened"),
-                          )
-                          .catchError(
-                            (error) => log("Error opening link: $error"),
-                          );
+                          .then((value) => log("Link opened"))
+                          .catchError((error) => log("Error opening link: $error"));
 
                       Future.delayed(const Duration(seconds: 1), () {
                         navigateWithAnimation(
@@ -64,77 +58,102 @@ class TipsAndTricksScreen extends StatelessWidget {
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 14),
+                        horizontal: 16, vertical: 16),
                     decoration: BoxDecoration(
-                      color: AppColors.surface.withOpacity(0.7),
-                      borderRadius: BorderRadius.circular(16),
+                      color: AppColors.surface.withOpacity(0.6),
+                      borderRadius: BorderRadius.circular(22),
                       border: Border.all(
-                        color: AppColors.neonBlue.withOpacity(0.1),
+                        color: accentColor.withOpacity(0.15),
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: accentColor.withOpacity(0.05),
+                          blurRadius: 15,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
                     child: Row(
                       children: [
+                        // Giant Glowing Icon Box
                         Container(
-                          width: 44,
-                          height: 44,
+                          width: 52,
+                          height: 52,
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                AppColors.neonBlue.withOpacity(0.15),
-                                AppColors.neonPurple.withOpacity(0.1),
-                              ],
-                            ),
-                            borderRadius: BorderRadius.circular(13),
+                            color: accentColor.withOpacity(0.12),
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: AppColors.neonBlue.withOpacity(0.2),
+                              color: accentColor.withOpacity(0.2),
                             ),
                           ),
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.all(12),
                           child: SvgPicture.asset(
-                            item.isAd
-                                ? AppIcons.playGame
-                                : AppIcons.tipsTricks,
-                            color: AppColors.neonBlue,
-                            width: 24,
-                            height: 24,
+                            isAd ? AppIcons.playGame : AppIcons.tipsTricks,
+                            color: accentColor,
                           ),
                         ),
-                        const SizedBox(width: 14),
+                        const SizedBox(width: 16),
                         Expanded(
-                          child: Text(
-                            item.title,
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleLarge
-                                ?.copyWith(
-                                  color: AppColors.white,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 15,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                isAd ? "SPONSORED" : "STRATEGY GUIDE",
+                                style: TextStyle(
+                                  color: accentColor.withOpacity(0.8),
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 1,
                                 ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                item.title,
+                                style: const TextStyle(
+                                  color: AppColors.white,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 15,
+                                  height: 1.2,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        if (item.isAd)
+                        if (isAd)
                           Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 4),
+                                horizontal: 10, vertical: 6),
                             decoration: BoxDecoration(
                               color: AppColors.neonPurple.withOpacity(0.15),
                               borderRadius: BorderRadius.circular(8),
                               border: Border.all(
-                                color:
-                                    AppColors.neonPurple.withOpacity(0.25),
+                                color: AppColors.neonPurple.withOpacity(0.3),
                               ),
                             ),
-                            child: Text('Ad',
-                                style: AppTextStyle.normalRegular12
-                                    .copyWith(
-                                        color: AppColors.neonPurple)),
+                            child: const Text(
+                              'Ad',
+                              style: TextStyle(
+                                color: AppColors.neonPurple,
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           )
                         else
-                          Icon(
-                            Icons.chevron_right_rounded,
-                            color: AppColors.subTextColor,
-                            size: 22,
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: AppColors.surfaceLight.withOpacity(0.3),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                Icons.arrow_forward_ios_rounded,
+                                color: AppColors.neonBlue,
+                                size: 14,
+                              ),
+                            ),
                           ),
                       ],
                     ),
