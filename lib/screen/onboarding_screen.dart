@@ -1,8 +1,9 @@
 // ignore_for_file: dead_code
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:liquid_swipe/liquid_swipe.dart';
-import 'package:lottie/lottie.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/helper/navigation_helper/navigation_helper.dart';
@@ -20,6 +21,9 @@ class OnboardingScreen extends StatelessWidget {
           [const Color(0xFF0F172A), const Color(0xFF1E3A5F)],
           [const Color(0xFF1A1040), const Color(0xFF2D1B69)],
           [const Color(0xFF0F2027), const Color(0xFF19323C)],
+          [const Color(0xFF14210D), const Color(0xFF2A421A)],
+          [const Color(0xFF3B1818), const Color(0xFF5A1D1D)],
+          [const Color(0xFF0D2531), const Color(0xFF1A455A)],
         ];
 
         return Scaffold(
@@ -43,49 +47,63 @@ class OnboardingScreen extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // Lottie Wrapper with Glow
+                        // Lottie Wrapper - Clean Cyber Glow
                         Container(
                           margin: const EdgeInsets.symmetric(horizontal: 40),
-                          padding: const EdgeInsets.all(20),
+                          padding: const EdgeInsets.all(24),
                           decoration: BoxDecoration(
-                            color: AppColors.surface.withOpacity(0.3),
                             shape: BoxShape.circle,
+                            color: AppColors.background.withOpacity(0.8),
                             border: Border.all(
-                              color: AppColors.white.withOpacity(0.1),
-                              width: 2,
+                              color: AppColors.neonBlue,
+                              width: 3,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: AppColors.neonBlue.withOpacity(0.1),
+                                color: AppColors.neonBlue.withOpacity(0.4),
                                 blurRadius: 40,
-                                spreadRadius: 10,
+                                spreadRadius: 5,
                               ),
                             ],
                           ),
                           child: SizedBox(
-                            height: 280,
-                            width: 280,
-                            child: Lottie.asset(
-                              page.lottieAsset,
-                              fit: BoxFit.contain,
-                              repeat: true,
+                            height: 240,
+                            width: 240,
+                            child: Padding(
+                              padding: const EdgeInsets.all(20.0),
+                              child: SvgPicture.asset(
+                                page.imageAsset,
+                                fit: BoxFit.contain,
+                                colorFilter: const ColorFilter.mode(
+                                  AppColors.neonBlue,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
                             ),
                           ),
                         ),
 
-                        const SizedBox(height: 50),
+                        const SizedBox(height: 60),
 
-                        // Title Board
+                        // Title Board - Sharp Minimal Card
                         Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 24),
+                          margin: const EdgeInsets.symmetric(horizontal: 32),
                           padding: const EdgeInsets.symmetric(
-                              vertical: 24, horizontal: 20),
+                              vertical: 32, horizontal: 32),
                           decoration: BoxDecoration(
-                            color: AppColors.surface.withOpacity(0.6),
-                            borderRadius: BorderRadius.circular(24),
+                            color: AppColors.surface,
+                            borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: AppColors.neonBlue.withOpacity(0.15),
+                              color: AppColors.surfaceLight,
+                              width: 2,
                             ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.black.withOpacity(0.4),
+                                blurRadius: 20,
+                                offset: const Offset(0, 10),
+                              ),
+                            ],
                           ),
                           child: Column(
                             children: [
@@ -94,9 +112,10 @@ class OnboardingScreen extends StatelessWidget {
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   fontSize: 22,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 1.5,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 1.2,
                                   color: AppColors.white,
+                                  height: 1.2,
                                   fontFamily: "Inter",
                                 ),
                               ),
@@ -104,11 +123,11 @@ class OnboardingScreen extends StatelessWidget {
                               Text(
                                 page.subtitle,
                                 textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w400,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
                                   color: AppColors.subTextColor,
-                                  height: 1.6,
+                                  height: 1.5,
                                 ),
                               ),
                             ],
@@ -162,13 +181,13 @@ class OnboardingScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(3),
                               color: onboardingProvider.currentPage == index
-                                  ? AppColors.neonBlue
+                                  ? AppColors.neonGreen
                                   : AppColors.white.withOpacity(0.2),
                               boxShadow: onboardingProvider.currentPage == index
                                   ? [
                                       BoxShadow(
-                                        color:
-                                            AppColors.neonBlue.withOpacity(0.5),
+                                        color: AppColors.neonGreen
+                                            .withOpacity(0.5),
                                         blurRadius: 8,
                                       )
                                     ]
@@ -186,31 +205,8 @@ class OnboardingScreen extends StatelessWidget {
                 left: 30,
                 right: 30,
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Skip text button
-                    GestureDetector(
-                      onTap: () async {
-                        await onboardingProvider.completeOnboarding();
-                        pushAndRemoveUntilWithAnimation(
-                            context, const HomeScreen());
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            vertical: 12, horizontal: 16),
-                        color: Colors.transparent,
-                        child: Text(
-                          "SKIP SYSTEM",
-                          style: TextStyle(
-                            color: AppColors.white.withOpacity(0.5),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1,
-                          ),
-                        ),
-                      ),
-                    ),
-
                     // Next Action Button
                     GestureDetector(
                       onTap: () async {
@@ -227,16 +223,17 @@ class OnboardingScreen extends StatelessWidget {
                         }
                       },
                       child: Container(
+                        width: MediaQuery.of(context).size.width / 1.2,
                         padding: const EdgeInsets.symmetric(
                             horizontal: 28, vertical: 16),
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
-                            colors: AppColors.neonGradient,
+                            colors: AppColors.greenGradient,
                           ),
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.neonBlue.withOpacity(0.3),
+                              color: AppColors.neonGreen.withOpacity(0.3),
                               blurRadius: 20,
                               offset: const Offset(0, 6),
                             ),
@@ -249,6 +246,7 @@ class OnboardingScreen extends StatelessWidget {
                                       onboardingProvider.pages.length - 1
                                   ? "LAUNCH"
                                   : "PROCEED",
+                              textAlign: TextAlign.center,
                               style: const TextStyle(
                                 color: AppColors.white,
                                 fontWeight: FontWeight.w900,

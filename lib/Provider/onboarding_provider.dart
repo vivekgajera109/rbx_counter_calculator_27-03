@@ -12,20 +12,38 @@ class OnboardingProvider extends ChangeNotifier {
     OnboardingPage(
       title: "Welcome to RBX Counter",
       subtitle: "Track your RBX rewards and spin the wheel for exciting prizes!",
-      lottieAsset: "assets/lottie/onboarding1.json",
+      imageAsset: "assets/icons/spin_wheel.svg",
       bgColor: AppColors.primary,
     ),
     OnboardingPage(
       title: "Scratch & Win",
       subtitle: "Scratch cards to win coins and grow your RBX wallet.",
-      lottieAsset: "assets/lottie/onboarding2.json",
+      imageAsset: "assets/icons/scratch_card.svg",
       bgColor: AppColors.secondary,
     ),
     OnboardingPage(
       title: "Stay Updated",
       subtitle: "Get the latest rewards, memes, and offers directly on your app.",
-      lottieAsset: "assets/lottie/onboarding3.json",
+      imageAsset: "assets/icons/tips_tricks.svg",
       bgColor: Color(0xFFFFE29A),
+    ),
+    OnboardingPage(
+      title: "Earn Trophies",
+      subtitle: "Compete with friends and collect trophies as you progress.",
+      imageAsset: "assets/icons/play_game.svg",
+      bgColor: Color(0xFF4CAF50),
+    ),
+    OnboardingPage(
+      title: "Don't Give Up!",
+      subtitle: "Ran out of spins? Come back daily for more chances to win.",
+      imageAsset: "assets/icons/rate_us.svg",
+      bgColor: Color(0xFFF44336),
+    ),
+    OnboardingPage(
+      title: "Daily Rewards",
+      subtitle: "Claim your special daily bonuses and maximize your RBX.",
+      imageAsset: "assets/icons/share_app.svg",
+      bgColor: Color(0xFF00bcd4),
     ),
   ];
 
@@ -50,13 +68,13 @@ class OnboardingProvider extends ChangeNotifier {
 class OnboardingPage {
   final String title;
   final String subtitle;
-  final String lottieAsset;
+  final String imageAsset;
   final Color bgColor;
 
   OnboardingPage({
     required this.title,
     required this.subtitle,
-    required this.lottieAsset,
+    required this.imageAsset,
     required this.bgColor,
   });
 }
