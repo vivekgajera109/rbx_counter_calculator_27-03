@@ -2,6 +2,7 @@
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../constants/app_style.dart';
 import '/constants/app_colors.dart';
@@ -55,7 +56,10 @@ class _CommonButtonState extends State<CommonButton>
   }
 
   void _onTapDown(TapDownDetails details) {
-    if (widget.onPressed != null) _controller.forward();
+    if (widget.onPressed != null) {
+      HapticFeedback.lightImpact(); // Tactile feedback
+      _controller.forward();
+    }
   }
 
   void _onTapUp(TapUpDetails details) {
@@ -202,7 +206,10 @@ class _CommonOutlineButtonState extends State<CommonOutlineButton>
   }
 
   void _onTapDown(TapDownDetails details) {
-    if (widget.onTap != null) _controller.forward();
+    if (widget.onTap != null) {
+      HapticFeedback.lightImpact(); // Tactile feedback
+      _controller.forward();
+    }
   }
 
   void _onTapUp(TapUpDetails details) {
@@ -338,7 +345,10 @@ class _CommonOutlineIconButtonState extends State<CommonOutlineIconButton>
   }
 
   void _onTapDown(TapDownDetails details) {
-    if (widget.onTap != null) _controller.forward();
+    if (widget.onTap != null) {
+      HapticFeedback.lightImpact(); // Tactile feedback
+      _controller.forward();
+    }
   }
 
   void _onTapUp(TapUpDetails details) {
@@ -437,6 +447,7 @@ class LocationButton extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         if (onTap != null) {
+          HapticFeedback.lightImpact();
           checkAdsAndOpenUrl(context);
           onTap!();
         }

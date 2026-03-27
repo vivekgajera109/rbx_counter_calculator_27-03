@@ -10,6 +10,7 @@ import 'package:rbx_counter/Provider/quiz_provider.dart';
 import 'package:rbx_counter/Provider/splash_provider.dart';
 import 'package:rbx_counter/Provider/onboarding_provider.dart';
 import 'package:rbx_counter/Provider/spin_wheel_provider.dart';
+import 'package:rbx_counter/Provider/wallet_provider.dart';
 
 import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/firebase_options.dart';
@@ -41,6 +42,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => CalculatorProvider()),
         ChangeNotifierProvider(create: (_) => AdsProvider()),
         ChangeNotifierProvider(create: (_) => OnboardingProvider()),
+        ChangeNotifierProvider(create: (_) => WalletProvider()),
       ],
       child: MyApp(analytics: analytics),
     ),

@@ -11,9 +11,9 @@ import 'package:rbx_counter/constants/static_decoration.dart';
 import 'package:rbx_counter/helper/navigation_helper/navigation_helper.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 import 'package:rbx_counter/model/card_model.dart';
-import 'package:rbx_counter/provider/home_provider.dart';
+import 'package:rbx_counter/Provider/home_provider.dart';
+import 'package:rbx_counter/Provider/wallet_provider.dart';
 import 'package:rbx_counter/screen/settings_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:developer';
 
 class HomeScreen extends StatefulWidget {
@@ -24,19 +24,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int totalReward = 0;
-
   @override
   void initState() {
     super.initState();
-    _loadReward();
-  }
-
-  Future<void> _loadReward() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    setState(() {
-      totalReward = prefs.getInt("reward") ?? 0;
-    });
   }
 
   // Unique accent colors for each card
@@ -97,9 +87,8 @@ class _HomeScreenState extends State<HomeScreen> {
       body: ChangeNotifierProvider(
         create: (_) => HomeProvider(),
         builder: (context, child) {
-          final homeItems = context.watch<HomeProvider>().items;
-          return Consumer<HomeProvider>(builder: (context, provider, child) {
-            _loadReward();
+          return Consumer2<HomeProvider, WalletProvider>(
+              builder: (context, provider, wallet, child) {
             return SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Column(
@@ -175,15 +164,25 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     ),
                                     const SizedBox(height: 4),
-                                    Text(
-                                      "$totalReward",
-                                      style: const TextStyle(
-                                        color: AppColors.neonGreen,
-                                        fontSize: 36,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 1,
-                                        height: 1.1,
+                                    TweenAnimationBuilder<double>(
+                                      duration: const Duration(milliseconds: 1500),
+                                      curve: Curves.easeOutExpo,
+                                      tween: Tween<double>(
+                                        begin: 0,
+                                        end: wallet.balance.toDouble(),
                                       ),
+                                      builder: (context, value, child) {
+                                        return Text(
+                                          value.toInt().toString(),
+                                          style: const TextStyle(
+                                            color: AppColors.neonGreen,
+                                            fontSize: 36,
+                                            fontWeight: FontWeight.w800,
+                                            letterSpacing: 1,
+                                            height: 1.1,
+                                          ),
+                                        );
+                                      },
                                     ),
                                   ],
                                 ),
@@ -238,7 +237,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(4),
                             child: LinearProgressIndicator(
-                              value: (totalReward % 1000) / 1000,
+                              value: (wallet.balance % 1000) / 1000,
                               backgroundColor:
                                   AppColors.surfaceLight.withOpacity(0.2),
                               valueColor:
@@ -260,7 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                               Text(
-                                "${((totalReward ~/ 1000) + 1) * 1000} RBX",
+                                "${((wallet.balance ~/ 1000) + 1) * 1000} RBX",
                                 style: TextStyle(
                                   color: AppColors.neonGreen
                                       .withOpacity(0.7),
@@ -312,7 +311,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: homeItems.length,
+                      itemCount: provider.items.length,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
@@ -321,7 +320,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         childAspectRatio: 1 / 1.05,
                       ),
                       itemBuilder: (context, index) {
-                        final item = homeItems[index];
+                        final item = provider.items[index];
                         final accentColor =
                             _cardAccents[index % _cardAccents.length];
                         final cardIcon =

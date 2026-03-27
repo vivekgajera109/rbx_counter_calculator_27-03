@@ -260,15 +260,25 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                           crossAxisAlignment: CrossAxisAlignment.baseline,
                           textBaseline: TextBaseline.alphabetic,
                           children: [
-                            Text(
-                              "${result?.toDouble()}",
-                              style: const TextStyle(
-                                color: AppColors.neonGreen,
-                                fontSize: 42,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 1,
-                                height: 1.1,
+                            TweenAnimationBuilder<double>(
+                              duration: const Duration(milliseconds: 1200),
+                              curve: Curves.easeOutExpo,
+                              tween: Tween<double>(
+                                begin: 0,
+                                end: result?.toDouble() ?? 0,
                               ),
+                              builder: (context, value, child) {
+                                return Text(
+                                  value.toStringAsFixed(1),
+                                  style: const TextStyle(
+                                    color: AppColors.neonGreen,
+                                    fontSize: 42,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1,
+                                    height: 1.1,
+                                  ),
+                                );
+                              },
                             ),
                             const SizedBox(width: 8),
                             Text(
