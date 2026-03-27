@@ -13,6 +13,7 @@ import 'package:rbx_counter/Provider/spin_wheel_provider.dart';
 
 import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/firebase_options.dart';
+import 'package:rbx_counter/helper/notification_service.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 import 'package:rbx_counter/screen/splash_screen.dart';
 
@@ -26,6 +27,9 @@ Future<FirebaseAnalytics> initAnalytics() async {
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final analytics = await initAnalytics();
+
+  // Initialize Notifications
+  await NotificationService.initialize();
 
   runApp(
     MultiProvider(
