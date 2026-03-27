@@ -50,11 +50,11 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBOf44iYmqz1mT9sP1SCw1Zv4K3cV6-3qk',
-    appId: '1:951330244269:android:ba7c0a270fb035ad196824',
-    messagingSenderId: '951330244269',
-    projectId: 'rbx-counter-3731f',
-    storageBucket: 'rbx-counter-3731f.firebasestorage.app',
+    apiKey: 'AIzaSyBm-Sx__i5LmH_9zrKNVBW3sm3YvPZ82BM',
+    appId: '1:590852321083:android:e5fae85ec1c2f15b0e111e',
+    messagingSenderId: '590852321083',
+    projectId: 'rbx-counter-calculator-27-03',
+    storageBucket: 'rbx-counter-calculator-27-03.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
