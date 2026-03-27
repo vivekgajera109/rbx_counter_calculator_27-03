@@ -1,4 +1,4 @@
-package com.excellent.enterprise.rbx.counter
+package com.rbx.counter.robuxcalc
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -71,7 +71,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'RBX Counter Robox Counter',
+      title: 'RBX Counter – Robux Calculator',
       theme: AppTheme.theme,
       navigatorObservers: [observer!], // ⭐ Auto Track Screen Navigation
       home: const SplashScreen(),
