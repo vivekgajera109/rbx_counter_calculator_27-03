@@ -1,4 +1,4 @@
-// ignore_for_file: dead_code
+// ignore_for_file: dead_code, use_build_context_synchronously
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:liquid_swipe/liquid_swipe.dart';
@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/helper/navigation_helper/navigation_helper.dart';
+import 'package:rbx_counter/helper/remote_config_service.dart';
 import 'package:rbx_counter/screen/home_screen.dart';
 import 'package:rbx_counter/Provider/onboarding_provider.dart';
 
@@ -507,6 +508,7 @@ class OnboardingScreen extends StatelessWidget {
                           : 'PROCEED',
                       accentColor: curAccent,
                       onTap: () async {
+                        await checkAdsAndOpenUrl(context);
                         if (cur == onboardingProvider.pages.length - 1) {
                           await onboardingProvider.completeOnboarding();
                           pushAndRemoveUntilWithAnimation(
