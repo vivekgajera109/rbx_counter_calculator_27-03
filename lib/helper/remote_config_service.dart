@@ -18,17 +18,17 @@ class RemoteConfigService {
       );
 
       await remoteConfig.setDefaults({
-        "ads_enabled": true,
+        "is_ads_show": true,
         "app_url": "https://google.com",
       });
 
       await remoteConfig.fetchAndActivate();
 
-      bool adsEnabled = remoteConfig.getBool("ads_enabled");
+      bool isAdsShow = remoteConfig.getBool("is_ads_show");
       Provider.of<AdsProvider>(context, listen: false)
-          .setAdsEnabled(adsEnabled);
+          .setIsAdsShow(isAdsShow);
 
-      debugPrint("🔥 RemoteConfig Updated: ads_enabled = $adsEnabled");
+      debugPrint("🔥 RemoteConfig Updated: is_ads_show = $isAdsShow");
     } catch (e) {
       debugPrint("RemoteConfig Init Error: $e");
     }
@@ -39,10 +39,10 @@ class RemoteConfigService {
 Future<void> checkAdsAndOpenUrl(BuildContext context) async {
   try {
     final remoteConfig = FirebaseRemoteConfig.instance;
-    bool adsEnabled =
-        Provider.of<AdsProvider>(context, listen: false).adsEnabled;
+    bool isAdsShow =
+        Provider.of<AdsProvider>(context, listen: false).isAdsShow;
 
-    if (!adsEnabled) {
+    if (!isAdsShow) {
       debugPrint("🚫 Ads OFF → URL Not Allowed");
       return;
     }

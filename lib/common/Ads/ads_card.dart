@@ -13,7 +13,7 @@ class NativeAdsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final adsProvider = Provider.of<AdsProvider>(context);
 
-    if (!adsProvider.adsEnabled) {
+    if (!adsProvider.isAdsShow) {
       return const SizedBox.shrink(); // Hide completely
     }
 
@@ -156,7 +156,7 @@ class BanerAdsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final adsProvider = Provider.of<AdsProvider>(context);
 
-    if (!adsProvider.adsEnabled) {
+    if (!adsProvider.isAdsShow) {
       return const SizedBox.shrink();
     }
 

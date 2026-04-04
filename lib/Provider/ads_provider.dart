@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class AdsProvider extends ChangeNotifier {
   // 🔹 Firebase Remote Config control for ads
-  bool adsEnabled = false;
+  bool isAdsShow = false;
 
   final List<String> _adsImages = List.generate(
     15,
@@ -48,9 +48,9 @@ class AdsProvider extends ChangeNotifier {
   List<String> get adSubtitles => _adSubtitles;
   List<String> get buttonTitles => _buttonTitles;
 
-  // 🔹 Update adsEnabled from Remote Config
-  void setAdsEnabled(bool value) {
-    adsEnabled = value;
+  // 🔹 Update isAdsShow from Remote Config
+  void setIsAdsShow(bool value) {
+    isAdsShow = value;
     notifyListeners(); // UI refresh
   }
 }
