@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:liquid_swipe/liquid_swipe.dart';
+// import 'package:liquid_swipe/liquid_swipe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
 
 class OnboardingProvider extends ChangeNotifier {
-  final LiquidController controller = LiquidController();
+  final PageController pageController = PageController();
 
   int currentPage = 0;
 
@@ -62,6 +62,12 @@ class OnboardingProvider extends ChangeNotifier {
   static Future<bool> isOnboardingCompleted() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool('onboarding_done') ?? false;
+  }
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
   }
 }
 

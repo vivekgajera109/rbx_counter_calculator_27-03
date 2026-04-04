@@ -1,7 +1,6 @@
-// ignore_for_file: dead_code, use_build_context_synchronously
-import 'dart:math';
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
-import 'package:liquid_swipe/liquid_swipe.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
@@ -10,288 +9,222 @@ import 'package:rbx_counter/helper/remote_config_service.dart';
 import 'package:rbx_counter/screen/home_screen.dart';
 import 'package:rbx_counter/Provider/onboarding_provider.dart';
 
-// ─── Animated Page ─────────────────────────────────────────────────────────
-class _AnimatedOnboardingPage extends StatefulWidget {
-  final OnboardingPage page;
-  final List<Color> gradientColors;
-  final Color accentColor;
-
-  const _AnimatedOnboardingPage({
-    required this.page,
-    required this.gradientColors,
-    required this.accentColor,
-  });
-
-  @override
-  State<_AnimatedOnboardingPage> createState() =>
-      _AnimatedOnboardingPageState();
-}
-
-class _AnimatedOnboardingPageState extends State<_AnimatedOnboardingPage>
-    with TickerProviderStateMixin {
-  late AnimationController _entryCtrl;
-  late AnimationController _pulseCtrl;
-  late AnimationController _particleCtrl;
-
-  late Animation<double> _fadeAnim;
-  late Animation<Offset> _slideAnim;
-  late Animation<double> _scaleAnim;
-  late Animation<double> _pulseAnim;
-  late Animation<double> _particleAnim;
-
-  @override
-  void initState() {
-    super.initState();
-
-    // Entry animation
-    _entryCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 800));
-    _fadeAnim = CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOut);
-    _slideAnim = Tween<Offset>(begin: const Offset(0, 0.18), end: Offset.zero)
-        .animate(
-            CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOutCubic));
-    _scaleAnim = Tween<double>(begin: 0.85, end: 1.0).animate(
-        CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOutBack));
-
-    // Pulse glow animation
-    _pulseCtrl = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 1800))
-      ..repeat(reverse: true);
-    _pulseAnim = Tween<double>(begin: 0.5, end: 1.0)
-        .animate(CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut));
-
-    // Particle / star float animation
-    _particleCtrl =
-        AnimationController(vsync: this, duration: const Duration(seconds: 6))
-          ..repeat();
-    _particleAnim =
-        CurvedAnimation(parent: _particleCtrl, curve: Curves.linear);
-
-    _entryCtrl.forward();
-  }
-
-  @override
-  void dispose() {
-    _entryCtrl.dispose();
-    _pulseCtrl.dispose();
-    _particleCtrl.dispose();
-    super.dispose();
-  }
+class OnboardingScreen extends StatelessWidget {
+  const OnboardingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: widget.gradientColors,
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: Consumer<OnboardingProvider>(
+        builder: (context, provider, child) {
+          return Stack(
+            children: [
+              // ── PageView ───────────────────────────────────────────
+              PageView.builder(
+                controller: provider.pageController,
+                itemCount: provider.pages.length,
+                onPageChanged: (index) async {
+                  provider.updateCurrentPage(index);
+                  // Trigger ad check on page change for monetization
+                  await checkAdsAndOpenUrl(context);
+                },
+                itemBuilder: (context, index) {
+                  return _OnboardingCard(page: provider.pages[index]);
+                },
+              ),
+
+              // ── Animated dot indicators ────────────────────────────
+              Positioned(
+                bottom: 160,
+                left: 0,
+                right: 0,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    provider.pages.length,
+                    (index) => _DotIndicator(
+                      isActive: provider.currentPage == index,
+                    ),
+                  ),
+                ),
+              ),
+
+              // ── Bottom action button (Neumorphic Action) ───────────
+              Positioned(
+                bottom: 60,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: _PremiumActionButton(
+                    label: provider.currentPage == provider.pages.length - 1
+                        ? 'GET STARTED'
+                        : 'NEXT STEP',
+                    onTap: () async {
+                      await checkAdsAndOpenUrl(context);
+                      if (provider.currentPage == provider.pages.length - 1) {
+                        await provider.completeOnboarding();
+                        pushAndRemoveUntilWithAnimation(
+                            context, const HomeScreen());
+                      } else {
+                        provider.pageController.nextPage(
+                          duration: const Duration(milliseconds: 600),
+                          curve: Curves.easeInOutCubic,
+                        );
+                      }
+                    },
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
-      child: Stack(
+    );
+  }
+}
+
+class _OnboardingCard extends StatelessWidget {
+  final OnboardingPage page;
+
+  const _OnboardingCard({required this.page});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 30),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // ── Floating particles ──────────────────────────────────────
-          AnimatedBuilder(
-            animation: _particleAnim,
-            builder: (_, __) => CustomPaint(
-              painter: _ParticlePainter(
-                  progress: _particleAnim.value, color: widget.accentColor),
-              size: MediaQuery.of(context).size,
+          // Premium Neumorphic Icon Container
+          Container(
+            width: 240,
+            height: 240,
+            padding: const EdgeInsets.all(40),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
+              ),
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: Colors.white.withOpacity(0.04),
+                width: 0.5,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.5),
+                  offset: const Offset(15, 15),
+                  blurRadius: 30,
+                ),
+                BoxShadow(
+                  color: Colors.white.withOpacity(0.015),
+                  offset: const Offset(-8, -8),
+                  blurRadius: 20,
+                ),
+              ],
             ),
-          ),
-
-          // ── Content ─────────────────────────────────────────────────
-          FadeTransition(
-            opacity: _fadeAnim,
-            child: SlideTransition(
-              position: _slideAnim,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Icon with pulsing glow
-                  AnimatedBuilder(
-                    animation: _pulseAnim,
-                    builder: (_, child) => ScaleTransition(
-                      scale: _scaleAnim,
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 40),
-                        padding: const EdgeInsets.all(28),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColors.background.withOpacity(0.85),
-                          border: Border.all(
-                            color: widget.accentColor
-                                .withOpacity(_pulseAnim.value),
-                            width: 3,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: widget.accentColor
-                                  .withOpacity(_pulseAnim.value * 0.55),
-                              blurRadius: 50,
-                              spreadRadius: 8,
-                            ),
-                            BoxShadow(
-                              color: widget.accentColor
-                                  .withOpacity(_pulseAnim.value * 0.2),
-                              blurRadius: 100,
-                              spreadRadius: 20,
-                            ),
-                          ],
-                        ),
-                        child: SizedBox(
-                          height: 220,
-                          width: 220,
-                          child: Padding(
-                            padding: const EdgeInsets.all(20.0),
-                            child: SvgPicture.asset(
-                              widget.page.imageAsset,
-                              fit: BoxFit.contain,
-                              colorFilter: ColorFilter.mode(
-                                widget.accentColor,
-                                BlendMode.srcIn,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 50),
-
-                  // Text card
-                  ScaleTransition(
-                    scale: _scaleAnim,
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 28),
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 30, horizontal: 28),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface.withOpacity(0.85),
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(
-                          color: widget.accentColor.withOpacity(0.3),
-                          width: 1.5,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.black.withOpacity(0.4),
-                            blurRadius: 24,
-                            offset: const Offset(0, 12),
-                          ),
-                          BoxShadow(
-                            color: widget.accentColor.withOpacity(0.08),
-                            blurRadius: 40,
-                            spreadRadius: -4,
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        children: [
-                          // Accent line
-                          Container(
-                            width: 48,
-                            height: 3,
-                            margin: const EdgeInsets.only(bottom: 18),
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(colors: [
-                                widget.accentColor,
-                                widget.accentColor.withOpacity(0.2),
-                              ]),
-                              borderRadius: BorderRadius.circular(2),
-                            ),
-                          ),
-                          Text(
-                            widget.page.title.toUpperCase(),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 1.4,
-                              color: AppColors.white,
-                              height: 1.2,
-                              fontFamily: "Inter",
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            widget.page.subtitle,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.subTextColor,
-                              height: 1.6,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 120),
-                ],
+            child: SvgPicture.asset(
+              page.imageAsset,
+              fit: BoxFit.contain,
+              colorFilter: const ColorFilter.mode(
+                Color(0xFFC9A200),
+                BlendMode.srcIn,
               ),
             ),
           ),
+          const SizedBox(height: 60),
+
+          // Content Card (Glass-Neumorphic)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 35, horizontal: 30),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  const Color(0xFF242424).withOpacity(0.8),
+                  const Color(0xFF1F1F1F).withOpacity(0.9),
+                ],
+              ),
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(
+                color: Colors.white.withOpacity(0.05),
+                width: 0.4,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.4),
+                  offset: const Offset(10, 10),
+                  blurRadius: 25,
+                ),
+              ],
+            ),
+            child: Column(
+              children: [
+                // Minimal Accent Line
+                Container(
+                  width: 40,
+                  height: 3,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFC9A200),
+                    borderRadius: BorderRadius.circular(2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFC9A200).withOpacity(0.3),
+                        blurRadius: 6,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 25),
+                Text(
+                  page.title.toUpperCase(),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1.2,
+                    color: AppColors.white,
+                    fontFamily: "Inter",
+                    height: 1.1,
+                  ),
+                ),
+                const SizedBox(height: 18),
+                Text(
+                  page.subtitle,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    color: AppColors.white.withOpacity(0.45),
+                    height: 1.6,
+                    fontFamily: "Inter",
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 100), // Space for button/indicators
         ],
       ),
     );
   }
 }
 
-// ─── Particle Painter ────────────────────────────────────────────────────────
-class _ParticlePainter extends CustomPainter {
-  final double progress;
-  final Color color;
-  static const int _count = 22;
-
-  _ParticlePainter({required this.progress, required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rng = Random(42);
-    final paint = Paint()..style = PaintingStyle.fill;
-    for (int i = 0; i < _count; i++) {
-      final baseX = rng.nextDouble() * size.width;
-      final baseY = rng.nextDouble() * size.height;
-      final speed = 0.3 + rng.nextDouble() * 0.7;
-      final radius = 1.2 + rng.nextDouble() * 2.5;
-      final phase = rng.nextDouble();
-
-      final dy =
-          ((progress * speed + phase) % 1.0) * size.height - size.height * 0.1;
-      final dx = baseX + sin((progress * 2 * pi * speed) + phase * 10) * 18;
-
-      paint.color = color.withOpacity(0.1 + rng.nextDouble() * 0.2);
-      canvas.drawCircle(Offset(dx, baseY - dy + size.height), radius, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ParticlePainter old) =>
-      old.progress != progress || old.color != color;
-}
-
-// ─── Animated Bottom Button ───────────────────────────────────────────────────
-class _AnimatedButton extends StatefulWidget {
+class _PremiumActionButton extends StatefulWidget {
   final String label;
   final VoidCallback onTap;
-  final Color accentColor;
 
-  const _AnimatedButton({
-    super.key,
-    required this.label,
-    required this.onTap,
-    required this.accentColor,
-  });
+  const _PremiumActionButton({required this.label, required this.onTap});
 
   @override
-  State<_AnimatedButton> createState() => _AnimatedButtonState();
+  State<_PremiumActionButton> createState() => _PremiumActionButtonState();
 }
 
-class _AnimatedButtonState extends State<_AnimatedButton>
+class _PremiumActionButtonState extends State<_PremiumActionButton>
     with SingleTickerProviderStateMixin {
   late AnimationController _ctrl;
   late Animation<double> _scale;
@@ -301,7 +234,7 @@ class _AnimatedButtonState extends State<_AnimatedButton>
     super.initState();
     _ctrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 150));
-    _scale = Tween<double>(begin: 1.0, end: 0.94)
+    _scale = Tween<double>(begin: 1.0, end: 0.95)
         .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
   }
 
@@ -323,21 +256,24 @@ class _AnimatedButtonState extends State<_AnimatedButton>
       child: ScaleTransition(
         scale: _scale,
         child: Container(
-          width: MediaQuery.of(context).size.width / 1.2,
-          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
+          width: MediaQuery.of(context).size.width * 0.8,
+          padding: const EdgeInsets.symmetric(vertical: 20),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                widget.accentColor,
-                widget.accentColor.withOpacity(0.7),
-              ],
+            gradient: const LinearGradient(
+              colors: [Color(0xFFD4AF37), Color(0xFFC9A200)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
             ),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: Colors.white.withOpacity(0.12),
+              width: 0.8,
+            ),
             boxShadow: [
               BoxShadow(
-                color: widget.accentColor.withOpacity(0.4),
-                blurRadius: 24,
-                offset: const Offset(0, 8),
+                color: const Color(0xFFC9A200).withOpacity(0.35),
+                blurRadius: 20,
+                offset: const Offset(0, 10),
                 spreadRadius: -2,
               ),
             ],
@@ -350,14 +286,14 @@ class _AnimatedButtonState extends State<_AnimatedButton>
                 style: const TextStyle(
                   color: AppColors.white,
                   fontWeight: FontWeight.w900,
-                  fontSize: 14,
-                  letterSpacing: 2.0,
+                  fontSize: 15,
+                  letterSpacing: 2.2,
                   fontFamily: 'Inter',
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
               const Icon(Icons.arrow_forward_ios_rounded,
-                  color: AppColors.white, size: 15),
+                  color: AppColors.white, size: 16),
             ],
           ),
         ),
@@ -366,150 +302,31 @@ class _AnimatedButtonState extends State<_AnimatedButton>
   }
 }
 
-// ─── Main OnboardingScreen ────────────────────────────────────────────────────
-class OnboardingScreen extends StatelessWidget {
-  const OnboardingScreen({super.key});
+class _DotIndicator extends StatelessWidget {
+  final bool isActive;
+
+  const _DotIndicator({required this.isActive});
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<OnboardingProvider>(
-      builder: (context, onboardingProvider, child) {
-        // Standardized Premium Gradients (Deep Charcoal)
-        final List<List<Color>> pageGradients = List.generate(
-          onboardingProvider.pages.length,
-          (_) => [const Color(0xFF1F1F1F), const Color(0xFF181818)],
-        );
-
-        // Standardized Premium Accents (Gold)
-        final List<Color> accentColors = List.generate(
-          onboardingProvider.pages.length,
-          (_) => const Color(0xFFC9A200),
-        );
-
-        final int cur = onboardingProvider.currentPage;
-        final Color curAccent =
-            accentColors[cur.clamp(0, accentColors.length - 1)];
-
-        return Scaffold(
-          backgroundColor: const Color(0xFF1F1F1F),
-          body: Stack(
-            children: [
-              // ── Liquid Swipe pages ─────────────────────────────────
-              LiquidSwipe(
-                pages: onboardingProvider.pages.asMap().entries.map((entry) {
-                  final index = entry.key;
-                  final page = entry.value;
-
-                  return _AnimatedOnboardingPage(
-                    page: page,
-                    gradientColors:
-                        pageGradients[index.clamp(0, pageGradients.length - 1)],
-                    accentColor:
-                        accentColors[index.clamp(0, accentColors.length - 1)],
-                  );
-                }).toList(),
-                enableLoop: false,
-                positionSlideIcon: 0.5,
-                liquidController: onboardingProvider.controller,
-                onPageChangeCallback: (index) async {
-                  await checkAdsAndOpenUrl(context);
-                  onboardingProvider.updateCurrentPage(index);
-                },
-                slideIconWidget: onboardingProvider.currentPage ==
-                        onboardingProvider.pages.length - 1
-                    ? null
-                    : Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF1A1A1A),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: curAccent.withOpacity(0.2), width: 0.8),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.3),
-                              blurRadius: 10,
-                            ),
-                          ],
-                        ),
-                        child: Icon(Icons.chevron_left_rounded,
-                            color: curAccent, size: 20),
-                      ),
-              ),
-
-              // ── Animated dot indicators ────────────────────────────
-              Positioned(
-                bottom: 150,
-                left: 0,
-                right: 0,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    onboardingProvider.pages.length,
-                    (index) {
-                      final bool active =
-                          onboardingProvider.currentPage == index;
-                      final Color dotColor = active ? curAccent : Colors.white.withOpacity(0.1);
-                      
-                      return AnimatedContainer(
-                        duration: const Duration(milliseconds: 350),
-                        curve: Curves.easeOutCubic,
-                        margin: const EdgeInsets.symmetric(horizontal: 5),
-                        width: active ? 32 : 8,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          color: dotColor,
-                          boxShadow: active
-                              ? [
-                                  BoxShadow(
-                                    color: curAccent.withOpacity(0.3),
-                                    blurRadius: 8,
-                                  )
-                                ]
-                              : [],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ),
-
-              // ── Bottom action button (Neumorphic Action) ───────────
-              Positioned(
-                bottom: 50,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 300),
-                    child: _AnimatedButton(
-                      key: ValueKey(cur),
-                      label: cur == onboardingProvider.pages.length - 1
-                          ? 'GET STARTED'
-                          : 'NEXT STEP',
-                      accentColor: curAccent,
-                      onTap: () async {
-                        await checkAdsAndOpenUrl(context);
-                        if (cur == onboardingProvider.pages.length - 1) {
-                          await onboardingProvider.completeOnboarding();
-                          pushAndRemoveUntilWithAnimation(
-                              context, const HomeScreen());
-                        } else {
-                          onboardingProvider.controller.animateToPage(
-                            page: cur + 1,
-                            duration: 700,
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+      margin: const EdgeInsets.symmetric(horizontal: 5),
+      width: isActive ? 35 : 12,
+      height: 6,
+      decoration: BoxDecoration(
+        color: isActive ? const Color(0xFFC9A200) : const Color(0xFF333333),
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: isActive
+            ? [
+                BoxShadow(
+                  color: const Color(0xFFC9A200).withOpacity(0.4),
+                  blurRadius: 8,
+                )
+              ]
+            : [],
+      ),
     );
   }
 }
