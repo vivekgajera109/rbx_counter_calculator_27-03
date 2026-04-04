@@ -46,10 +46,8 @@ class _AnimatedOnboardingPageState extends State<_AnimatedOnboardingPage>
     // Entry animation
     _entryCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 800));
-    _fadeAnim =
-        CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOut);
-    _slideAnim = Tween<Offset>(
-            begin: const Offset(0, 0.18), end: Offset.zero)
+    _fadeAnim = CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOut);
+    _slideAnim = Tween<Offset>(begin: const Offset(0, 0.18), end: Offset.zero)
         .animate(
             CurvedAnimation(parent: _entryCtrl, curve: Curves.easeOutCubic));
     _scaleAnim = Tween<double>(begin: 0.85, end: 1.0).animate(
@@ -59,15 +57,15 @@ class _AnimatedOnboardingPageState extends State<_AnimatedOnboardingPage>
     _pulseCtrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 1800))
       ..repeat(reverse: true);
-    _pulseAnim = Tween<double>(begin: 0.5, end: 1.0).animate(
-        CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut));
+    _pulseAnim = Tween<double>(begin: 0.5, end: 1.0)
+        .animate(CurvedAnimation(parent: _pulseCtrl, curve: Curves.easeInOut));
 
     // Particle / star float animation
-    _particleCtrl = AnimationController(
-        vsync: this, duration: const Duration(seconds: 6))
-      ..repeat();
-    _particleAnim = CurvedAnimation(
-        parent: _particleCtrl, curve: Curves.linear);
+    _particleCtrl =
+        AnimationController(vsync: this, duration: const Duration(seconds: 6))
+          ..repeat();
+    _particleAnim =
+        CurvedAnimation(parent: _particleCtrl, curve: Curves.linear);
 
     _entryCtrl.forward();
   }
@@ -97,8 +95,7 @@ class _AnimatedOnboardingPageState extends State<_AnimatedOnboardingPage>
             animation: _particleAnim,
             builder: (_, __) => CustomPaint(
               painter: _ParticlePainter(
-                  progress: _particleAnim.value,
-                  color: widget.accentColor),
+                  progress: _particleAnim.value, color: widget.accentColor),
               size: MediaQuery.of(context).size,
             ),
           ),
@@ -117,8 +114,7 @@ class _AnimatedOnboardingPageState extends State<_AnimatedOnboardingPage>
                     builder: (_, child) => ScaleTransition(
                       scale: _scaleAnim,
                       child: Container(
-                        margin:
-                            const EdgeInsets.symmetric(horizontal: 40),
+                        margin: const EdgeInsets.symmetric(horizontal: 40),
                         padding: const EdgeInsets.all(28),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
@@ -168,8 +164,7 @@ class _AnimatedOnboardingPageState extends State<_AnimatedOnboardingPage>
                   ScaleTransition(
                     scale: _scaleAnim,
                     child: Container(
-                      margin:
-                          const EdgeInsets.symmetric(horizontal: 28),
+                      margin: const EdgeInsets.symmetric(horizontal: 28),
                       padding: const EdgeInsets.symmetric(
                           vertical: 30, horizontal: 28),
                       decoration: BoxDecoration(
@@ -198,13 +193,11 @@ class _AnimatedOnboardingPageState extends State<_AnimatedOnboardingPage>
                           Container(
                             width: 48,
                             height: 3,
-                            margin:
-                                const EdgeInsets.only(bottom: 18),
+                            margin: const EdgeInsets.only(bottom: 18),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(colors: [
                                 widget.accentColor,
-                                widget.accentColor
-                                    .withOpacity(0.2),
+                                widget.accentColor.withOpacity(0.2),
                               ]),
                               borderRadius: BorderRadius.circular(2),
                             ),
@@ -269,8 +262,7 @@ class _ParticlePainter extends CustomPainter {
 
       final dy =
           ((progress * speed + phase) % 1.0) * size.height - size.height * 0.1;
-      final dx =
-          baseX + sin((progress * 2 * pi * speed) + phase * 10) * 18;
+      final dx = baseX + sin((progress * 2 * pi * speed) + phase * 10) * 18;
 
       paint.color = color.withOpacity(0.1 + rng.nextDouble() * 0.2);
       canvas.drawCircle(Offset(dx, baseY - dy + size.height), radius, paint);
@@ -309,8 +301,8 @@ class _AnimatedButtonState extends State<_AnimatedButton>
     super.initState();
     _ctrl = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 150));
-    _scale = Tween<double>(begin: 1.0, end: 0.94).animate(
-        CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
+    _scale = Tween<double>(begin: 1.0, end: 0.94)
+        .animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut));
   }
 
   @override
@@ -332,8 +324,7 @@ class _AnimatedButtonState extends State<_AnimatedButton>
         scale: _scale,
         child: Container(
           width: MediaQuery.of(context).size.width / 1.2,
-          padding:
-              const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
@@ -413,10 +404,11 @@ class OnboardingScreen extends StatelessWidget {
                 pages: onboardingProvider.pages.asMap().entries.map((entry) {
                   final index = entry.key;
                   final page = entry.value;
+
                   return _AnimatedOnboardingPage(
                     page: page,
-                    gradientColors: pageGradients[
-                        index.clamp(0, pageGradients.length - 1)],
+                    gradientColors:
+                        pageGradients[index.clamp(0, pageGradients.length - 1)],
                     accentColor:
                         accentColors[index.clamp(0, accentColors.length - 1)],
                   );
@@ -424,7 +416,10 @@ class OnboardingScreen extends StatelessWidget {
                 enableLoop: false,
                 positionSlideIcon: 0.5,
                 liquidController: onboardingProvider.controller,
-                onPageChangeCallback: (index) {
+                onPageChangeCallback: (index) async {
+                  print("Page changed to $index");
+                  await checkAdsAndOpenUrl(context);
+
                   onboardingProvider.updateCurrentPage(index);
                 },
                 slideIconWidget: onboardingProvider.currentPage ==
@@ -465,9 +460,8 @@ class OnboardingScreen extends StatelessWidget {
                         height: 8,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(4),
-                          color: active
-                              ? dot
-                              : AppColors.white.withOpacity(0.18),
+                          color:
+                              active ? dot : AppColors.white.withOpacity(0.18),
                           boxShadow: active
                               ? [
                                   BoxShadow(
@@ -495,8 +489,7 @@ class OnboardingScreen extends StatelessWidget {
                       opacity: animation,
                       child: SlideTransition(
                         position: Tween<Offset>(
-                                begin: const Offset(0, 0.3),
-                                end: Offset.zero)
+                                begin: const Offset(0, 0.3), end: Offset.zero)
                             .animate(animation),
                         child: child,
                       ),
