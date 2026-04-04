@@ -14,56 +14,66 @@ class AllCalculatorScren extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: const CommonAppBar(
-        title: "All Calculator",
-        subtitle: "ROBOX COUNTERS",
-        showBackButton: true,
-      ),
-      body: Column(
-        children: [
-          const BanerAdsScreen(), // Top Banner Ad
-          Expanded(
-            child: Consumer<CalculatorProvider>(
-              builder: (context, calculatorProvider, child) {
-                final calculators = calculatorProvider.calculators;
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        await checkAdsAndOpenUrl(context);
+        if (context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: const CommonAppBar(
+          title: "All Calculator",
+          subtitle: "ROBOX COUNTERS",
+          showBackButton: true,
+        ),
+        body: Column(
+          children: [
+            const BanerAdsScreen(), // Top Banner Ad
+            Expanded(
+              child: Consumer<CalculatorProvider>(
+                builder: (context, calculatorProvider, child) {
+                  final calculators = calculatorProvider.calculators;
 
-                return ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 26),
-                  physics: const BouncingScrollPhysics(),
-                  itemCount: (calculators.length / 2).ceil(),
-                  itemBuilder: (context, index) {
-                    int firstIndex = index * 2;
-                    int secondIndex = firstIndex + 1;
+                  return ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(20, 10, 20, 26),
+                    physics: const BouncingScrollPhysics(),
+                    itemCount: (calculators.length / 2).ceil(),
+                    itemBuilder: (context, index) {
+                      int firstIndex = index * 2;
+                      int secondIndex = firstIndex + 1;
 
-                    if (firstIndex >= calculators.length) return null;
+                      if (firstIndex >= calculators.length) return null;
 
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 20),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: _CalculatorFeatureCard(
-                                item: calculators[firstIndex]),
-                          ),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            child: secondIndex < calculators.length
-                                ? _CalculatorFeatureCard(
-                                    item: calculators[secondIndex])
-                                : const SizedBox.shrink(),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                );
-              },
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 20),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: _CalculatorFeatureCard(
+                                  item: calculators[firstIndex]),
+                            ),
+                            const SizedBox(width: 20),
+                            Expanded(
+                              child: secondIndex < calculators.length
+                                  ? _CalculatorFeatureCard(
+                                      item: calculators[secondIndex])
+                                  : const SizedBox.shrink(),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
-          ),
-          const BanerAdsScreen(), // Double Stack: Banner
-        ],
+            const BanerAdsScreen(), // Double Stack: Banner
+          ],
+        ),
       ),
     );
   }

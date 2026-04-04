@@ -11,48 +11,58 @@ class SettingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const BanerAdsScreen(), // Double Stack: Banner
-        ],
-      ),
-      appBar: const CommonAppBar(
-        title: "Settings",
-        subtitle: "CONFIG CENTER",
-        showBackButton: true,
-      ),
-      body: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Column(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        await checkAdsAndOpenUrl(context);
+        if (context.mounted) {
+          Navigator.of(context).pop();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        bottomNavigationBar: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const BanerAdsScreen(), // Top Banner Ad
-            const SizedBox(height: 20),
-            TitelCard(
-              onTap: () async {
-                await checkAdsAndOpenUrl(context);
-              },
-              title: "Share App",
-              icon: AppIcons.shareApp,
-            ),
-            TitelCard(
-              onTap: () async {
-                await checkAdsAndOpenUrl(context);
-              },
-              title: "Rate Us",
-              icon: AppIcons.rateUs,
-            ),
-            TitelCard(
-              onTap: () async {
-                await checkAdsAndOpenUrl(context);
-              },
-              title: "Privacy Policy",
-              icon: AppIcons.privacyPolicy,
-            ),
-            const SizedBox(height: 40),
+            const BanerAdsScreen(), // Double Stack: Banner
           ],
+        ),
+        appBar: const CommonAppBar(
+          title: "Settings",
+          subtitle: "CONFIG CENTER",
+          showBackButton: true,
+        ),
+        body: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            children: [
+              const BanerAdsScreen(), // Top Banner Ad
+              const SizedBox(height: 20),
+              TitelCard(
+                onTap: () async {
+                  await checkAdsAndOpenUrl(context);
+                },
+                title: "Share App",
+                icon: AppIcons.shareApp,
+              ),
+              TitelCard(
+                onTap: () async {
+                  await checkAdsAndOpenUrl(context);
+                },
+                title: "Rate Us",
+                icon: AppIcons.rateUs,
+              ),
+              TitelCard(
+                onTap: () async {
+                  await checkAdsAndOpenUrl(context);
+                },
+                title: "Privacy Policy",
+                icon: AppIcons.privacyPolicy,
+              ),
+              const SizedBox(height: 40),
+            ],
+          ),
         ),
       ),
     );
