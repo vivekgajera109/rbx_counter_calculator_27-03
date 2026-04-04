@@ -136,8 +136,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                   borderRadius: BorderRadius.circular(18),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.neonGreen
-                                          .withOpacity(0.35),
+                                      color:
+                                          AppColors.neonGreen.withOpacity(0.35),
                                       blurRadius: 16,
                                     ),
                                   ],
@@ -151,8 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               width15,
                               Expanded(
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       "Your RBX Balance",
@@ -165,7 +164,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                     ),
                                     const SizedBox(height: 4),
                                     TweenAnimationBuilder<double>(
-                                      duration: const Duration(milliseconds: 1500),
+                                      duration:
+                                          const Duration(milliseconds: 1500),
                                       curve: Curves.easeOutExpo,
                                       tween: Tween<double>(
                                         begin: 0,
@@ -192,12 +192,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 14, vertical: 7),
                                 decoration: BoxDecoration(
-                                  color:
-                                      AppColors.neonGreen.withOpacity(0.12),
+                                  color: AppColors.neonGreen.withOpacity(0.12),
                                   borderRadius: BorderRadius.circular(20),
                                   border: Border.all(
-                                    color: AppColors.neonGreen
-                                        .withOpacity(0.2),
+                                    color: AppColors.neonGreen.withOpacity(0.2),
                                   ),
                                 ),
                                 child: Row(
@@ -240,16 +238,14 @@ class _HomeScreenState extends State<HomeScreen> {
                               value: (wallet.balance % 1000) / 1000,
                               backgroundColor:
                                   AppColors.surfaceLight.withOpacity(0.2),
-                              valueColor:
-                                  const AlwaysStoppedAnimation<Color>(
-                                      AppColors.neonGreen),
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                  AppColors.neonGreen),
                               minHeight: 4,
                             ),
                           ),
                           const SizedBox(height: 8),
                           Row(
-                            mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 "Next milestone",
@@ -261,8 +257,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Text(
                                 "${((wallet.balance ~/ 1000) + 1) * 1000} RBX",
                                 style: TextStyle(
-                                  color: AppColors.neonGreen
-                                      .withOpacity(0.7),
+                                  color: AppColors.neonGreen.withOpacity(0.7),
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -323,8 +318,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         final item = provider.items[index];
                         final accentColor =
                             _cardAccents[index % _cardAccents.length];
-                        final cardIcon =
-                            _cardIcons[index % _cardIcons.length];
+                        final cardIcon = _cardIcons[index % _cardIcons.length];
 
                         return _HomeFeatureCard(
                           item: item,
@@ -364,12 +358,13 @@ class _HomeFeatureCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
-        await checkAdsAndOpenUrl(context)
-            .then((value) => log("Link opened"))
-            .catchError((error) => log("Error opening link: $error"));
+        // await checkAdsAndOpenUrl(context)
+        //     .then((value) => log("Link opened"))
+        //     .catchError((error) => log("Error opening link: $error"));
 
         if (item.destination != null) {
           Future.delayed(const Duration(seconds: 1), () {
+            log("Navigating to ${item.destination}");
             if (item.destination != null) {
               navigateWithAnimation(context, item.destination!);
             }
@@ -428,8 +423,8 @@ class _HomeFeatureCard extends StatelessWidget {
                 ),
                 if (item.showAdsTag)
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: accentColor.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(8),
