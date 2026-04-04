@@ -15,11 +15,15 @@ class QuizScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CommonAppBar(
-        title: "Quiz Time",
-        showBackButton: true,
+      backgroundColor: AppColors.background,
+      appBar: const CommonAppBar(
+          title: "Quiz Time", subtitle: "INTEL ENGINE", showBackButton: true),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const BanerAdsScreen(),
+        ],
       ),
-      bottomNavigationBar: NativeAdsScreen(),
       body: Consumer<QuizProvider>(
         builder: (context, provider, child) {
           if (provider.isCompleted) {
@@ -35,55 +39,83 @@ class QuizScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 16),
-                
-                // Progress Header HUD
+                const SizedBox(height: 20),
+
+                // Progress Header HUD (Neumorphic Style)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 24, vertical: 18),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          AppColors.neonBlue.withOpacity(0.12),
-                          const Color(0xFF132F4C),
-                        ],
+                      gradient: const LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
+                        colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
                       ),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(24),
                       border: Border.all(
-                        color: AppColors.neonBlue.withOpacity(0.2),
+                        color: Colors.white.withOpacity(0.04),
+                        width: 0.35,
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.4),
+                          offset: const Offset(8, 8),
+                          blurRadius: 20,
+                        ),
+                      ],
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          "Question ${provider.currentIndex + 1} of ${provider.questions.length}",
-                          style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
-                          ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              "CURRENT PROGRESS".toUpperCase(),
+                              style: TextStyle(
+                                color: AppColors.white.withOpacity(0.35),
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 1.0,
+                                fontFamily: 'Inter',
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              "Question ${provider.currentIndex + 1} of ${provider.questions.length}"
+                                  .toUpperCase(),
+                              style: const TextStyle(
+                                color: AppColors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: -0.2,
+                                fontFamily: 'Inter',
+                              ),
+                            ),
+                          ],
                         ),
                         // Circular progress representation
                         Container(
-                          width: 40,
-                          height: 40,
+                          width: 44,
+                          height: 44,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            border: Border.all(color: AppColors.neonBlue.withOpacity(0.3), width: 3),
+                            color: const Color(0xFF181818),
+                            border: Border.all(
+                                color: const Color(0xFFC9A200).withOpacity(0.3),
+                                width: 2),
                           ),
                           child: Center(
                             child: Text(
-                               "${((provider.currentIndex + 1) / provider.questions.length * 100).toInt()}%",
-                               style: const TextStyle(
-                                 color: AppColors.neonBlue,
-                                 fontSize: 10,
-                                 fontWeight: FontWeight.bold,
-                               ),
+                              "${((provider.currentIndex + 1) / provider.questions.length * 100).toInt()}%",
+                              style: const TextStyle(
+                                color: Color(0xFFC9A200),
+                                fontSize: 11,
+                                fontWeight: FontWeight.w900,
+                                fontFamily: 'Inter',
+                              ),
                             ),
                           ),
                         ),
@@ -91,93 +123,110 @@ class QuizScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                
-                const SizedBox(height: 30),
-                
+
+                const SizedBox(height: 40),
+
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20.0),
                   child: Column(
                     children: [
-                      // Massive Question Card
+                      // Massive Question Card (Proper Premium)
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 24, vertical: 45),
                         decoration: BoxDecoration(
-                          color: AppColors.surface.withOpacity(0.6),
-                          borderRadius: BorderRadius.circular(28),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFF282828), Color(0xFF1A1A1A)],
+                          ),
+                          borderRadius: BorderRadius.circular(30),
                           border: Border.all(
-                            color: AppColors.neonPurple.withOpacity(0.2),
-                            width: 1.5,
+                            color: Colors.white.withOpacity(0.04),
+                            width: 0.35,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.neonPurple.withOpacity(0.08),
+                              color: Colors.black.withOpacity(0.4),
+                              offset: const Offset(10, 10),
                               blurRadius: 30,
-                              offset: const Offset(0, 10),
                             ),
                           ],
                         ),
                         child: Column(
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 14, vertical: 8),
                               decoration: BoxDecoration(
-                                color: AppColors.neonPurple.withOpacity(0.15),
+                                color: const Color(0xFF181818),
                                 borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                    color: const Color(0xFFC9A200)
+                                        .withOpacity(0.2),
+                                    width: 0.8),
                               ),
-                              child: Text(
+                              child: const Text(
                                 "CHALLENGE",
                                 style: TextStyle(
-                                  color: AppColors.neonPurple,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w800,
-                                  letterSpacing: 1.5,
+                                  color: Color(0xFFC9A200),
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 2.0,
+                                  fontFamily: 'Inter',
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 20),
+                            const SizedBox(height: 25),
                             Text(
                               currentQuestion.question,
                               style: const TextStyle(
                                 color: AppColors.white,
-                                fontSize: 22,
-                                fontWeight: FontWeight.w700,
-                                height: 1.3,
+                                fontSize: 21,
+                                fontWeight: FontWeight.w800,
+                                height: 1.4,
+                                fontFamily: 'Inter',
+                                letterSpacing: -0.2,
                               ),
                               textAlign: TextAlign.center,
                             ),
                           ],
                         ),
                       ),
-                      
-                      const SizedBox(height: 30),
-                      
-                      // Answer Toggles
+
+                      const SizedBox(height: 40),
+
+                      // Answer Options (Modern Neumorphic)
                       ...currentQuestion.options.map(
                         (option) {
-                          bool isCorrectOption = option == currentQuestion.correctAnswer;
-                          bool isSelectedOption = option == provider.selectedOption;
+                          bool isCorrectOption =
+                              option == currentQuestion.correctAnswer;
+                          bool isSelectedOption =
+                              option == provider.selectedOption;
                           bool hasResponded = provider.selectedOption != null;
 
-                          Color borderColor = AppColors.surfaceLight.withOpacity(0.3);
-                          Color bgColor = AppColors.surface.withOpacity(0.5);
-                          Color textColor = AppColors.subTextColor;
-                          IconData trailingIcon = Icons.radio_button_unchecked_rounded;
-                          Color iconColor = AppColors.subTextColor.withOpacity(0.5);
+                          Color edgeColor = Colors.white.withOpacity(0.04);
+                          Color tileColor = const Color(0xFF1E1E1E);
+                          Color textColor = AppColors.white.withOpacity(0.5);
+                          IconData trailingIcon = Icons.circle_outlined;
+                          Color iconColor = Colors.white.withOpacity(0.1);
 
                           if (hasResponded) {
                             if (isCorrectOption) {
-                              borderColor = AppColors.neonGreen;
-                              bgColor = AppColors.neonGreen.withOpacity(0.12);
+                              edgeColor =
+                                  const Color(0xFF22C55E).withOpacity(0.5);
+                              tileColor = const Color(0xFF1A2E22);
                               textColor = AppColors.white;
                               trailingIcon = Icons.check_circle_rounded;
-                              iconColor = AppColors.neonGreen;
+                              iconColor = const Color(0xFF22C55E);
                             } else if (isSelectedOption) {
-                              borderColor = AppColors.neonPink;
-                              bgColor = AppColors.neonPink.withOpacity(0.12);
+                              edgeColor =
+                                  const Color(0xFFEF4444).withOpacity(0.5);
+                              tileColor = const Color(0xFF2E1A1A);
                               textColor = AppColors.white;
                               trailingIcon = Icons.cancel_rounded;
-                              iconColor = AppColors.neonPink;
+                              iconColor = const Color(0xFFEF4444);
                             }
                           }
 
@@ -188,40 +237,52 @@ class QuizScreen extends StatelessWidget {
                                   }
                                 : null,
                             child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
+                              duration: const Duration(milliseconds: 300),
                               width: double.infinity,
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-                              margin: const EdgeInsets.only(bottom: 12),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 22, vertical: 20),
+                              margin: const EdgeInsets.only(bottom: 16),
                               decoration: BoxDecoration(
-                                color: bgColor,
-                                borderRadius: BorderRadius.circular(20),
+                                color: tileColor,
+                                borderRadius: BorderRadius.circular(22),
                                 border: Border.all(
-                                  color: borderColor,
-                                  width: hasResponded && (isCorrectOption || isSelectedOption) ? 2 : 1.5,
+                                  color: edgeColor,
+                                  width: hasResponded &&
+                                          (isCorrectOption || isSelectedOption)
+                                      ? 1.5
+                                      : 0.6,
                                 ),
-                                boxShadow: hasResponded && (isCorrectOption || isSelectedOption) 
-                                  ? [BoxShadow(color: borderColor.withOpacity(0.15), blurRadius: 15)]
-                                  : [],
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.3),
+                                    offset: const Offset(5, 5),
+                                    blurRadius: 10,
+                                  ),
+                                ],
                               ),
                               child: Row(
                                 children: [
                                   Expanded(
                                     child: Text(
-                                      option,
+                                      option.toUpperCase(),
                                       style: TextStyle(
                                         color: textColor,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w800,
+                                        letterSpacing: 0.5,
+                                        fontFamily: 'Inter',
                                       ),
                                     ),
                                   ),
-                                  Icon(trailingIcon, color: iconColor, size: 24),
+                                  Icon(trailingIcon,
+                                      color: iconColor, size: 22),
                                 ],
                               ),
                             ),
                           );
                         },
                       ),
+                      const SizedBox(height: 20),
                     ],
                   ),
                 ),

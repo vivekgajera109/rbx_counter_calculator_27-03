@@ -1,7 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
@@ -30,82 +26,88 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     final provider = context.read<CalculatorProvider>();
 
     return Scaffold(
-      bottomNavigationBar: NativeAdsScreen(),
-      appBar: CommonAppBar(title: widget.model.title, showBackButton: true),
+      backgroundColor: AppColors.background,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const BanerAdsScreen(),
+        ],
+      ),
+      appBar: CommonAppBar(
+          title: widget.model.title,
+          subtitle: "CONVERT ENGINE",
+          showBackButton: true),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Header Card with Icon
+              // Header Card with Icon (Neumorphic)
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: AppColors.surface.withOpacity(0.6),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
+                  ),
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(
-                    color: AppColors.neonPurple.withOpacity(0.15),
-                    width: 1,
+                    color: Colors.white.withOpacity(0.04),
+                    width: 0.35,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.neonPurple.withOpacity(0.06),
-                      blurRadius: 30,
-                      offset: const Offset(0, 8),
+                      color: Colors.black.withOpacity(0.4),
+                      offset: const Offset(8, 8),
+                      blurRadius: 20,
                     ),
                   ],
                 ),
                 child: Row(
                   children: [
                     Container(
-                      width: 56,
-                      height: 56,
+                      width: 58,
+                      height: 58,
                       decoration: BoxDecoration(
-                        color: AppColors.neonPurple.withOpacity(0.12),
-                        borderRadius: BorderRadius.circular(16),
+                        color: const Color(0xFF181818),
+                        shape: BoxShape.circle,
                         border: Border.all(
-                          color: AppColors.neonPurple.withOpacity(0.2),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.neonPurple.withOpacity(0.2),
-                            blurRadius: 16,
-                          ),
-                        ],
+                            color: Colors.white.withOpacity(0.04), width: 1),
                       ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          widget.model.icon,
-                          color: AppColors.neonPurple,
-                          width: 28,
-                          height: 28,
-                        ),
+                      padding: const EdgeInsets.all(16),
+                      child: SvgPicture.asset(
+                        widget.model.icon,
+                        color: Colors.white,
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: 18),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "Convert",
+                            "CONVERT FROM".toUpperCase(),
                             style: TextStyle(
-                              color: AppColors.subTextColor,
-                              fontSize: 13,
+                              color: AppColors.white.withOpacity(0.35),
+                              fontSize: 11,
                               fontWeight: FontWeight.w500,
-                              letterSpacing: 0.5,
+                              letterSpacing: 0.8,
+                              fontFamily: 'Inter',
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            "${widget.model.from} to ${widget.model.to}",
+                            "${widget.model.from} to ${widget.model.to}"
+                                .toUpperCase(),
                             style: const TextStyle(
                               color: AppColors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.3,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.2,
+                              fontFamily: 'Inter',
                             ),
                           ),
                         ],
@@ -115,144 +117,102 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 35),
 
-              // Input Field Area
+              // Input Area (Modern Neumorphic)
               Text(
-                "Enter amount",
+                "ENTER AMOUNT".toUpperCase(),
+                textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppColors.subTextColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+                  color: AppColors.white.withOpacity(0.3),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.5,
+                  fontFamily: 'Inter',
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.neonBlue.withOpacity(0.05),
-                      blurRadius: 15,
-                      spreadRadius: 2,
-                    ),
-                  ],
+                  color: const Color(0xFF181818),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                      color: Colors.white.withOpacity(0.03), width: 0.8),
                 ),
                 child: TextField(
                   controller: controller,
                   keyboardType: TextInputType.number,
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
-                      color: AppColors.neonBlue,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold),
+                      color: AppColors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.0,
+                      fontFamily: 'Inter'),
                   decoration: InputDecoration(
-                    labelText: "Amount in ${widget.model.from}",
-                    labelStyle: TextStyle(
-                      color: AppColors.subTextColor.withOpacity(0.8),
-                      fontSize: 15,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    floatingLabelStyle: const TextStyle(
-                      color: AppColors.neonBlue,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                      child: Icon(
-                        Icons.calculate_rounded,
-                        color: AppColors.neonBlue.withOpacity(0.8),
-                        size: 24,
-                      ),
-                    ),
-                    prefixIconConstraints:
-                        const BoxConstraints(minWidth: 50, minHeight: 50),
+                    hintText: "0.0",
+                    hintStyle:
+                        TextStyle(color: AppColors.white.withOpacity(0.1)),
                     contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 20),
-                    filled: true,
-                    fillColor: AppColors.surface,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide:
-                          BorderSide(color: AppColors.surfaceLight, width: 1),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide:
-                          BorderSide(color: AppColors.surfaceLight, width: 1),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(
-                          color: AppColors.neonBlue, width: 1.5),
+                        horizontal: 24, vertical: 24),
+                    border: InputBorder.none,
+                    suffixText: widget.model.from.toUpperCase(),
+                    suffixStyle: const TextStyle(
+                      color: Color(0xFFC9A200),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w900,
                     ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 35),
 
-              // Glowing Convert Button
-              CommonOutlineButton(
-                onTap: () {
-                  FocusScope.of(context).unfocus(); // Dismiss keyboard
+              // Convert Button
+              CommonButton(
+                onPressed: () {
+                  FocusScope.of(context).unfocus();
                   final value = double.tryParse(controller.text) ?? 0.0;
                   setState(() {
                     result = provider.convert(value, widget.model);
                   });
                 },
-                title: 'Convert Now',
+                title: 'CONVERT NOW',
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 35),
 
-              // Result Display
+              // Result Display (Premium Neumorphic)
               if (result != null)
                 Container(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(28),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        AppColors.neonGreen.withOpacity(0.12),
-                        const Color(0xFF132F4C),
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(28),
+                    color: const Color(0xFF1E1E1E),
+                    borderRadius: BorderRadius.circular(30),
                     border: Border.all(
-                      color: AppColors.neonGreen.withOpacity(0.3),
-                      width: 1.5,
+                      color: const Color(0xFFC9A200).withOpacity(0.1),
+                      width: 1,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.neonGreen.withOpacity(0.15),
-                        blurRadius: 40,
-                        offset: const Offset(0, 10),
+                        color: Colors.black.withOpacity(0.4),
+                        offset: const Offset(10, 10),
+                        blurRadius: 30,
                       ),
                     ],
                   ),
                   child: Column(
                     children: [
-                      // Little accent line at top
-                      Container(
-                        height: 4,
-                        width: 40,
-                        decoration: BoxDecoration(
-                          color: AppColors.neonGreen,
-                          borderRadius: BorderRadius.circular(2),
+                      Text(
+                        "CONVERTED RESULT".toUpperCase(),
+                        style: TextStyle(
+                          color: AppColors.white.withOpacity(0.3),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 2.0,
                         ),
                       ),
                       const SizedBox(height: 20),
-                      Text(
-                        "Converted Amount",
-                        style: TextStyle(
-                          color: AppColors.subTextColor,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 0.5,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Row(
@@ -271,38 +231,33 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                                 return Text(
                                   value.toStringAsFixed(1),
                                   style: const TextStyle(
-                                    color: AppColors.neonGreen,
-                                    fontSize: 42,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 1,
+                                    color: Color(0xFFC9A200),
+                                    fontSize: 48,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: -1.0,
                                     height: 1.1,
+                                    fontFamily: 'Inter',
                                   ),
                                 );
                               },
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(width: 10),
                             Text(
-                              widget.model.to,
-                              style: TextStyle(
-                                color: AppColors.neonGreen.withOpacity(0.8),
+                              widget.model.to.toUpperCase(),
+                              style: const TextStyle(
+                                color: Color(0xFFC9A200),
                                 fontSize: 18,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 30),
                       CommonOutlineButton(
                         onTap: () async {
-                          await checkAdsAndOpenUrl(context)
-                              .then(
-                                (value) => log("Link opened"),
-                              )
-                              .catchError(
-                                (error) => log("Error opening link: $error"),
-                              );
-                          Future.delayed(const Duration(seconds: 1), () {
+                          await checkAdsAndOpenUrl(context);
+                          Future.delayed(const Duration(milliseconds: 100), () {
                             setState(() {
                               result = null;
                               controller.clear();
@@ -310,11 +265,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                             });
                           });
                         },
-                        title: 'Done',
-                        borderColor: AppColors.neonGreen.withOpacity(0.5),
-                        textColor: AppColors.neonGreen,
-                        boxShadow: false,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                        title: 'DONE',
                       ),
                     ],
                   ),

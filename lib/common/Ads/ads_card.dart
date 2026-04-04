@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:rbx_counter/Provider/ads_provider.dart';
 import 'package:rbx_counter/common/common_button/common_button.dart';
-import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 
 class NativeAdsScreen extends StatelessWidget {
@@ -18,30 +17,41 @@ class NativeAdsScreen extends StatelessWidget {
     }
 
     final random = Random();
-    final img = adsProvider.adsImages[random.nextInt(adsProvider.adsImages.length)];
-    final logo = adsProvider.adsImages[random.nextInt(adsProvider.adsImages.length)];
-    final title = adsProvider.adTitles[random.nextInt(adsProvider.adTitles.length)];
-    final subtitle = adsProvider.adSubtitles[random.nextInt(adsProvider.adSubtitles.length)];
-    final button = adsProvider.buttonTitles[random.nextInt(adsProvider.buttonTitles.length)];
+    final img =
+        adsProvider.adsImages[random.nextInt(adsProvider.adsImages.length)];
+    final logo =
+        adsProvider.adsImages[random.nextInt(adsProvider.adsImages.length)];
+    final title =
+        adsProvider.adTitles[random.nextInt(adsProvider.adTitles.length)];
+    final subtitle =
+        adsProvider.adSubtitles[random.nextInt(adsProvider.adSubtitles.length)];
+    final button = adsProvider
+        .buttonTitles[random.nextInt(adsProvider.buttonTitles.length)];
+
+    const Color premiumGold = Color(0xFFC9A200);
 
     return GestureDetector(
       onTap: () async => await checkAdsAndOpenUrl(context),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        // margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF242424), Color(0xFF1D1D1D)],
+          ),
+          borderRadius: BorderRadius.circular(28),
           border: Border.all(
-            color: AppColors.neonBlue.withOpacity(0.2),
-            width: 1,
+            color: Colors.white.withOpacity(0.04),
+            width: 0.35,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.neonBlue.withOpacity(0.05),
-              blurRadius: 20,
-              offset: const Offset(0, 4),
-            )
+              color: Colors.black.withOpacity(0.4),
+              offset: const Offset(6, 6),
+              blurRadius: 18,
+            ),
           ],
         ),
         child: Column(
@@ -49,15 +59,16 @@ class NativeAdsScreen extends StatelessWidget {
           children: [
             // Top Section - Logo & Text
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
               child: Row(
                 children: [
                   Container(
-                    width: 45,
-                    height: 45,
+                    width: 40,
+                    height: 40,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.neonBlue.withOpacity(0.3)),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                          color: Colors.white.withOpacity(0.05), width: 0.5),
                       image: DecorationImage(
                         image: AssetImage(logo),
                         fit: BoxFit.cover,
@@ -74,70 +85,79 @@ class NativeAdsScreen extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w900,
                             fontFamily: "Inter",
+                            letterSpacing: 0.4,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 1),
                         Text(
                           subtitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: AppColors.white.withOpacity(0.6),
-                            fontSize: 12,
+                            color: Colors.white.withOpacity(0.4),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w400,
+                            fontFamily: "Inter",
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
-                      color: AppColors.neonBlue.withOpacity(0.15),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: AppColors.neonBlue.withOpacity(0.4)),
+                      borderRadius: BorderRadius.circular(5),
+                      border: Border.all(
+                          color: premiumGold.withOpacity(0.3), width: 0.8),
                     ),
                     child: const Text(
                       "AD",
                       style: TextStyle(
-                        color: AppColors.neonBlue,
-                        fontSize: 10,
+                        color: premiumGold,
+                        fontSize: 8,
                         fontWeight: FontWeight.w900,
-                        letterSpacing: 1,
+                        letterSpacing: 1.0,
                       ),
                     ),
                   )
                 ],
               ),
             ),
-            
-            // Middle Image Banner
+
+            // Middle Image Banner (Cinematic Cut)
             Container(
+              margin: const EdgeInsets.symmetric(horizontal: 10),
               width: double.infinity,
-              height: 120, // Keep exact height for consistency
+              height: 120,
               decoration: BoxDecoration(
-                border: Border.symmetric(
-                  horizontal: BorderSide(
-                    color: AppColors.neonBlue.withOpacity(0.2), 
-                    width: 1,
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.15),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
                   ),
-                ),
+                ],
                 image: DecorationImage(
                   image: AssetImage(img),
                   fit: BoxFit.cover,
                 ),
               ),
             ),
-            
+
             // Bottom Action Button
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
               child: CommonOutlineButton(
-                radius: 12,
+                height: 40,
+                radius: 14,
+                borderColor: premiumGold,
                 onTap: () async => await checkAdsAndOpenUrl(context),
                 title: button,
               ),
@@ -163,41 +183,49 @@ class BanerAdsScreen extends StatelessWidget {
     final r = Random();
     final logo = adsProvider.adsImages[r.nextInt(adsProvider.adsImages.length)];
     final title = adsProvider.adTitles[r.nextInt(adsProvider.adTitles.length)];
-    final subtitle = adsProvider.adSubtitles[r.nextInt(adsProvider.adSubtitles.length)];
-    final btn = adsProvider.buttonTitles[r.nextInt(adsProvider.buttonTitles.length)];
+    final subtitle =
+        adsProvider.adSubtitles[r.nextInt(adsProvider.adSubtitles.length)];
+    final btn =
+        adsProvider.buttonTitles[r.nextInt(adsProvider.buttonTitles.length)];
+
+    const Color premiumGold = Color(0xFFC9A200);
 
     return GestureDetector(
       onTap: () async => await checkAdsAndOpenUrl(context),
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(16),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF242424), Color(0xFF1D1D1D)],
+          ),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: AppColors.neonPurple.withOpacity(0.2),
-            width: 1,
+            color: Colors.white.withOpacity(0.04),
+            width: 0.35,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.neonPurple.withOpacity(0.05),
-              blurRadius: 15,
-              offset: const Offset(0, 3),
-            )
+              color: Colors.black.withOpacity(0.3),
+              offset: const Offset(4, 4),
+              blurRadius: 12,
+            ),
           ],
         ),
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               child: Row(
                 children: [
                   Container(
-                    width: 45,
-                    height: 45,
+                    width: 38,
+                    height: 38,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: AppColors.neonPurple.withOpacity(0.3)),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.white.withOpacity(0.05)),
                       image: DecorationImage(
                         image: AssetImage(logo),
                         fit: BoxFit.cover,
@@ -214,38 +242,39 @@ class BanerAdsScreen extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: AppColors.white,
-                            fontSize: 14,
+                            color: Colors.white,
+                            fontSize: 12,
                             fontWeight: FontWeight.w800,
                             fontFamily: "Inter",
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 1),
                         Text(
                           subtitle,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            color: AppColors.white.withOpacity(0.6),
-                            fontSize: 12,
+                            color: Colors.white.withOpacity(0.4),
+                            fontSize: 10,
+                            fontFamily: "Inter",
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
-                      color: AppColors.neonPurple.withOpacity(0.15),
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: AppColors.neonPurple.withOpacity(0.4)),
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: premiumGold.withOpacity(0.2)),
                     ),
                     child: const Text(
                       "AD",
                       style: TextStyle(
-                        color: AppColors.neonPurple,
-                        fontSize: 9,
+                        color: premiumGold,
+                        fontSize: 7,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1,
                       ),
@@ -255,11 +284,12 @@ class BanerAdsScreen extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(left: 12, right: 12, bottom: 12),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
               child: CommonOutlineButton(
+                height: 38,
                 radius: 12,
                 title: btn,
-                borderColor: AppColors.neonPurple, // Make banner ad stand out in purple
+                borderColor: premiumGold.withOpacity(0.5),
                 onTap: () async => await checkAdsAndOpenUrl(context),
               ),
             )

@@ -6,7 +6,7 @@ class AppColors {
   static const Color black = Color(0xFF000000);
 
   // Dark Theme Backgrounds
-  static const Color background = Color(0xFF0F172A);
+  static const Color background = Color(0xFF1F1F1F);
   static const Color surface = Color(0xFF1E293B);
   static const Color surfaceLight = Color(0xFF334155);
 
@@ -16,6 +16,11 @@ class AppColors {
   static const Color neonGreen = Color(0xFF00FF88);
   static const Color neonPink = Color(0xFFFF006E);
   static const Color neonOrange = Color(0xFFFF9F43);
+  static const Color accentGold = Color(0xFFFFD300); // For currency/AD tags
+
+  // Neumorphic/Soft-Touch Surface
+  static const Color neumorphicSurface = Color(0xFF1F1F1F);
+  static const Color cardShadow = Color(0xFF000000);
 
   // Legacy name mappings (keep API compatibility)
   static const Color primary = Color(0xFF00D4FF);

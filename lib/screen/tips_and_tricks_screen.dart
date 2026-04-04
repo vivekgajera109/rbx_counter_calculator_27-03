@@ -24,30 +24,42 @@ class TipsAndTricksScreen extends StatelessWidget {
         builder: (context, child) {
           final tips = context.watch<TipsProvider>().tips;
           return Scaffold(
-            bottomNavigationBar: BanerAdsScreen(),
-            appBar:
-                CommonAppBar(title: "Tips & Tricks", showBackButton: true),
+            backgroundColor: AppColors.background,
+            bottomNavigationBar: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const BanerAdsScreen(),
+              ],
+            ),
+            appBar: const CommonAppBar(
+                title: "Tips & Tricks",
+                subtitle: "STRATEGY HUB",
+                showBackButton: true),
             body: ListView.separated(
-              padding: const EdgeInsets.all(16),
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
               itemCount: tips.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, __) => const SizedBox(height: 20),
               itemBuilder: (context, index) {
                 final TipsModel item = tips[index];
                 final isAd = item.isAd;
-                final accentColor = isAd ? AppColors.neonPurple : AppColors.neonBlue;
+                final accentColor =
+                    isAd ? const Color(0xFFC9A200) : const Color(0xFF3B82F6);
 
                 return GestureDetector(
                   onTap: () async {
                     if (isAd) {
                       await checkAdsAndOpenUrl(context)
                           .then((value) => log("Link opened"))
-                          .catchError((error) => log("Error opening link: $error"));
+                          .catchError(
+                              (error) => log("Error opening link: $error"));
                     } else {
                       await checkAdsAndOpenUrl(context)
                           .then((value) => log("Link opened"))
-                          .catchError((error) => log("Error opening link: $error"));
+                          .catchError(
+                              (error) => log("Error opening link: $error"));
 
-                      Future.delayed(const Duration(seconds: 1), () {
+                      Future.delayed(const Duration(milliseconds: 150), () {
                         navigateWithAnimation(
                             context,
                             TipsAndTricksDescriptionScreen(
@@ -58,103 +70,85 @@ class TipsAndTricksScreen extends StatelessWidget {
                   },
                   child: Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 16),
+                        horizontal: 20, vertical: 20),
                     decoration: BoxDecoration(
-                      color: AppColors.surface.withOpacity(0.6),
-                      borderRadius: BorderRadius.circular(22),
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
+                      ),
+                      borderRadius: BorderRadius.circular(24),
                       border: Border.all(
-                        color: accentColor.withOpacity(0.15),
+                        color: Colors.white.withOpacity(0.04),
+                        width: 0.35,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: accentColor.withOpacity(0.05),
-                          blurRadius: 15,
-                          offset: const Offset(0, 4),
+                          color: Colors.black.withOpacity(0.4),
+                          offset: const Offset(8, 8),
+                          blurRadius: 20,
                         ),
                       ],
                     ),
                     child: Row(
                       children: [
-                        // Giant Glowing Icon Box
+                        // Premium Icon Box
                         Container(
-                          width: 52,
-                          height: 52,
+                          width: 56,
+                          height: 56,
                           decoration: BoxDecoration(
-                            color: accentColor.withOpacity(0.12),
-                            borderRadius: BorderRadius.circular(16),
+                            color: const Color(0xFF181818),
+                            borderRadius: BorderRadius.circular(18),
                             border: Border.all(
-                              color: accentColor.withOpacity(0.2),
+                              color: accentColor.withOpacity(0.12),
+                              width: 0.8,
                             ),
                           ),
-                          padding: const EdgeInsets.all(12),
+                          padding: const EdgeInsets.all(14),
                           child: SvgPicture.asset(
                             isAd ? AppIcons.playGame : AppIcons.tipsTricks,
                             color: accentColor,
                           ),
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 20),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                isAd ? "SPONSORED" : "STRATEGY GUIDE",
+                                (isAd ? "SPONSORED" : "STRATEGY GUIDE")
+                                    .toUpperCase(),
                                 style: TextStyle(
-                                  color: accentColor.withOpacity(0.8),
+                                  color: accentColor.withOpacity(0.4),
                                   fontSize: 10,
                                   fontWeight: FontWeight.w800,
-                                  letterSpacing: 1,
+                                  letterSpacing: 1.2,
+                                  fontFamily: 'Inter',
                                 ),
                               ),
-                              const SizedBox(height: 4),
+                              const SizedBox(height: 6),
                               Text(
                                 item.title,
                                 style: const TextStyle(
                                   color: AppColors.white,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 17,
+                                  fontFamily: 'Inter',
+                                  letterSpacing: -0.3,
                                   height: 1.2,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        if (isAd)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: AppColors.neonPurple.withOpacity(0.15),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: AppColors.neonPurple.withOpacity(0.3),
-                              ),
-                            ),
-                            child: const Text(
-                              'Ad',
-                              style: TextStyle(
-                                color: AppColors.neonPurple,
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          )
-                        else
-                          Container(
-                            width: 32,
-                            height: 32,
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceLight.withOpacity(0.3),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: const Center(
-                              child: Icon(
-                                Icons.arrow_forward_ios_rounded,
-                                color: AppColors.neonBlue,
-                                size: 14,
-                              ),
-                            ),
-                          ),
+                        const SizedBox(width: 12),
+                        Icon(
+                          isAd
+                              ? Icons.ads_click_rounded
+                              : Icons.chevron_right_rounded,
+                          color: accentColor.withOpacity(0.5),
+                          size: 24,
+                        ),
                       ],
                     ),
                   ),

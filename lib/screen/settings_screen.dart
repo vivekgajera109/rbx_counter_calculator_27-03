@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:rbx_counter/common/Ads/ads_card.dart';
 import 'package:rbx_counter/common/common_app_bar/common_app_bar.dart';
 import 'package:rbx_counter/common/common_card/title_card.dart';
+import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/constants/app_icons.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 
@@ -11,16 +12,23 @@ class SettingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: const NativeAdsScreen(),
+      backgroundColor: AppColors.background,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const BanerAdsScreen(),
+        ],
+      ),
       appBar: const CommonAppBar(
         title: "Settings",
+        subtitle: "CONFIG CENTER",
         showBackButton: true,
       ),
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(
           children: [
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             TitelCard(
               onTap: () async {
                 await checkAdsAndOpenUrl(context);

@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:rbx_counter/Provider/onboarding_provider.dart';
-import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 import 'package:rbx_counter/screen/home_screen.dart';
 import 'package:rbx_counter/screen/onboarding_screen.dart';
@@ -15,26 +14,39 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   bool _navigated = false;
   late AnimationController _pulseController;
+  late AnimationController _shimmerController;
   late Animation<double> _pulseAnimation;
   late Animation<double> _glowAnimation;
+  late Animation<double> _shimmerAnimation;
 
   @override
   void initState() {
     super.initState();
+    // Logo Breathing 
     _pulseController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1800),
+      duration: const Duration(milliseconds: 2000),
     )..repeat(reverse: true);
     
-    _pulseAnimation = Tween<double>(begin: 0.95, end: 1.05).animate(
+    _pulseAnimation = Tween<double>(begin: 0.96, end: 1.04).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOutSine),
     );
 
-    _glowAnimation = Tween<double>(begin: 30.0, end: 70.0).animate(
+    _glowAnimation = Tween<double>(begin: 40.0, end: 100.0).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOutSine),
+    );
+
+    // Shimmer Effect 
+    _shimmerController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2500),
+    )..repeat();
+
+    _shimmerAnimation = Tween<double>(begin: -1.5, end: 1.5).animate(
+      CurvedAnimation(parent: _shimmerController, curve: Curves.linear),
     );
 
     _startSplash();
@@ -43,17 +55,17 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void dispose() {
     _pulseController.dispose();
+    _shimmerController.dispose();
     super.dispose();
   }
 
   Future<void> _startSplash() async {
-    await Future.delayed(const Duration(seconds: 3));
+    await Future.delayed(const Duration(seconds: 4)); // 4 Sec cinematic hold
 
     if (!mounted || _navigated) return;
     _navigated = true;
 
     final onboardingDone = await OnboardingProvider.isOnboardingCompleted();
-
     await checkAdsAndOpenUrl(context);
 
     if (!mounted) return;
@@ -61,7 +73,7 @@ class _SplashScreenState extends State<SplashScreen>
     Navigator.pushReplacement(
       context,
       PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 1000),
+        transitionDuration: const Duration(milliseconds: 1200),
         pageBuilder: (context, animation, secondaryAnimation) =>
             FadeTransition(
           opacity: animation,
@@ -73,41 +85,38 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    const Color premiumGold = Color(0xFFC9A200);
+    
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Colors.black, // Pure black for cinematic depth
       body: Stack(
         alignment: Alignment.center,
         children: [
-          // Cyberpunk Grid Background
+          // 1. Cinematic Atmosphere (Stardust & Glow)
           Positioned.fill(
-            child: Opacity(
-              opacity: 0.05,
-              child: CustomPaint(
-                painter: _GridPainter(color: AppColors.neonBlue),
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  center: Alignment.center,
+                  radius: 1.5,
+                  colors: [
+                    const Color(0xFF1A1A1A),
+                    Colors.black,
+                  ],
+                ),
               ),
             ),
           ),
           
-          // Core Radial Glow
-          AnimatedBuilder(
-            animation: _pulseController,
-            builder: (context, child) {
-              return Container(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: Alignment.center,
-                    radius: 1.0,
-                    colors: [
-                      AppColors.neonBlue.withOpacity(0.15 * _pulseController.value),
-                      AppColors.background,
-                    ],
-                  ),
-                ),
-              );
-            },
+          // Floating Stardust Particles
+          Positioned.fill(
+            child: _StardustBackground(
+              progress: _pulseController.value,
+              color: Colors.white,
+            ),
           ),
-          
-          // Logo & Outer Glow Animation
+
+          // 2. Logo with Heroic Shimmer 
           Center(
             child: AnimatedBuilder(
               animation: _pulseController,
@@ -119,27 +128,55 @@ class _SplashScreenState extends State<SplashScreen>
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.neonBlue.withOpacity(0.3),
+                          color: premiumGold.withOpacity(0.08),
                           blurRadius: _glowAnimation.value,
-                          spreadRadius: _glowAnimation.value / 3,
+                          spreadRadius: _glowAnimation.value / 4,
                         ),
                         BoxShadow(
-                          color: AppColors.neonPurple.withOpacity(0.2),
-                          blurRadius: _glowAnimation.value * 1.5,
-                          spreadRadius: _glowAnimation.value / 4,
+                          color: Colors.black.withOpacity(0.6),
+                          offset: const Offset(20, 20),
+                          blurRadius: 40,
                         ),
                       ],
                     ),
-                    child: Container(
-                      width: 150,
-                      height: 150,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: AssetImage('assets/icons/app_logo.png'),
-                          fit: BoxFit.cover,
-                        ),
-                      ),
+                    child: AnimatedBuilder(
+                      animation: _shimmerController,
+                      builder: (context, child) {
+                        return ShaderMask(
+                          shaderCallback: (bounds) {
+                            return LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              stops: [
+                                _shimmerAnimation.value - 0.2,
+                                _shimmerAnimation.value,
+                                _shimmerAnimation.value + 0.2,
+                              ],
+                              colors: [
+                                Colors.white.withOpacity(0.0),
+                                Colors.white.withOpacity(0.6),
+                                Colors.white.withOpacity(0.0),
+                              ],
+                            ).createShader(bounds);
+                          },
+                          blendMode: BlendMode.srcOver,
+                          child: Container(
+                            width: 220,
+                            height: 220,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white.withOpacity(0.08),
+                                width: 0.5,
+                              ),
+                              image: const DecorationImage(
+                                image: AssetImage('assets/icons/app_logo.png'),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 );
@@ -147,28 +184,57 @@ class _SplashScreenState extends State<SplashScreen>
             ),
           ),
 
-          // Loading Text at bottom
+          // 3. Elegant Loading HUD 
           Positioned(
-            bottom: 60,
-            child: Row(
+            bottom: 100,
+            left: 50,
+            right: 50,
+            child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 16,
-                  height: 16,
-                  margin: const EdgeInsets.only(right: 12),
-                  child: const CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: AppColors.neonBlue,
-                  ),
+                // Glowing Progress Bar
+                Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Container(
+                      height: 1.5,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.05),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: 1.0),
+                      duration: const Duration(seconds: 4),
+                      builder: (context, value, _) => FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: value,
+                        child: Container(
+                          height: 1.5,
+                          decoration: BoxDecoration(
+                            color: premiumGold,
+                            boxShadow: [
+                              BoxShadow(
+                                color: premiumGold.withOpacity(0.8),
+                                blurRadius: 10,
+                                spreadRadius: 1,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 24),
                 Text(
-                  "INITIALIZING DASHBOARD...",
+                   "INTEL ENGINE ACTIVATED",
                   style: TextStyle(
-                    color: AppColors.neonBlue.withOpacity(0.8),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 2,
+                    color: Colors.white.withOpacity(0.3),
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 4.0,
                     fontFamily: "Inter",
                   ),
                 ),
@@ -181,26 +247,39 @@ class _SplashScreenState extends State<SplashScreen>
   }
 }
 
-class _GridPainter extends CustomPainter {
+// Cinematic Stardust Background
+class _StardustBackground extends StatelessWidget {
+  final double progress;
   final Color color;
-  _GridPainter({required this.color});
+
+  const _StardustBackground({required this.progress, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      painter: _StardustPainter(progress: progress, color: color),
+    );
+  }
+}
+
+class _StardustPainter extends CustomPainter {
+  final double progress;
+  final Color color;
+
+  _StardustPainter({required this.progress, required this.color});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1.0;
-
-    const double spacing = 40.0;
+    final paint = Paint()..color = color.withOpacity(0.12);
     
-    for (double i = 0; i < size.width; i += spacing) {
-      canvas.drawLine(Offset(i, 0), Offset(i, size.height), paint);
-    }
-    for (double i = 0; i < size.height; i += spacing) {
-      canvas.drawLine(Offset(0, i), Offset(size.width, i), paint);
+    // Consistent "Dust" movement
+    for (int i = 0; i < 30; i++) {
+       double x = (i * 123.456) % size.width;
+       double y = (i * 789.012 - (progress * 50)) % size.height;
+       canvas.drawCircle(Offset(x, y), 0.8, paint);
     }
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }

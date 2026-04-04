@@ -7,6 +7,7 @@ import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/helper/navigation_helper/navigation_helper.dart';
 import 'package:rbx_counter/screen/home_screen.dart';
 import 'package:provider/provider.dart';
+import 'package:rbx_counter/common/Ads/ads_card.dart';
 import '../Provider/quiz_provider.dart';
 import '../common/common_app_bar/common_app_bar.dart';
 
@@ -25,12 +26,12 @@ class _QuizCompletedScreenState extends State<QuizCompletedScreen> {
     super.initState();
     _confettiController =
         ConfettiController(duration: const Duration(seconds: 4));
-    
+
     // Process rewards as soon as the screen loads
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final quizProvider = Provider.of<QuizProvider>(context, listen: false);
       final wallet = Provider.of<WalletProvider>(context, listen: false);
-      
+
       final earned = quizProvider.score * 10;
       if (earned > 0) {
         wallet.addBalance(earned);
@@ -50,76 +51,93 @@ class _QuizCompletedScreenState extends State<QuizCompletedScreen> {
     final provider = Provider.of<QuizProvider>(context, listen: false);
 
     return Scaffold(
-      appBar: const CommonAppBar(title: "Congratulations!"),
+      backgroundColor: AppColors.background,
+      appBar: const CommonAppBar(
+          title: "Quiz Result",
+          subtitle: "PERFORMANCE REPORT",
+          showBackButton: false),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const BanerAdsScreen(),
+        ],
+      ),
       body: Stack(
         children: [
           Padding(
-            padding: const EdgeInsets.all(24.0),
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Score Result Custom HUD Card 
+                // Score Result (Premium Neumorphic Card)
                 Container(
-                  padding: const EdgeInsets.all(32),
+                  width: double.infinity,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 32, vertical: 45),
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        AppColors.neonBlue.withOpacity(0.12),
-                        const Color(0xFF132F4C),
-                      ],
+                    gradient: const LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
+                      colors: [Color(0xFF282828), Color(0xFF1A1A1A)],
                     ),
-                    borderRadius: BorderRadius.circular(32),
+                    borderRadius: BorderRadius.circular(36),
                     border: Border.all(
-                      color: AppColors.neonBlue.withOpacity(0.3),
-                      width: 1.5,
+                      color: Colors.white.withOpacity(0.04),
+                      width: 0.35,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.neonBlue.withOpacity(0.15),
-                        blurRadius: 40,
-                        offset: const Offset(0, 10),
+                        color: Colors.black.withOpacity(0.5),
+                        offset: const Offset(15, 15),
+                        blurRadius: 35,
+                      ),
+                      BoxShadow(
+                        color: Colors.white.withOpacity(0.01),
+                        offset: const Offset(-8, -8),
+                        blurRadius: 20,
                       ),
                     ],
                   ),
                   child: Column(
                     children: [
-                       // Avatar/Trophy badge
-                       Container(
-                        width: 90,
-                        height: 90,
+                      // Trophy / Achievement Badge
+                      Container(
+                        width: 100,
+                        height: 100,
                         decoration: BoxDecoration(
-                          color: AppColors.neonBlue.withOpacity(0.1),
+                          color: const Color(0xFF181818),
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.neonBlue.withOpacity(0.5), width: 2),
+                          border: Border.all(
+                              color: const Color(0xFFC9A200).withOpacity(0.2),
+                              width: 1.5),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.neonBlue.withOpacity(0.3),
-                              blurRadius: 20,
+                              color: Colors.black.withOpacity(0.4),
+                              blurRadius: 15,
                             ),
                           ],
                         ),
                         child: const Center(
                           child: Icon(
-                            Icons.verified_rounded,
-                            color: AppColors.neonBlue,
-                            size: 50,
+                            Icons.emoji_events_rounded,
+                            color: Color(0xFFC9A200),
+                            size: 52,
                           ),
                         ),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 30),
 
                       Text(
-                        "QUIZ CLEARED",
+                        "MISSION ACCOMPLISHED".toUpperCase(),
                         style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 2,
-                          color: AppColors.neonBlue.withOpacity(0.8),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 2.0,
+                          color: AppColors.white.withOpacity(0.3),
+                          fontFamily: 'Inter',
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 12),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -129,88 +147,108 @@ class _QuizCompletedScreenState extends State<QuizCompletedScreen> {
                           Text(
                             "${provider.score}",
                             style: const TextStyle(
-                              fontSize: 56,
-                              fontWeight: FontWeight.w800,
+                              fontSize: 64,
+                              fontWeight: FontWeight.w900,
                               color: AppColors.white,
                               height: 1,
+                              fontFamily: 'Inter',
+                              letterSpacing: -2.0,
                             ),
                           ),
                           Text(
                             " / ${provider.questions.length}",
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 24,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.subTextColor,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF404040),
+                              fontFamily: 'Inter',
                             ),
                           ),
                         ],
                       ),
-                      
-                      const SizedBox(height: 24),
 
-                      // Reward badge
+                      const SizedBox(height: 35),
+
+                      // Reward HUD (Silver/Gold Neumorphic)
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 22, vertical: 18),
                         decoration: BoxDecoration(
-                          color: AppColors.neonGreen.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: AppColors.neonGreen.withOpacity(0.3)),
+                          color: const Color(0xFF161616),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                              color: const Color(0xFFC9A200).withOpacity(0.15),
+                              width: 0.8),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.add_circle, color: AppColors.neonGreen, size: 24),
-                            const SizedBox(width: 10),
+                            const Icon(Icons.stars_rounded,
+                                color: Color(0xFFC9A200), size: 24),
+                            const SizedBox(width: 14),
                             Text(
-                              "${provider.score * 10} RBX EARNED",
+                              "+${provider.score * 10} RBX EARNED",
                               style: const TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.5,
-                                color: AppColors.neonGreen,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 0.8,
+                                color: AppColors.white,
+                                fontFamily: 'Inter',
                               ),
                             ),
-                         ],
+                          ],
                         ),
                       ),
                     ],
                   ),
                 ),
-                
-                const SizedBox(height: 48),
-                
-                // Go home button
+
+                const SizedBox(height: 50),
+
+                // Back to Home Action
                 GestureDetector(
-                    onTap: () {
-                      provider.resetQuiz();
-                      pushAndRemoveUntilWithAnimation(context, const HomeScreen());
-                    },
-                    child: Container(
-                      width: double.infinity,
-                      height: 60,
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: AppColors.neonBlue.withOpacity(0.3),
-                          width: 1,
-                        ),
+                  onTap: () {
+                    provider.resetQuiz();
+                    pushAndRemoveUntilWithAnimation(
+                        context, const HomeScreen());
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
                       ),
-                      child: const Center(
-                        child: Text(
-                          "BACK TO HOME",
-                          style: TextStyle(
-                            fontFamily: "Inter",
-                            color: AppColors.neonBlue,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 16,
-                            letterSpacing: 1,
-                          ),
+                      borderRadius: BorderRadius.circular(22),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.04),
+                        width: 0.35,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.4),
+                          offset: const Offset(8, 8),
+                          blurRadius: 20,
+                        ),
+                      ],
+                    ),
+                    child: const Center(
+                      child: Text(
+                        "DISMISS REPORT",
+                        style: TextStyle(
+                          fontFamily: "Inter",
+                          color: AppColors.white,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                          letterSpacing: 1.5,
                         ),
                       ),
                     ),
                   ),
+                ),
               ],
             ),
           ),
@@ -222,13 +260,11 @@ class _QuizCompletedScreenState extends State<QuizCompletedScreen> {
               blastDirectionality: BlastDirectionality.explosive,
               shouldLoop: false,
               colors: const [
-                AppColors.neonBlue,
-                AppColors.neonPurple,
-                AppColors.neonGreen,
-                Colors.yellow,
+                Color(0xFFC9A200),
+                AppColors.white,
                 Colors.orange,
               ],
-              numberOfParticles: 40,
+              numberOfParticles: 45,
               maxBlastForce: 25,
             ),
           ),

@@ -21,72 +21,67 @@ class TitelCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 22),
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         decoration: BoxDecoration(
-          color: AppColors.surface.withOpacity(0.6),
-          borderRadius: BorderRadius.circular(22),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
+          ),
+          borderRadius: BorderRadius.circular(24),
           border: Border.all(
-            color: AppColors.neonBlue.withOpacity(0.15),
-            width: 1,
+            color: Colors.white.withOpacity(0.04),
+            width: 0.35,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColors.neonBlue.withOpacity(0.05),
+              color: Colors.black.withOpacity(0.4),
+              offset: const Offset(8, 8),
               blurRadius: 20,
-              offset: const Offset(0, 6),
+            ),
+            BoxShadow(
+              color: Colors.white.withOpacity(0.01),
+              offset: const Offset(-4, -4),
+              blurRadius: 10,
             ),
           ],
         ),
         child: Row(
           children: [
             Container(
-              width: 48,
-              height: 48,
+              width: 52,
+              height: 52,
               decoration: BoxDecoration(
-                color: AppColors.neonBlue.withOpacity(0.12),
-                borderRadius: BorderRadius.circular(14),
+                color: const Color(0xFF181818),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: AppColors.neonBlue.withOpacity(0.2),
+                  color: const Color(0xFFC9A200).withOpacity(0.15),
+                  width: 0.8,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.neonBlue.withOpacity(0.15),
-                    blurRadius: 10,
-                  ),
-                ],
               ),
-              padding: const EdgeInsets.all(12),
-              child: SvgPicture.asset(icon, color: AppColors.neonBlue, height: 24),
+              padding: const EdgeInsets.all(14),
+              child: SvgPicture.asset(icon, color: const Color(0xFFC9A200), height: 24),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 18),
             Expanded(
               child: Text(
-                title,
+                title.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   color: AppColors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.3,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.8,
+                  fontFamily: 'Inter',
                 ),
               ),
             ),
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.surfaceLight.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Center(
-                child: Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  color: AppColors.neonBlue,
-                  size: 16,
-                ),
-              ),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: Colors.white.withOpacity(0.2),
+              size: 24,
             ),
           ],
         ),

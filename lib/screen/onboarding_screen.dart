@@ -374,29 +374,24 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Consumer<OnboardingProvider>(
       builder: (context, onboardingProvider, child) {
-        final List<List<Color>> pageGradients = [
-          [const Color(0xFF070E1C), const Color(0xFF0F2040)],
-          [const Color(0xFF0E0722), const Color(0xFF1E0F42)],
-          [const Color(0xFF081318), const Color(0xFF0F2228)],
-          [const Color(0xFF081008), const Color(0xFF122412)],
-          [const Color(0xFF1C0808), const Color(0xFF3A1010)],
-          [const Color(0xFF060E14), const Color(0xFF0A2230)],
-        ];
+        // Standardized Premium Gradients (Deep Charcoal)
+        final List<List<Color>> pageGradients = List.generate(
+          onboardingProvider.pages.length,
+          (_) => [const Color(0xFF1F1F1F), const Color(0xFF181818)],
+        );
 
-        final List<Color> accentColors = [
-          AppColors.neonBlue,
-          AppColors.neonPurple,
-          AppColors.neonBlue,
-          AppColors.neonGreen,
-          AppColors.neonPink,
-          AppColors.neonBlue,
-        ];
+        // Standardized Premium Accents (Gold)
+        final List<Color> accentColors = List.generate(
+          onboardingProvider.pages.length,
+          (_) => const Color(0xFFC9A200),
+        );
 
         final int cur = onboardingProvider.currentPage;
         final Color curAccent =
             accentColors[cur.clamp(0, accentColors.length - 1)];
 
         return Scaffold(
+          backgroundColor: const Color(0xFF1F1F1F),
           body: Stack(
             children: [
               // ── Liquid Swipe pages ─────────────────────────────────
@@ -417,30 +412,34 @@ class OnboardingScreen extends StatelessWidget {
                 positionSlideIcon: 0.5,
                 liquidController: onboardingProvider.controller,
                 onPageChangeCallback: (index) async {
-                  print("Page changed to $index");
                   await checkAdsAndOpenUrl(context);
-
                   onboardingProvider.updateCurrentPage(index);
                 },
                 slideIconWidget: onboardingProvider.currentPage ==
                         onboardingProvider.pages.length - 1
                     ? null
                     : Container(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: AppColors.surface.withOpacity(0.6),
+                          color: const Color(0xFF1A1A1A),
                           shape: BoxShape.circle,
                           border: Border.all(
-                              color: curAccent.withOpacity(0.4), width: 1.5),
+                              color: curAccent.withOpacity(0.2), width: 0.8),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.3),
+                              blurRadius: 10,
+                            ),
+                          ],
                         ),
-                        child: Icon(Icons.arrow_back_ios_new_rounded,
-                            color: curAccent, size: 16),
+                        child: Icon(Icons.chevron_left_rounded,
+                            color: curAccent, size: 20),
                       ),
               ),
 
               // ── Animated dot indicators ────────────────────────────
               Positioned(
-                bottom: 120,
+                bottom: 150,
                 left: 0,
                 right: 0,
                 child: Row(
@@ -450,23 +449,22 @@ class OnboardingScreen extends StatelessWidget {
                     (index) {
                       final bool active =
                           onboardingProvider.currentPage == index;
-                      final Color dot =
-                          accentColors[index.clamp(0, accentColors.length - 1)];
+                      final Color dotColor = active ? curAccent : Colors.white.withOpacity(0.1);
+                      
                       return AnimatedContainer(
                         duration: const Duration(milliseconds: 350),
                         curve: Curves.easeOutCubic,
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        width: active ? 36 : 8,
-                        height: 8,
+                        margin: const EdgeInsets.symmetric(horizontal: 5),
+                        width: active ? 32 : 8,
+                        height: 6,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(4),
-                          color:
-                              active ? dot : AppColors.white.withOpacity(0.18),
+                          color: dotColor,
                           boxShadow: active
                               ? [
                                   BoxShadow(
-                                    color: dot.withOpacity(0.6),
-                                    blurRadius: 10,
+                                    color: curAccent.withOpacity(0.3),
+                                    blurRadius: 8,
                                   )
                                 ]
                               : [],
@@ -477,28 +475,19 @@ class OnboardingScreen extends StatelessWidget {
                 ),
               ),
 
-              // ── Bottom action button ───────────────────────────────
+              // ── Bottom action button (Neumorphic Action) ───────────
               Positioned(
-                bottom: 44,
+                bottom: 50,
                 left: 0,
                 right: 0,
                 child: Center(
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
-                    transitionBuilder: (child, animation) => FadeTransition(
-                      opacity: animation,
-                      child: SlideTransition(
-                        position: Tween<Offset>(
-                                begin: const Offset(0, 0.3), end: Offset.zero)
-                            .animate(animation),
-                        child: child,
-                      ),
-                    ),
                     child: _AnimatedButton(
                       key: ValueKey(cur),
                       label: cur == onboardingProvider.pages.length - 1
-                          ? 'LAUNCH'
-                          : 'PROCEED',
+                          ? 'GET STARTED'
+                          : 'NEXT STEP',
                       accentColor: curAccent,
                       onTap: () async {
                         await checkAdsAndOpenUrl(context);

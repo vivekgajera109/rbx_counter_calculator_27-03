@@ -88,41 +88,39 @@ class _CommonButtonState extends State<CommonButton>
         scale: _scaleAnimation,
         child: Container(
           margin: widget.margin ?? const EdgeInsets.symmetric(horizontal: 20),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(widget.borderRadius!),
             gradient: isDisabled
                 ? null
-                : (widget.backgroundColor == null
-                    ? const LinearGradient(
-                        colors: AppColors.neonGradient,
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      )
-                    : null),
+                : const LinearGradient(
+                    colors: [
+                      Color(0xFF282828),
+                      Color(0xFF1A1A1A),
+                    ],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
             color: isDisabled
                 ? AppColors.surfaceLight.withOpacity(0.5)
                 : widget.backgroundColor,
             boxShadow: widget.boxShadow && !isDisabled
                 ? [
                     BoxShadow(
-                      color: (widget.backgroundColor ?? AppColors.neonPurple)
-                          .withOpacity(0.4),
-                      blurRadius: 20,
-                      offset: const Offset(0, 6),
+                      color: Colors.white.withOpacity(0.02),
+                      offset: const Offset(-4, -4),
+                      blurRadius: 10,
                     ),
                     BoxShadow(
-                      color: AppColors.neonBlue.withOpacity(0.2),
-                      blurRadius: 40,
-                      spreadRadius: -5,
+                      color: Colors.black.withOpacity(0.4),
+                      offset: const Offset(6, 6),
+                      blurRadius: 15,
                     ),
                   ]
                 : [],
             border: Border.all(
-              color: isDisabled
-                  ? Colors.transparent
-                  : AppColors.neonBlue.withOpacity(0.3),
-              width: 1,
+              color: Colors.white.withOpacity(0.05),
+              width: 0.35,
             ),
           ),
           child: Center(
@@ -131,19 +129,17 @@ class _CommonButtonState extends State<CommonButton>
               style: widget.style?.copyWith(
                     fontFamily: "Inter",
                     letterSpacing: 2.0,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     color: isDisabled
                         ? AppColors.subTextColor
                         : (widget.textColor ?? AppColors.white),
                   ) ??
-                  AppTextStyle.bold20.copyWith(
+                  const TextStyle(
                     fontFamily: "Inter",
                     letterSpacing: 2.0,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 16,
-                    color: isDisabled
-                        ? AppColors.subTextColor
-                        : (widget.textColor ?? AppColors.white),
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: AppColors.white,
                   ),
             ),
           ),
@@ -222,9 +218,7 @@ class _CommonOutlineButtonState extends State<CommonOutlineButton>
 
   @override
   Widget build(BuildContext context) {
-    final bool hasBorderOverride =
-        widget.borderColor != null && widget.borderColor != Colors.transparent;
-    final bool isDisabled = widget.onTap == null;
+    final isDisabled = widget.onTap == null;
 
     return GestureDetector(
       onTapDown: _onTapDown,
@@ -240,50 +234,44 @@ class _CommonOutlineButtonState extends State<CommonOutlineButton>
         scale: _scaleAnimation,
         child: Container(
           width: widget.width ?? double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
           alignment: Alignment.center,
           margin: const EdgeInsets.symmetric(vertical: 5),
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: const Color(0xFF181818),
             border: Border.all(
-              color: isDisabled
-                  ? AppColors.subTextColor.withOpacity(0.3)
-                  : (widget.borderColor ?? AppColors.neonBlue),
-              width: hasBorderOverride ? 2 : 1.5,
+              color: const Color(0xFFC9A200).withOpacity(0.35),
+              width: 0.8,
             ),
-            borderRadius: BorderRadius.circular(widget.radius ?? 16),
-            boxShadow: (widget.boxShadow && !isDisabled)
-                ? [
-                    BoxShadow(
-                      color: (widget.borderColor ?? AppColors.neonBlue)
-                          .withOpacity(0.2),
-                      blurRadius: 15,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : [],
+            borderRadius: BorderRadius.circular(widget.radius ?? 14),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.2),
+                offset: const Offset(4, 4),
+                blurRadius: 10,
+              ),
+            ],
           ),
           child: widget.child ??
               Text(
                 widget.title.toUpperCase(),
                 style: widget.style?.copyWith(
                       fontFamily: "Inter",
-                      letterSpacing: 2.0,
-                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w700,
                       color: isDisabled
                           ? AppColors.subTextColor
-                          : (widget.textColor ??
-                              (widget.borderColor ?? AppColors.neonBlue)),
+                          : (widget.textColor ?? const Color(0xFFC9A200)),
                     ) ??
-                    AppTextStyle.semiBold15.copyWith(
-                      fontFamily: "Inter",
-                      letterSpacing: 2.0,
-                      fontWeight: FontWeight.w800,
-                      color: isDisabled
-                          ? AppColors.subTextColor
-                          : (widget.textColor ??
-                              (widget.borderColor ?? AppColors.neonBlue)),
-                    ),
+                  TextStyle(
+                    fontFamily: "Inter",
+                    letterSpacing: 1.5,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    color: isDisabled
+                        ? AppColors.subTextColor
+                        : (widget.textColor ?? const Color(0xFFC9A200)),
+                  ),
                 textAlign: TextAlign.center,
               ),
         ),

@@ -1,7 +1,5 @@
 // ignore_for_file: deprecated_member_use
 
-import 'dart:developer';
-
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -60,64 +58,58 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
       lottieAsset: winAmount > 0 ? 'assets/lottie/Trophy.json' : null,
       onButtonPressed: () async {
         Navigator.pop(context);
-        await checkAdsAndOpenUrl(context)
-            .then(
-              (value) => log("Link opened"),
-            )
-            .catchError(
-              (error) => log("Error opening link: $error"),
-            );
+        await checkAdsAndOpenUrl(context);
         Navigator.pop(context);
       },
     );
   }
 
-  final segmentColors = [
-    AppColors.neonBlue.withOpacity(0.8),
-    AppColors.neonPurple.withOpacity(0.8),
-    AppColors.neonGreen.withOpacity(0.8),
-    AppColors.neonPink.withOpacity(0.8),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:
-          const CommonAppBar(title: "Lucky Spin Wheel", showBackButton: true),
+      backgroundColor: AppColors.background,
+      appBar: const CommonAppBar(
+          title: "Lucky Spin Wheel",
+          subtitle: "CHANCE ENGINE",
+          showBackButton: true),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const BanerAdsScreen(),
+        ],
+      ),
       body: Stack(
         children: [
           Consumer<SpinWheelProvider>(
             builder: (context, provider, child) {
               return SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
                 child: Column(
                   children: [
-                    const SizedBox(height: 24),
-                    // HUD Banner
+                    const SizedBox(height: 20),
+                    // HUD Banner (Neumorphic Style)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 24, vertical: 16),
+                            horizontal: 24, vertical: 18),
                         decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              AppColors.neonPurple.withOpacity(0.12),
-                              const Color(0xFF13111C),
-                            ],
+                          gradient: const LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
+                            colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
                           ),
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(
-                            color: AppColors.neonPurple.withOpacity(0.2),
-                            width: 1,
+                            color: Colors.white.withOpacity(0.04),
+                            width: 0.35,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.neonPurple.withOpacity(0.08),
-                              blurRadius: 30,
-                              offset: const Offset(0, 10),
-                            )
+                              color: Colors.black.withOpacity(0.4),
+                              offset: const Offset(8, 8),
+                              blurRadius: 20,
+                            ),
                           ],
                         ),
                         child: Row(
@@ -126,39 +118,41 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                             Row(
                               children: [
                                 Container(
-                                  padding: const EdgeInsets.all(10),
+                                  padding: const EdgeInsets.all(12),
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color:
-                                        AppColors.neonPurple.withOpacity(0.1),
+                                    color: const Color(0xFF181818),
                                     border: Border.all(
-                                      color:
-                                          AppColors.neonPurple.withOpacity(0.3),
+                                      color: Colors.white.withOpacity(0.04),
                                     ),
                                   ),
                                   child: const Icon(Icons.stars_rounded,
-                                      color: AppColors.neonPurple, size: 28),
+                                      color: Color(0xFFC9A200), size: 26),
                                 ),
-                                const SizedBox(width: 16),
+                                const SizedBox(width: 18),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Your Rewards",
+                                      "REWARD POOL".toUpperCase(),
                                       style: TextStyle(
-                                        color: AppColors.subTextColor,
-                                        fontSize: 13,
+                                        color:
+                                            AppColors.white.withOpacity(0.35),
+                                        fontSize: 11,
                                         fontWeight: FontWeight.w600,
+                                        letterSpacing: 0.8,
+                                        fontFamily: 'Inter',
                                       ),
                                     ),
-                                    const SizedBox(height: 2),
+                                    const SizedBox(height: 4),
                                     Text(
                                       "${provider.reward} RBX",
                                       style: const TextStyle(
                                         color: AppColors.white,
-                                        fontSize: 24,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: 1,
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w900,
+                                        letterSpacing: -0.5,
+                                        fontFamily: 'Inter',
                                       ),
                                     ),
                                   ],
@@ -169,62 +163,68 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 50),
 
-                    // Spin Wheel Container
+                    // Spin Wheel Container (Premium Neumorphic)
                     SizedBox(
-                      height: 350,
+                      height: 360,
                       child: Center(
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
-                            // Outer glow ring
+                            // Outer Neumorphic Ring
                             Container(
-                              width: 330,
-                              height: 330,
+                              width: 340,
+                              height: 340,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 gradient: const LinearGradient(
-                                  colors: AppColors.neonGradient,
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
+                                  colors: [
+                                    Color(0xFF282828),
+                                    Color(0xFF1A1A1A)
+                                  ],
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color:
-                                        AppColors.neonPurple.withOpacity(0.3),
-                                    blurRadius: 60,
-                                    spreadRadius: 10,
+                                    color: Colors.black.withOpacity(0.5),
+                                    offset: const Offset(15, 15),
+                                    blurRadius: 35,
                                   ),
                                   BoxShadow(
-                                    color: AppColors.neonBlue.withOpacity(0.2),
-                                    blurRadius: 40,
-                                    spreadRadius: -10,
+                                    color: Colors.white.withOpacity(0.01),
+                                    offset: const Offset(-8, -8),
+                                    blurRadius: 20,
                                   ),
                                 ],
+                                border: Border.all(
+                                  color: Colors.white.withOpacity(0.04),
+                                  width: 0.35,
+                                ),
                               ),
                             ),
 
-                            // Dark inner ring
+                            // Dark Inner Ring
                             Container(
-                              width: 315,
-                              height: 315,
+                              width: 310,
+                              height: 310,
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: AppColors.surface,
+                                color: Color(0xFF151515),
                               ),
                             ),
 
                             // Actual Wheel
                             Container(
-                              width: 295,
-                              height: 295,
+                              width: 300,
+                              height: 300,
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
                               ),
                               child: FortuneWheel(
                                 onAnimationEnd: () {
-                                  HapticFeedback.vibrate(); // Strong win feel
+                                  HapticFeedback.vibrate();
                                   _showResultDialog(
                                       context,
                                       provider.items[provider.selected]
@@ -239,8 +239,8 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                                   curve: Curves.easeOutCirc,
                                 ),
                                 styleStrategy: UniformStyleStrategy(
-                                  borderColor: AppColors.surface,
-                                  borderWidth: 3,
+                                  borderColor: const Color(0xFF151515),
+                                  borderWidth: 2,
                                 ),
                                 items: [
                                   for (var i = 0;
@@ -253,28 +253,30 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                                         child: Text(
                                           provider.items[i].toString(),
                                           style: const TextStyle(
-                                            fontSize: 22,
+                                            fontSize: 20,
                                             color: AppColors.white,
-                                            fontWeight: FontWeight.w800,
+                                            fontWeight: FontWeight.w900,
                                             fontFamily: "Inter",
+                                            letterSpacing: -0.5,
                                           ),
                                         ),
                                       ),
                                       style: FortuneItemStyle(
-                                        color: segmentColors[
-                                            i % segmentColors.length],
-                                        borderColor: AppColors.surface,
-                                        borderWidth: 2,
+                                        color: i % 2 == 0
+                                            ? const Color(0xFF1F1F1F)
+                                            : const Color(0xFF282828),
+                                        borderColor: const Color(0xFF151515),
+                                        borderWidth: 1,
                                       ),
                                     ),
                                 ],
-                                indicators: <FortuneIndicator>[
+                                indicators: [
                                   FortuneIndicator(
                                     alignment: Alignment.topCenter,
                                     child: Transform.translate(
-                                      offset: const Offset(0, -15),
-                                      child: TriangleIndicator(
-                                        color: AppColors.neonGreen,
+                                      offset: const Offset(0, -10),
+                                      child: const TriangleIndicator(
+                                        color: Color(0xFFC9A200),
                                       ),
                                     ),
                                   ),
@@ -282,38 +284,38 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                               ),
                             ),
 
-                            // Center hub
+                            // Center Hub (Proper Premium)
                             Container(
-                              width: 50,
-                              height: 50,
+                              width: 54,
+                              height: 54,
                               decoration: BoxDecoration(
-                                color: AppColors.surface,
+                                color: const Color(0xFF181818),
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: AppColors.neonBlue.withOpacity(0.5),
-                                  width: 2,
+                                  color:
+                                      const Color(0xFFC9A200).withOpacity(0.35),
+                                  width: 1.5,
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: AppColors.neonBlue.withOpacity(0.3),
-                                    blurRadius: 10,
+                                    color: Colors.black.withOpacity(0.5),
+                                    blurRadius: 15,
                                   )
                                 ],
                               ),
-                              child: const Icon(Icons.bolt,
-                                  color: AppColors.neonBlue, size: 28),
+                              child: const Icon(Icons.bolt_rounded,
+                                  color: Color(0xFFC9A200), size: 28),
                             ),
                           ],
                         ),
                       ),
                     ),
 
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 50),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 40),
                       child: CommonButton(
                         title: provider.isSpinning ? "SPINNING..." : "SPIN NOW",
-                        backgroundColor: AppColors.neonGreen,
                         onPressed: provider.isSpinning
                             ? null
                             : () {
@@ -321,13 +323,13 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                               },
                       ),
                     ),
-                    const SizedBox(height: 30),
-                    const NativeAdsScreen(),
+                    const SizedBox(height: 40),
                   ],
                 ),
               );
             },
           ),
+          const BanerAdsScreen(), // Sticky Banner Ad
           // Confetti positioned at the top
           Align(
             alignment: Alignment.topCenter,
@@ -336,13 +338,11 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
               blastDirectionality: BlastDirectionality.explosive,
               shouldLoop: false,
               colors: const [
-                AppColors.neonBlue,
-                AppColors.neonPurple,
-                AppColors.neonGreen,
-                Colors.yellow,
+                Color(0xFFC9A200),
+                AppColors.white,
                 Colors.orange,
               ],
-              numberOfParticles: 35,
+              numberOfParticles: 40,
               maxBlastForce: 25,
             ),
           ),

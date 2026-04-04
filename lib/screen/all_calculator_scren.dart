@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
@@ -13,222 +12,183 @@ import '../Provider/calculator_provider.dart';
 class AllCalculatorScren extends StatelessWidget {
   const AllCalculatorScren({super.key});
 
-  // Unique accent colors for each card to match home screen style
-  static const List<Color> _cardAccents = [
-    AppColors.neonBlue,
-    AppColors.neonPurple,
-    AppColors.neonGreen,
-    AppColors.neonOrange,
-    AppColors.neonPink,
-    Color(0xFF6366F1),
-    Color(0xFF0EA5E9),
-    Color(0xFFEC4899),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: const CommonAppBar(
         title: "All Calculator",
+        subtitle: "ROBOX COUNTERS",
         showBackButton: true,
       ),
-      body: Consumer<CalculatorProvider>(
-        builder: (context, calculatorProvider, child) {
-          final calculators = calculatorProvider.calculators;
+      body: Column(
+        children: [
+          Expanded(
+            child: Consumer<CalculatorProvider>(
+              builder: (context, calculatorProvider, child) {
+                final calculators = calculatorProvider.calculators;
 
-          final chunks = <List<CalculatorModel>>[];
-          for (var i = 0; i < calculators.length; i += 4) {
-            final end =
-                (i + 4 < calculators.length) ? i + 4 : calculators.length;
-            chunks.add(calculators.sublist(i, end));
-          }
+                return ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(20, 10, 20, 26),
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: (calculators.length / 2).ceil(), 
+                  itemBuilder: (context, index) {
+                    int firstIndex = index * 2;
+                    int secondIndex = firstIndex + 1;
+                    
+                    if (firstIndex >= calculators.length) return null;
 
-          return ListView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: chunks.length * 2 - 1,
-            itemBuilder: (context, index) {
-              if (index.isOdd) {
-                return const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 16),
-                  child: NativeAdsScreen(),
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: _CalculatorFeatureCard(item: calculators[firstIndex]),
+                          ),
+                          const SizedBox(width: 20),
+                          Expanded(
+                            child: secondIndex < calculators.length
+                                ? _CalculatorFeatureCard(item: calculators[secondIndex])
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 );
-              }
-
-              final chunkIndex = index ~/ 2;
-              final chunk = chunks[chunkIndex];
-
-              return GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: chunk.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 1 / 1.05,
-                ),
-                itemBuilder: (context, i) {
-                  final model = chunk[i];
-                  // Calculate absolute index for color determinisng
-                  final absoluteIndex = (chunkIndex * 4) + i;
-                  final accentColor =
-                      _cardAccents[absoluteIndex % _cardAccents.length];
-
-                  return _CalculatorFeatureCard(
-                    item: model,
-                    accentColor: accentColor,
-                  );
-                },
-              );
-            },
-          );
-        },
+              },
+            ),
+          ),
+          const BanerAdsScreen(), // Sticky Banner Ad
+        ],
       ),
     );
   }
 }
 
-/// Premium gaming-style feature card for calculator screen
 class _CalculatorFeatureCard extends StatelessWidget {
   final CalculatorModel item;
-  final Color accentColor;
 
   const _CalculatorFeatureCard({
     required this.item,
-    required this.accentColor,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
-        if (item.title == "Play Game") {
-          await checkAdsAndOpenUrl(context)
-              .then((value) => log("Link opened"))
-              .catchError((error) => log("Error opening link: $error"));
-        } else {
-          await checkAdsAndOpenUrl(context)
-              .then((value) => log("Link opened"))
-              .catchError((error) => log("Error opening link: $error"));
-          Future.delayed(const Duration(seconds: 1), () {
-            navigateWithAnimation(
-              context,
-              CalculatorScreen(model: item),
-            );
-          });
-        }
+        await checkAdsAndOpenUrl(context);
+        Future.delayed(const Duration(milliseconds: 100), () {
+          navigateWithAnimation(
+            context,
+            CalculatorScreen(model: item),
+          );
+        });
       },
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.surface.withOpacity(0.6),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: accentColor.withOpacity(0.12),
-            width: 1,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: accentColor.withOpacity(0.06),
-              blurRadius: 20,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Icon + Ad tag row
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                // Icon with colored glow
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: accentColor.withOpacity(0.12),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: accentColor.withOpacity(0.2),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: accentColor.withOpacity(0.15),
-                        blurRadius: 12,
-                      ),
-                    ],
-                  ),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      item.icon,
-                      color: accentColor,
-                      width: 26,
-                      height: 26,
-                    ),
-                  ),
+      child: Stack(
+        children: [
+          Container(
+            height: 185, // Same as Home Screen Square Card
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF242424), 
+                  Color(0xFF1F1F1F), 
+                  Color(0xFF1F1F1F), 
+                ],
+                stops: [0.0, 0.4, 1.0],
+              ),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Colors.white.withOpacity(0.04),
+                width: 0.35,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.white.withOpacity(0.015),
+                  offset: const Offset(-8, -8),
+                  blurRadius: 20,
                 ),
-                if (item.isGame == true)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: accentColor.withOpacity(0.12),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: accentColor.withOpacity(0.25),
-                      ),
-                    ),
-                    child: Text(
-                      'Ad',
-                      style: TextStyle(
-                        color: accentColor,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.55),
+                  offset: const Offset(10, 10),
+                  blurRadius: 30,
+                ),
               ],
             ),
-            const Spacer(),
-            // Title
-            Text(
-              item.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: AppColors.white,
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.2,
-              ),
-            ),
-            const SizedBox(height: 4),
-            // Subtitle
-            Text(
-              item.subtitle,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppColors.subTextColor,
-                fontSize: 11,
-                height: 1.3,
-              ),
-            ),
-            const SizedBox(height: 8),
-            // Bottom accent line
-            Container(
-              height: 3,
-              width: 30,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [accentColor, accentColor.withOpacity(0.2)],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Icon Circle (Same as Home)
+                Container(
+                  width: 60,
+                  height: 60,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF181818),
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white.withOpacity(0.04), width: 1),
+                  ),
+                  padding: const EdgeInsets.all(16),
+                  child: SvgPicture.asset(
+                    item.icon,
+                    color: Colors.white,
+                  ),
                 ),
-                borderRadius: BorderRadius.circular(2),
+                const Spacer(),
+                // Text Content
+                Text(
+                  item.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: AppColors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.2,
+                    fontFamily: 'Inter',
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  item.subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppColors.white.withOpacity(0.35),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w400,
+                    height: 1.2,
+                    fontFamily: 'Inter',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          
+          // Badge (Gold Dot style for proper look)
+          Positioned(
+            top: 18,
+            right: 18,
+            child: Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                color: const Color(0xFFC9A200),
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: const Color(0xFFC9A200).withOpacity(0.4),
+                    blurRadius: 6,
+                    spreadRadius: 1,
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
