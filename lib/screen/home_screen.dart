@@ -139,11 +139,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                       width: 28,
                                       height: 28,
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFC9A200)
+                                        color: AppColors.neonPurple
                                             .withOpacity(0.12),
                                         shape: BoxShape.circle,
                                         border: Border.all(
-                                            color: const Color(0xFFC9A200)
+                                            color: AppColors.neonPurple
                                                 .withOpacity(0.35),
                                             width: 1.5),
                                       ),
@@ -151,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         child: Text(
                                           "R\$",
                                           style: TextStyle(
-                                              color: Color(0xFFC9A200),
+                                              color: AppColors.neonPurple,
                                               fontSize: 9,
                                               fontWeight: FontWeight.w900),
                                         ),
@@ -353,15 +353,15 @@ class _HomeFeatureCard extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: const Color(0xFFC9A200).withOpacity(0.12),
+          color: AppColors.neonPurple.withOpacity(0.12),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-              color: const Color(0xFFC9A200).withOpacity(0.4), width: 0.8),
+              color: AppColors.neonPurple.withOpacity(0.4), width: 0.8),
         ),
         child: const Text(
           'AD',
           style: TextStyle(
-              color: Color(0xFFC9A200),
+              color: AppColors.neonPurple,
               fontSize: 9,
               fontWeight: FontWeight.w900,
               letterSpacing: 0.5),
@@ -373,11 +373,11 @@ class _HomeFeatureCard extends StatelessWidget {
         height: 10,
         margin: const EdgeInsets.only(top: 10, right: 4),
         decoration: BoxDecoration(
-          color: const Color(0xFFC9A200),
+          color: AppColors.neonPurple,
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-                color: const Color(0xFFC9A200).withOpacity(0.4),
+                color: AppColors.neonPurple.withOpacity(0.4),
                 blurRadius: 6,
                 spreadRadius: 1),
           ],

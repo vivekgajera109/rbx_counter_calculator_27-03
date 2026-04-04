@@ -240,7 +240,7 @@ class _CommonOutlineButtonState extends State<CommonOutlineButton>
           decoration: BoxDecoration(
             color: const Color(0xFF181818),
             border: Border.all(
-              color: const Color(0xFFC9A200).withOpacity(0.35),
+              color: AppColors.neonBlue.withOpacity(0.35),
               width: 0.8,
             ),
             borderRadius: BorderRadius.circular(widget.radius ?? 14),
@@ -270,7 +270,7 @@ class _CommonOutlineButtonState extends State<CommonOutlineButton>
                     fontSize: 14,
                     color: isDisabled
                         ? AppColors.subTextColor
-                        : (widget.textColor ?? const Color(0xFFC9A200)),
+                        : (widget.textColor ?? AppColors.neonBlue),
                   ),
                 textAlign: TextAlign.center,
               ),

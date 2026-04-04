@@ -11,11 +11,12 @@ class AppColors {
   static const Color surfaceLight = Color(0xFF334155);
 
   // Neon Accents
-  static const Color neonBlue = Color(0xFF00D4FF);
-  static const Color neonPurple = Color(0xFFA855F7);
-  static const Color neonGreen = Color(0xFF00FF88);
-  static const Color neonPink = Color(0xFFFF006E);
-  static const Color neonOrange = Color(0xFFFF9F43);
+  // Neon/Gold Accents (Black & Yellow Theme)
+  static const Color neonBlue = Color(0xFFFFD300); // Now Yellow
+  static const Color neonPurple = Color(0xFFC9A200); // Now Gold
+  static const Color neonGreen = Color(0xFFFFE29A); // Now Light Yellow
+  static const Color neonPink = Color(0xFFEAB308); // Now Mustard
+  static const Color neonOrange = Color(0xFFFACC15); // Now Sunflower
   static const Color accentGold = Color(0xFFFFD300); // For currency/AD tags
 
   // Neumorphic/Soft-Touch Surface
@@ -32,10 +33,10 @@ class AppColors {
   static const Color subTextColor = Color(0xFF94A3B8);
 
   // Gradients
-  static const List<Color> neonGradient = [neonBlue, neonPurple];
-  static const List<Color> greenGradient = [Color(0xFF00FF88), Color(0xFF00D4FF)];
-  static const List<Color> purpleGradient = [Color(0xFF8B5CF6), Color(0xFFEC4899)];
-  static const List<Color> surfaceGradient = [Color(0xFF1E293B), Color(0xFF0F172A)];
+  static const List<Color> neonGradient = [Color(0xFFFFD300), Color(0xFFC9A200)];
+  static const List<Color> greenGradient = [Color(0xFFFFD300), Color(0xFFFACC15)];
+  static const List<Color> purpleGradient = [Color(0xFFEAB308), Color(0xFFC9A200)];
+  static const List<Color> surfaceGradient = [Color(0xFF1E1E1E), Color(0xFF121212)];
 }
 
 class AppTheme {

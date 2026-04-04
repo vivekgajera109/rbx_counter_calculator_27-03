@@ -190,11 +190,11 @@ class _CalculatorFeatureCard extends StatelessWidget {
               width: 10,
               height: 10,
               decoration: BoxDecoration(
-                color: const Color(0xFFC9A200),
+                color: AppColors.neonPurple,
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFC9A200).withOpacity(0.4),
+                    color: AppColors.neonPurple.withOpacity(0.4),
                     blurRadius: 6,
                     spreadRadius: 1,
                   ),

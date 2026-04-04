@@ -5,6 +5,7 @@ import 'package:rbx_counter/Provider/onboarding_provider.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 import 'package:rbx_counter/screen/home_screen.dart';
 import 'package:rbx_counter/screen/onboarding_screen.dart';
+import 'package:rbx_counter/constants/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -85,7 +86,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
-    const Color premiumGold = Color(0xFFC9A200);
+    final Color premiumGold = AppColors.neonBlue;
     
     return Scaffold(
       backgroundColor: Colors.black, // Pure black for cinematic depth

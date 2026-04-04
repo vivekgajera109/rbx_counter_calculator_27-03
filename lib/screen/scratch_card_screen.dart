@@ -145,7 +145,7 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
                                     ),
                                     child: const Icon(
                                         Icons.monetization_on_rounded,
-                                        color: Color(0xFFC9A200),
+                                        color: AppColors.neonBlue,
                                         size: 26),
                                   ),
                                   const SizedBox(width: 18),
@@ -193,19 +193,19 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
                           color: const Color(0xFF1A1A1A),
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                              color: const Color(0xFFC9A200).withOpacity(0.25),
+                              color: AppColors.neonBlue.withOpacity(0.25),
                               width: 0.8),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(Icons.touch_app_rounded,
-                                color: Color(0xFFC9A200), size: 16),
+                                color: AppColors.neonBlue, size: 16),
                             const SizedBox(width: 10),
                             Text(
                               "RUB THE FOIL TO SCRATCH".toUpperCase(),
                               style: const TextStyle(
-                                color: Color(0xFFC9A200),
+                                color: AppColors.neonBlue,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 1.0,
@@ -234,7 +234,7 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
                 blastDirectionality: BlastDirectionality.explosive,
                 shouldLoop: false,
                 colors: const [
-                  Color(0xFFC9A200),
+                  AppColors.neonBlue,
                   AppColors.white,
                   Colors.orange,
                 ],
@@ -279,7 +279,7 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
           border: Border.all(
-              color: const Color(0xFFC9A200).withOpacity(0.15), width: 1.0),
+              color: AppColors.neonBlue.withOpacity(0.15), width: 1.0),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(22),
@@ -311,7 +311,7 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
                 gradient: provider.lastSuccess
                     ? LinearGradient(
                         colors: [
-                          const Color(0xFFC9A200).withOpacity(0.08),
+                          AppColors.neonBlue.withOpacity(0.08),
                           const Color(0xFF111111),
                         ],
                         begin: Alignment.topLeft,
@@ -330,7 +330,7 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
                       letterSpacing: 4,
                       fontWeight: FontWeight.w900,
                       color: provider.lastSuccess
-                          ? const Color(0xFFC9A200)
+                          ? AppColors.neonBlue
                           : AppColors.white.withOpacity(0.15),
                       fontSize: provider.lastSuccess ? 32 : 24,
                     ),

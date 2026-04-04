@@ -115,15 +115,14 @@ class QuizScreen extends StatelessWidget {
                               shape: BoxShape.circle,
                               color: const Color(0xFF181818),
                               border: Border.all(
-                                  color:
-                                      const Color(0xFFC9A200).withOpacity(0.3),
+                                  color: AppColors.neonPurple.withOpacity(0.3),
                                   width: 2),
                             ),
                             child: Center(
                               child: Text(
                                 "${((provider.currentIndex + 1) / provider.questions.length * 100).toInt()}%",
-                                style: const TextStyle(
-                                  color: Color(0xFFC9A200),
+                                style: TextStyle(
+                                  color: AppColors.neonPurple,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w900,
                                   fontFamily: 'Inter',
@@ -175,14 +174,14 @@ class QuizScreen extends StatelessWidget {
                                   color: const Color(0xFF181818),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                      color: const Color(0xFFC9A200)
+                                      color: AppColors.neonPurple
                                           .withOpacity(0.2),
                                       width: 0.8),
                                 ),
-                                child: const Text(
+                                child: Text(
                                   "CHALLENGE",
                                   style: TextStyle(
-                                    color: Color(0xFFC9A200),
+                                    color: AppColors.neonPurple,
                                     fontSize: 10,
                                     fontWeight: FontWeight.w900,
                                     letterSpacing: 2.0,

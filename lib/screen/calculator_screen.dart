@@ -173,7 +173,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                           border: InputBorder.none,
                           suffixText: widget.model.from.toUpperCase(),
                           suffixStyle: const TextStyle(
-                            color: Color(0xFFC9A200),
+                            color: AppColors.neonPurple,
                             fontSize: 14,
                             fontWeight: FontWeight.w900,
                           ),
@@ -205,7 +205,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                           color: const Color(0xFF1E1E1E),
                           borderRadius: BorderRadius.circular(30),
                           border: Border.all(
-                            color: const Color(0xFFC9A200).withOpacity(0.1),
+                            color: AppColors.neonPurple.withOpacity(0.1),
                             width: 1,
                           ),
                           boxShadow: [
@@ -248,7 +248,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                                       return Text(
                                         value.toStringAsFixed(1),
                                         style: const TextStyle(
-                                          color: Color(0xFFC9A200),
+                                          color: AppColors.neonPurple,
                                           fontSize: 48,
                                           fontWeight: FontWeight.w900,
                                           letterSpacing: -1.0,
@@ -262,7 +262,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                                   Text(
                                     widget.model.to.toUpperCase(),
                                     style: const TextStyle(
-                                      color: Color(0xFFC9A200),
+                                      color: AppColors.neonPurple,
                                       fontSize: 18,
                                       fontWeight: FontWeight.w800,
                                     ),

@@ -129,7 +129,7 @@ class _OnboardingCard extends StatelessWidget {
               page.imageAsset,
               fit: BoxFit.contain,
               colorFilter: const ColorFilter.mode(
-                Color(0xFFC9A200),
+                AppColors.neonBlue,
                 BlendMode.srcIn,
               ),
             ),
@@ -169,11 +169,11 @@ class _OnboardingCard extends StatelessWidget {
                   width: 40,
                   height: 3,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFC9A200),
+                    color: AppColors.neonPurple,
                     borderRadius: BorderRadius.circular(2),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFC9A200).withOpacity(0.3),
+                        color: AppColors.neonBlue.withOpacity(0.3),
                         blurRadius: 6,
                       ),
                     ],
@@ -260,7 +260,7 @@ class _PremiumActionButtonState extends State<_PremiumActionButton>
           padding: const EdgeInsets.symmetric(vertical: 20),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFFD4AF37), Color(0xFFC9A200)],
+              colors: [AppColors.neonBlue, AppColors.neonPurple],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
@@ -271,7 +271,7 @@ class _PremiumActionButtonState extends State<_PremiumActionButton>
             ),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFC9A200).withOpacity(0.35),
+                color: AppColors.neonBlue.withOpacity(0.35),
                 blurRadius: 20,
                 offset: const Offset(0, 10),
                 spreadRadius: -2,
@@ -321,7 +321,7 @@ class _DotIndicator extends StatelessWidget {
         boxShadow: isActive
             ? [
                 BoxShadow(
-                  color: const Color(0xFFC9A200).withOpacity(0.4),
+                  color: AppColors.neonBlue.withOpacity(0.4),
                   blurRadius: 8,
                 )
               ]

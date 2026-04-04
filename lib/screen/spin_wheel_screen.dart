@@ -136,7 +136,7 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                                       ),
                                     ),
                                     child: const Icon(Icons.stars_rounded,
-                                        color: Color(0xFFC9A200), size: 26),
+                                        color: AppColors.neonBlue, size: 26),
                                   ),
                                   const SizedBox(width: 18),
                                   Column(
@@ -286,7 +286,7 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                                       child: Transform.translate(
                                         offset: const Offset(0, -10),
                                         child: const TriangleIndicator(
-                                          color: Color(0xFFC9A200),
+                                          color: AppColors.neonBlue,
                                         ),
                                       ),
                                     ),
@@ -302,7 +302,7 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                                   color: const Color(0xFF181818),
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: const Color(0xFFC9A200)
+                                    color: AppColors.neonBlue
                                         .withOpacity(0.35),
                                     width: 1.5,
                                   ),
@@ -314,7 +314,7 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
                                   ],
                                 ),
                                 child: const Icon(Icons.bolt_rounded,
-                                    color: Color(0xFFC9A200), size: 28),
+                                    color: AppColors.neonBlue, size: 28),
                               ),
                             ],
                           ),
