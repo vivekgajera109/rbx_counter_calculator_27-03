@@ -23,6 +23,7 @@ class AllCalculatorScren extends StatelessWidget {
       ),
       body: Column(
         children: [
+          const BanerAdsScreen(), // Top Banner Ad
           Expanded(
             child: Consumer<CalculatorProvider>(
               builder: (context, calculatorProvider, child) {
@@ -31,11 +32,11 @@ class AllCalculatorScren extends StatelessWidget {
                 return ListView.builder(
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 26),
                   physics: const BouncingScrollPhysics(),
-                  itemCount: (calculators.length / 2).ceil(), 
+                  itemCount: (calculators.length / 2).ceil(),
                   itemBuilder: (context, index) {
                     int firstIndex = index * 2;
                     int secondIndex = firstIndex + 1;
-                    
+
                     if (firstIndex >= calculators.length) return null;
 
                     return Padding(
@@ -43,12 +44,14 @@ class AllCalculatorScren extends StatelessWidget {
                       child: Row(
                         children: [
                           Expanded(
-                            child: _CalculatorFeatureCard(item: calculators[firstIndex]),
+                            child: _CalculatorFeatureCard(
+                                item: calculators[firstIndex]),
                           ),
                           const SizedBox(width: 20),
                           Expanded(
                             child: secondIndex < calculators.length
-                                ? _CalculatorFeatureCard(item: calculators[secondIndex])
+                                ? _CalculatorFeatureCard(
+                                    item: calculators[secondIndex])
                                 : const SizedBox.shrink(),
                           ),
                         ],
@@ -59,7 +62,7 @@ class AllCalculatorScren extends StatelessWidget {
               },
             ),
           ),
-          const BanerAdsScreen(), // Sticky Banner Ad
+          const BanerAdsScreen(), // Double Stack: Banner
         ],
       ),
     );
@@ -95,9 +98,9 @@ class _CalculatorFeatureCard extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFF242424), 
-                  Color(0xFF1F1F1F), 
-                  Color(0xFF1F1F1F), 
+                  Color(0xFF242424),
+                  Color(0xFF1F1F1F),
+                  Color(0xFF1F1F1F),
                 ],
                 stops: [0.0, 0.4, 1.0],
               ),
@@ -129,7 +132,8 @@ class _CalculatorFeatureCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0xFF181818),
                     shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white.withOpacity(0.04), width: 1),
+                    border: Border.all(
+                        color: Colors.white.withOpacity(0.04), width: 1),
                   ),
                   padding: const EdgeInsets.all(16),
                   child: SvgPicture.asset(
@@ -167,7 +171,7 @@ class _CalculatorFeatureCard extends StatelessWidget {
               ],
             ),
           ),
-          
+
           // Badge (Gold Dot style for proper look)
           Positioned(
             top: 18,

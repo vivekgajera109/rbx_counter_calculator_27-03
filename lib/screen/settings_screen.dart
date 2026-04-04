@@ -16,7 +16,7 @@ class SettingScreen extends StatelessWidget {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const BanerAdsScreen(),
+          const BanerAdsScreen(), // Double Stack: Banner
         ],
       ),
       appBar: const CommonAppBar(
@@ -28,6 +28,7 @@ class SettingScreen extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         child: Column(
           children: [
+            const BanerAdsScreen(), // Top Banner Ad
             const SizedBox(height: 20),
             TitelCard(
               onTap: () async {

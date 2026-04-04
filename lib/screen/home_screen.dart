@@ -65,6 +65,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 }
               }
 
+              listWidgets.insert(
+                  4,
+                  const Padding(
+                    padding: EdgeInsets.only(top: 12, bottom: 24),
+                    child: NativeAdsScreen(),
+                  ));
+
               listWidgets.add(const Padding(
                 padding: EdgeInsets.only(top: 12, bottom: 40),
                 child: NativeAdsScreen(),
@@ -75,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     // ===== FIXED (STICKY) HEADER =====
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -200,7 +207,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                     ),
-                    const BanerAdsScreen(), // Sticky Banner Ad
+
+                    const BanerAdsScreen(), // Double Stack: Banner
                   ],
                 ),
               );

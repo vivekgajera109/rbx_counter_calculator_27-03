@@ -25,158 +25,170 @@ class MemeScreen extends StatelessWidget {
               bottomNavigationBar: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const BanerAdsScreen(),
+                  const BanerAdsScreen(), // Double Stack: Banner
                 ],
               ),
-              body: ListView.builder(
-                itemCount: provider.memes.length,
-                physics: const BouncingScrollPhysics(),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                itemBuilder: (context, index) {
-                  if ((index + 1) % 4 == 0) {
-                    return const Padding(
-                      padding: EdgeInsets.only(bottom: 24.0),
-                      child: BanerAdsScreen(),
-                    );
-                  }
-                  final meme = provider.memes[index];
-                  return Container(
-                    margin: const EdgeInsets.only(bottom: 24),
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
-                      ),
-                      borderRadius: BorderRadius.circular(26),
-                      border: Border.all(
-                        color: Colors.white.withOpacity(0.04),
-                        width: 0.35,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.4),
-                          offset: const Offset(8, 8),
-                          blurRadius: 20,
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(22),
-                          child: Row(
+              body: Column(
+                children: [
+                  const BanerAdsScreen(), // Top Banner Ad
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: provider.memes.length,
+                      physics: const BouncingScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 10),
+                      itemBuilder: (context, index) {
+                        if ((index + 1) % 2 == 0) {
+                          return const Padding(
+                            padding: EdgeInsets.only(bottom: 24.0),
+                            child:
+                                NativeAdsScreen(), // Inline Ad (High Frequency)
+                          );
+                        }
+                        final meme = provider.memes[index];
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 24),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
+                            ),
+                            borderRadius: BorderRadius.circular(26),
+                            border: Border.all(
+                              color: Colors.white.withOpacity(0.04),
+                              width: 0.35,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.4),
+                                offset: const Offset(8, 8),
+                                blurRadius: 20,
+                              ),
+                            ],
+                          ),
+                          child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              // Meme icon (Clean Circle)
-                              Container(
-                                width: 54,
-                                height: 54,
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF181818),
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                      color: Colors.white.withOpacity(0.04),
-                                      width: 1),
-                                ),
-                                child: const Center(
-                                  child: Icon(
-                                    Icons.sentiment_very_satisfied_rounded,
-                                    color: AppColors.white,
-                                    size: 26,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 18),
-                              Expanded(
-                                child: Column(
+                              Padding(
+                                padding: const EdgeInsets.all(22),
+                                child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      meme.title.toUpperCase(),
-                                      style: const TextStyle(
-                                        color: AppColors.white,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w800,
-                                        letterSpacing: -0.2,
-                                        fontFamily: 'Inter',
+                                    // Meme icon (Clean Circle)
+                                    Container(
+                                      width: 54,
+                                      height: 54,
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFF181818),
+                                        shape: BoxShape.circle,
+                                        border: Border.all(
+                                            color:
+                                                Colors.white.withOpacity(0.04),
+                                            width: 1),
+                                      ),
+                                      child: const Center(
+                                        child: Icon(
+                                          Icons
+                                              .sentiment_very_satisfied_rounded,
+                                          color: AppColors.white,
+                                          size: 26,
+                                        ),
                                       ),
                                     ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      meme.description,
-                                      style: TextStyle(
-                                        color: AppColors.white.withOpacity(0.4),
-                                        fontSize: 13,
-                                        height: 1.4,
-                                        fontWeight: FontWeight.w400,
-                                        fontFamily: 'Inter',
+                                    const SizedBox(width: 18),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            meme.title.toUpperCase(),
+                                            style: const TextStyle(
+                                              color: AppColors.white,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w800,
+                                              letterSpacing: -0.2,
+                                              fontFamily: 'Inter',
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Text(
+                                            meme.description,
+                                            style: TextStyle(
+                                              color: AppColors.white
+                                                  .withOpacity(0.4),
+                                              fontSize: 13,
+                                              height: 1.4,
+                                              fontWeight: FontWeight.w400,
+                                              fontFamily: 'Inter',
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
+
+                              // Share Bar Footer (Subtle)
+                              Container(
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.02),
+                                  borderRadius: const BorderRadius.vertical(
+                                      bottom: Radius.circular(26)),
+                                ),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 22, vertical: 14),
+                                child: GestureDetector(
+                                  onTap: () {
+                                    final String content =
+                                        "${meme.title}\n\n${meme.description}";
+                                    Share.share(
+                                      content,
+                                      subject: meme.title,
+                                    );
+                                  },
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        "Share Meme".toUpperCase(),
+                                        style: TextStyle(
+                                          color: const Color(0xFFC9A200)
+                                              .withOpacity(0.9),
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w800,
+                                          letterSpacing: 0.5,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 10),
+                                      Container(
+                                        padding: const EdgeInsets.all(7),
+                                        decoration: BoxDecoration(
+                                          color: const Color(0xFFC9A200)
+                                              .withOpacity(0.12),
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                              color: const Color(0xFFC9A200)
+                                                  .withOpacity(0.3),
+                                              width: 0.8),
+                                        ),
+                                        child: const Icon(Icons.share_rounded,
+                                            color: Color(0xFFC9A200), size: 14),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
-                        ),
-
-                        // Share Bar Footer (Subtle)
-                        Container(
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.02),
-                            borderRadius: const BorderRadius.vertical(
-                                bottom: Radius.circular(26)),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 22, vertical: 14),
-                          child: GestureDetector(
-                            onTap: () {
-                              final String content =
-                                  "${meme.title}\n\n${meme.description}";
-                              Share.share(
-                                content,
-                                subject: meme.title,
-                              );
-                            },
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                Text(
-                                  "Share Meme".toUpperCase(),
-                                  style: TextStyle(
-                                    color: const Color(0xFFC9A200)
-                                        .withOpacity(0.9),
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 0.5,
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Container(
-                                  padding: const EdgeInsets.all(7),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFC9A200)
-                                        .withOpacity(0.12),
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                        color: const Color(0xFFC9A200)
-                                            .withOpacity(0.3),
-                                        width: 0.8),
-                                  ),
-                                  child: const Icon(Icons.share_rounded,
-                                      color: Color(0xFFC9A200), size: 14),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
+                        );
+                      },
                     ),
-                  );
-                },
+                  ),
+                ],
               ),
             );
           },

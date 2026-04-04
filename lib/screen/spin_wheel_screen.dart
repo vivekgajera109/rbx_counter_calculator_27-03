@@ -75,11 +75,15 @@ class _SpinWheelScreenState extends State<SpinWheelScreen> {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const BanerAdsScreen(),
+          const BanerAdsScreen(), // Double Stack: Banner
         ],
       ),
       body: Stack(
         children: [
+          const Align(
+            alignment: Alignment.topCenter,
+            child: BanerAdsScreen(), // Top Banner Ad
+          ),
           Consumer<SpinWheelProvider>(
             builder: (context, provider, child) {
               return SingleChildScrollView(

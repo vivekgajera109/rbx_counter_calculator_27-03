@@ -73,13 +73,17 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const BanerAdsScreen(),
+          const BanerAdsScreen(), // Double Stack: Banner
         ],
       ),
       appBar: const CommonAppBar(
           title: "Scratch Card", subtitle: "WIN REWARDS", showBackButton: true),
       body: Stack(
         children: [
+          const Align(
+            alignment: Alignment.topCenter,
+            child: BanerAdsScreen(), // Top Banner Ad
+          ),
           ChangeNotifierProvider(
             create: (_) => ScratchProvider(),
             builder: (context, child) {

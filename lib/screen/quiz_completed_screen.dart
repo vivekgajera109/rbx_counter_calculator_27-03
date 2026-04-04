@@ -59,194 +59,208 @@ class _QuizCompletedScreenState extends State<QuizCompletedScreen> {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const BanerAdsScreen(),
+          const BanerAdsScreen(), // Double Stack: Banner
         ],
       ),
       body: Stack(
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40),
+          SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Score Result (Premium Neumorphic Card)
-                Container(
-                  width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 32, vertical: 45),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF282828), Color(0xFF1A1A1A)],
-                    ),
-                    borderRadius: BorderRadius.circular(36),
-                    border: Border.all(
-                      color: Colors.white.withOpacity(0.04),
-                      width: 0.35,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.5),
-                        offset: const Offset(15, 15),
-                        blurRadius: 35,
-                      ),
-                      BoxShadow(
-                        color: Colors.white.withOpacity(0.01),
-                        offset: const Offset(-8, -8),
-                        blurRadius: 20,
-                      ),
-                    ],
-                  ),
+                const BanerAdsScreen(), // Top Banner Ad
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 24.0, vertical: 30),
                   child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Trophy / Achievement Badge
-                      Container(
-                        width: 100,
-                        height: 100,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF181818),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: const Color(0xFFC9A200).withOpacity(0.2),
-                              width: 1.5),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.4),
-                              blurRadius: 15,
-                            ),
-                          ],
-                        ),
-                        child: const Center(
-                          child: Icon(
-                            Icons.emoji_events_rounded,
-                            color: Color(0xFFC9A200),
-                            size: 52,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 30),
-
-                      Text(
-                        "MISSION ACCOMPLISHED".toUpperCase(),
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 2.0,
-                          color: AppColors.white.withOpacity(0.3),
-                          fontFamily: 'Inter',
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.baseline,
-                        textBaseline: TextBaseline.alphabetic,
-                        children: [
-                          Text(
-                            "${provider.score}",
-                            style: const TextStyle(
-                              fontSize: 64,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.white,
-                              height: 1,
-                              fontFamily: 'Inter',
-                              letterSpacing: -2.0,
-                            ),
-                          ),
-                          Text(
-                            " / ${provider.questions.length}",
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xFF404040),
-                              fontFamily: 'Inter',
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 35),
-
-                      // Reward HUD (Silver/Gold Neumorphic)
+                      // Score Result (Premium Neumorphic Card)
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 22, vertical: 18),
+                            horizontal: 32, vertical: 45),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF161616),
-                          borderRadius: BorderRadius.circular(20),
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFF282828), Color(0xFF1A1A1A)],
+                          ),
+                          borderRadius: BorderRadius.circular(36),
                           border: Border.all(
-                              color: const Color(0xFFC9A200).withOpacity(0.15),
-                              width: 0.8),
+                            color: Colors.white.withOpacity(0.04),
+                            width: 0.35,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.5),
+                              offset: const Offset(15, 15),
+                              blurRadius: 35,
+                            ),
+                            BoxShadow(
+                              color: Colors.white.withOpacity(0.01),
+                              offset: const Offset(-8, -8),
+                              blurRadius: 20,
+                            ),
+                          ],
                         ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                        child: Column(
                           children: [
-                            const Icon(Icons.stars_rounded,
-                                color: Color(0xFFC9A200), size: 24),
-                            const SizedBox(width: 14),
+                            // Trophy / Achievement Badge
+                            Container(
+                              width: 100,
+                              height: 100,
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF181818),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                    color: const Color(0xFFC9A200)
+                                        .withOpacity(0.2),
+                                    width: 1.5),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.4),
+                                    blurRadius: 15,
+                                  ),
+                                ],
+                              ),
+                              child: const Center(
+                                child: Icon(
+                                  Icons.emoji_events_rounded,
+                                  color: Color(0xFFC9A200),
+                                  size: 52,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 30),
+
                             Text(
-                              "+${provider.score * 10} RBX EARNED",
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 0.8,
-                                color: AppColors.white,
+                              "MISSION ACCOMPLISHED".toUpperCase(),
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 2.0,
+                                color: AppColors.white.withOpacity(0.3),
                                 fontFamily: 'Inter',
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.baseline,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Text(
+                                  "${provider.score}",
+                                  style: const TextStyle(
+                                    fontSize: 64,
+                                    fontWeight: FontWeight.w900,
+                                    color: AppColors.white,
+                                    height: 1,
+                                    fontFamily: 'Inter',
+                                    letterSpacing: -2.0,
+                                  ),
+                                ),
+                                Text(
+                                  " / ${provider.questions.length}",
+                                  style: const TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xFF404040),
+                                    fontFamily: 'Inter',
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            const SizedBox(height: 35),
+
+                            // Reward HUD (Silver/Gold Neumorphic)
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 22, vertical: 18),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF161616),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                    color: const Color(0xFFC9A200)
+                                        .withOpacity(0.15),
+                                    width: 0.8),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.stars_rounded,
+                                      color: Color(0xFFC9A200), size: 24),
+                                  const SizedBox(width: 14),
+                                  Text(
+                                    "+${provider.score * 10} RBX EARNED",
+                                    style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: 0.8,
+                                      color: AppColors.white,
+                                      fontFamily: 'Inter',
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
                       ),
+
+                      const SizedBox(height: 50),
+
+                      // Back to Home Action
+                      GestureDetector(
+                        onTap: () {
+                          provider.resetQuiz();
+                          pushAndRemoveUntilWithAnimation(
+                              context, const HomeScreen());
+                        },
+                        child: Container(
+                          width: double.infinity,
+                          height: 64,
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
+                            ),
+                            borderRadius: BorderRadius.circular(22),
+                            border: Border.all(
+                              color: Colors.white.withOpacity(0.04),
+                              width: 0.35,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.4),
+                                offset: const Offset(8, 8),
+                                blurRadius: 20,
+                              ),
+                            ],
+                          ),
+                          child: const Center(
+                            child: Text(
+                              "DISMISS REPORT",
+                              style: TextStyle(
+                                fontFamily: "Inter",
+                                color: AppColors.white,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 14,
+                                letterSpacing: 1.5,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      const NativeAdsScreen(), // Inline Native Ad
+                      const SizedBox(height: 20),
                     ],
-                  ),
-                ),
-
-                const SizedBox(height: 50),
-
-                // Back to Home Action
-                GestureDetector(
-                  onTap: () {
-                    provider.resetQuiz();
-                    pushAndRemoveUntilWithAnimation(
-                        context, const HomeScreen());
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [Color(0xFF242424), Color(0xFF1F1F1F)],
-                      ),
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(
-                        color: Colors.white.withOpacity(0.04),
-                        width: 0.35,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.4),
-                          offset: const Offset(8, 8),
-                          blurRadius: 20,
-                        ),
-                      ],
-                    ),
-                    child: const Center(
-                      child: Text(
-                        "DISMISS REPORT",
-                        style: TextStyle(
-                          fontFamily: "Inter",
-                          color: AppColors.white,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 14,
-                          letterSpacing: 1.5,
-                        ),
-                      ),
-                    ),
                   ),
                 ),
               ],

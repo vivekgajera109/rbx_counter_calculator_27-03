@@ -21,7 +21,7 @@ class QuizScreen extends StatelessWidget {
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const BanerAdsScreen(),
+          const BanerAdsScreen(), // Double Stack: Banner
         ],
       ),
       body: Consumer<QuizProvider>(
@@ -39,6 +39,7 @@ class QuizScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const BanerAdsScreen(), // Top Banner Ad
                 const SizedBox(height: 20),
 
                 // Progress Header HUD (Neumorphic Style)
