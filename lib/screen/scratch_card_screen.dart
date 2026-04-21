@@ -253,15 +253,20 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
     return Container(
       width: 340,
       height: 300,
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E1E1E),
-        borderRadius: BorderRadius.circular(40),
+        color: const Color(0xFF1A1A1A),
+        borderRadius: BorderRadius.circular(44),
         border: Border.all(
-          color: Colors.white.withOpacity(0.08),
-          width: 0.8,
+          color: AppColors.accentGold.withOpacity(0.2),
+          width: 2.0,
         ),
         boxShadow: [
+          BoxShadow(
+            color: AppColors.accentGold.withOpacity(0.15),
+            blurRadius: 40,
+            spreadRadius: -10,
+          ),
           BoxShadow(
             color: Colors.black.withOpacity(0.5),
             offset: const Offset(0, 20),
@@ -271,15 +276,18 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(32),
         child: Scratcher(
-          // REMOVED IMAGE DEPENDENCY - Using Procedural Color
-          color: const Color(0xFF2C2C2C),
+          image: Image.asset(
+            'assets/images/scratch_cover.png',
+            fit: BoxFit.cover,
+          ),
           brushSize: 60,
           threshold: 45,
+          color: Colors.transparent, // Ensures the image is primary
           onThreshold: () {
             if (!isScratched) {
-              HapticFeedback.vibrate();
+              HapticFeedback.heavyImpact();
               setState(() => isScratched = true);
               Future.delayed(const Duration(milliseconds: 300), () {
                 _showResultDialog(context);
@@ -287,48 +295,105 @@ class _ScratchCardScreenState extends State<ScratchCardScreen> {
             }
           },
           child: Container(
-            decoration: const BoxDecoration(
-              color: Color(0xFF0D0D0D),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: provider.lastSuccess
+                    ? [const Color(0xFF2C2C2C), const Color(0xFF0F0F0F)]
+                    : [const Color(0xFF1A0000), const Color(0xFF0F0000)],
+              ),
             ),
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ShaderMask(
-                    shaderCallback: (bounds) => LinearGradient(
-                      colors: provider.lastSuccess
-                          ? [AppColors.neonBlue, AppColors.neonPurple]
-                          : [Colors.white24, Colors.white12],
-                    ).createShader(bounds),
-                    child: Text(
-                      provider.lastSuccess ? "WINNER" : "EMPTY",
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 42,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: -1,
-                      ),
+            child: Stack(
+              children: [
+                // Subtle Prize Pattern
+                Positioned.fill(
+                  child: Opacity(
+                    opacity: 0.05,
+                    child: CustomPaint(
+                      painter: _PrizePatternPainter(),
                     ),
                   ),
-                  if (provider.lastSuccess) ...[
-                    const SizedBox(height: 10),
-                    Text(
-                      "+${provider.lastReward} RBX",
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w900,
+                ),
+                Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: provider.lastSuccess
+                              ? AppColors.neonBlue.withOpacity(0.1)
+                              : Colors.red.withOpacity(0.1),
+                        ),
+                        child: Icon(
+                          provider.lastSuccess
+                              ? Icons.workspace_premium_rounded
+                              : Icons.sentiment_very_dissatisfied_rounded,
+                          color: provider.lastSuccess
+                              ? AppColors.neonBlue
+                              : Colors.redAccent,
+                          size: 48,
+                        ),
                       ),
-                    ),
-                  ],
-                ],
-              ),
+                      const SizedBox(height: 16),
+                      ShaderMask(
+                        shaderCallback: (bounds) => LinearGradient(
+                          colors: provider.lastSuccess
+                              ? [AppColors.neonBlue, Colors.white]
+                              : [Colors.white24, Colors.white12],
+                        ).createShader(bounds),
+                        child: Text(
+                          provider.lastSuccess ? "WINNER" : "EMPTY",
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 36,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: -1,
+                          ),
+                        ),
+                      ),
+                      if (provider.lastSuccess) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          "+${provider.lastReward} RBX",
+                          style: TextStyle(
+                            color: AppColors.neonBlue.withOpacity(0.9),
+                            fontSize: 20,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),
       ),
     );
   }
+}
+
+class _PrizePatternPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+
+    for (var i = 0; i < 20; i++) {
+        final x = (i * 77) % size.width;
+        final y = (i * 123) % size.height;
+        canvas.drawCircle(Offset(x, y), 20, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _ScratchBackground extends StatelessWidget {
