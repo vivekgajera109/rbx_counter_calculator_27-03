@@ -22,199 +22,169 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: ChangeNotifierProvider(
-        create: (_) => HomeProvider(),
-        builder: (context, child) {
-          return Consumer2<HomeProvider, WalletProvider>(
-            builder: (context, provider, wallet, child) {
-              final List<Widget> listWidgets = [];
-              final List<CardModel> items = provider.items;
+      backgroundColor: Colors.black, // Deep black for better contrast
+      body: Stack(
+        children: [
+          // 1. Premium Background Layer (Mesh Ambient)
+          const _PremiumBackground(),
 
-              int i = 0;
-              while (i < items.length) {
-                final bool isFullWidthItem =
-                    items[i].title == "Lucky Spin Wheel" ||
-                        items[i].title == "All Calculator";
+          // 2. Main Content
+          ChangeNotifierProvider(
+            create: (_) => HomeProvider(),
+            builder: (context, child) {
+              return Consumer2<HomeProvider, WalletProvider>(
+                builder: (context, provider, wallet, child) {
+                  final List<Widget> listWidgets = [];
+                  final List<CardModel> items = provider.items;
 
-                if (isFullWidthItem) {
-                  listWidgets.add(Padding(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    child: _HomeFeatureCard(item: items[i], isFullWidth: true),
-                  ));
-                  i++;
-                } else if (i + 1 < items.length &&
-                    items[i + 1].title != "Lucky Spin Wheel" &&
-                    items[i + 1].title != "All Calculator") {
-                  listWidgets
-                      .add(_buildCardPair(context, items[i], items[i + 1]));
-                  i += 2;
-                } else {
-                  listWidgets.add(Padding(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    child: _HomeFeatureCard(item: items[i], isFullWidth: false),
-                  ));
-                  i++;
-                }
-              }
+                  int i = 0;
+                  while (i < items.length) {
+                    final bool isFullWidthItem =
+                        items[i].title == "Lucky Spin Wheel" ||
+                            items[i].title == "All Calculator";
 
-              listWidgets.insert(
-                  4,
-                  const Padding(
-                    padding: EdgeInsets.only(top: 12, bottom: 24),
+                    if (isFullWidthItem) {
+                      listWidgets.add(Padding(
+                        padding: const EdgeInsets.only(bottom: 24),
+                        child:
+                            _HomeFeatureCard(item: items[i], isFullWidth: true),
+                      ));
+                      i++;
+                    } else if (i + 1 < items.length &&
+                        items[i + 1].title != "Lucky Spin Wheel" &&
+                        items[i + 1].title != "All Calculator") {
+                      listWidgets
+                          .add(_buildCardPair(context, items[i], items[i + 1]));
+                      i += 2;
+                    } else {
+                      listWidgets.add(Padding(
+                        padding: const EdgeInsets.only(bottom: 24),
+                        child:
+                            _HomeFeatureCard(item: items[i], isFullWidth: false),
+                      ));
+                      i++;
+                    }
+                  }
+
+                  listWidgets.insert(
+                      4,
+                      const Padding(
+                        padding: EdgeInsets.only(top: 12, bottom: 24),
+                        child: NativeAdsScreen(),
+                      ));
+
+                  listWidgets.add(const Padding(
+                    padding: EdgeInsets.only(top: 12, bottom: 40),
                     child: NativeAdsScreen(),
                   ));
 
-              listWidgets.add(const Padding(
-                padding: EdgeInsets.only(top: 12, bottom: 40),
-                child: NativeAdsScreen(),
-              ));
+                  return SafeArea(
+                    child: Column(
+                      children: [
+                        // ===== PREMIUM FIXED HEADER =====
+                        _buildHeader(context, wallet),
 
-              return SafeArea(
-                child: Column(
-                  children: [
-                    // ===== FIXED (STICKY) HEADER =====
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  "RBX CALCULATOR",
-                                  maxLines: 2,
-                                  style: TextStyle(
-                                    color: AppColors.white,
-                                    fontSize: 23,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: -0.6,
-                                    fontFamily: 'Inter',
-                                    height: 1.1,
+                        // ===== SCROLLABLE CONTENT =====
+                        Expanded(
+                          child: CustomScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            slivers: [
+                              SliverPadding(
+                                padding:
+                                    const EdgeInsets.fromLTRB(20, 10, 20, 26),
+                                sliver: SliverList(
+                                  delegate: SliverChildBuilderDelegate(
+                                    (context, index) {
+                                      if (index < listWidgets.length) {
+                                        return listWidgets[index];
+                                      }
+                                      return null;
+                                    },
+                                    childCount: listWidgets.length,
                                   ),
-                                ),
-                                Text(
-                                  "ROBOX COUNTER",
-                                  style: TextStyle(
-                                    color: AppColors.white.withOpacity(0.4),
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.w300,
-                                    letterSpacing: 1.5,
-                                    fontFamily: 'Inter',
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFF181818),
-                                  borderRadius: BorderRadius.circular(16),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.3),
-                                      offset: const Offset(4, 4),
-                                      blurRadius: 10,
-                                    ),
-                                  ],
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Container(
-                                      width: 28,
-                                      height: 28,
-                                      decoration: BoxDecoration(
-                                        color: AppColors.neonPurple
-                                            .withOpacity(0.12),
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                            color: AppColors.neonPurple
-                                                .withOpacity(0.35),
-                                            width: 1.5),
-                                      ),
-                                      child: const Center(
-                                        child: Text(
-                                          "R\$",
-                                          style: TextStyle(
-                                              color: AppColors.neonPurple,
-                                              fontSize: 9,
-                                              fontWeight: FontWeight.w900),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Text(
-                                      wallet.balance.toString(),
-                                      style: const TextStyle(
-                                          color: AppColors.white,
-                                          fontSize: 17,
-                                          fontWeight: FontWeight.w700),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 14),
-                              GestureDetector(
-                                onTap: () => navigateWithAnimation(
-                                    context, const SettingScreen()),
-                                child: SvgPicture.asset(
-                                  AppIcons.settings,
-                                  width: 23,
-                                  height: 23,
-                                  color: AppColors.white.withOpacity(0.85),
                                 ),
                               ),
                             ],
                           ),
-                        ],
-                      ),
-                    ),
+                        ),
 
-                    // ===== SCROLLABLE CONTENT =====
-                    Expanded(
-                      child: CustomScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        slivers: [
-                          SliverPadding(
-                            padding: const EdgeInsets.fromLTRB(20, 10, 20, 26),
-                            sliver: SliverList(
-                              delegate: SliverChildBuilderDelegate(
-                                (context, index) {
-                                  if (index < listWidgets.length) {
-                                    return listWidgets[index];
-                                  }
-                                  return null;
-                                },
-                                childCount: listWidgets.length,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        const BanerAdsScreen(),
+                      ],
                     ),
-
-                    const BanerAdsScreen(), // Double Stack: Banner
-                  ],
-                ),
+                  );
+                },
               );
             },
-          );
-        },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader(BuildContext context, WalletProvider wallet) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ShaderMask(
+                  shaderCallback: (bounds) => const LinearGradient(
+                    colors: [Colors.white, Color(0xFFE0E0E0)],
+                  ).createShader(bounds),
+                  child: const Text(
+                    "RBX COUNTER",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -1.0,
+                      fontFamily: 'Inter',
+                      height: 1.1,
+                    ),
+                  ),
+                ),
+                Text(
+                  "INTEL ENGINE ACTIVE",
+                  style: TextStyle(
+                    color: AppColors.neonBlue.withOpacity(0.5),
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 3.5,
+                    fontFamily: 'Inter',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          // Premium Balance Card
+          _BalanceCard(balance: wallet.balance),
+          const SizedBox(width: 14),
+          // Modern Settings Icon
+          GestureDetector(
+            onTap: () => navigateWithAnimation(context, const SettingScreen()),
+            child: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white.withOpacity(0.05),
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white.withOpacity(0.1)),
+              ),
+              child: SvgPicture.asset(
+                AppIcons.settings,
+                width: 20,
+                height: 20,
+                color: Colors.white.withOpacity(0.9),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -227,6 +197,129 @@ class _HomeScreenState extends State<HomeScreen> {
           Expanded(child: _HomeFeatureCard(item: left)),
           const SizedBox(width: 20),
           Expanded(child: _HomeFeatureCard(item: right)),
+        ],
+      ),
+    );
+  }
+}
+
+class _PremiumBackground extends StatelessWidget {
+  const _PremiumBackground();
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        // Base dark gradient
+        Container(
+          decoration: const BoxDecoration(
+            gradient: RadialGradient(
+              center: Alignment.topRight,
+              radius: 1.5,
+              colors: [Color(0xFF1A1A1A), Colors.black],
+            ),
+          ),
+        ),
+        // Subtle ambient glows
+        Positioned(
+          top: -150,
+          left: -100,
+          child: _AmbientGlow(color: AppColors.neonBlue.withOpacity(0.03)),
+        ),
+        Positioned(
+          bottom: 100,
+          right: -150,
+          child: _AmbientGlow(color: AppColors.neonPurple.withOpacity(0.02)),
+        ),
+      ],
+    );
+  }
+}
+
+class _AmbientGlow extends StatelessWidget {
+  final Color color;
+  const _AmbientGlow({required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 400,
+      height: 400,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: color,
+            blurRadius: 100,
+            spreadRadius: 50,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BalanceCard extends StatelessWidget {
+  final int balance;
+  const _BalanceCard({required this.balance});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 10, 18, 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF121212),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withOpacity(0.08)),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.neonBlue.withOpacity(0.05),
+            blurRadius: 15,
+            spreadRadius: -2,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 26,
+            height: 26,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [AppColors.neonBlue, AppColors.neonPurple],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.neonBlue.withOpacity(0.4),
+                  blurRadius: 10,
+                ),
+              ],
+            ),
+            child: const Center(
+              child: Text(
+                "R",
+                style: TextStyle(
+                  color: Colors.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            balance.toString(),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
+              fontFamily: 'Inter',
+            ),
+          ),
         ],
       ),
     );
@@ -257,50 +350,39 @@ class _HomeFeatureCard extends StatelessWidget {
       },
       child: Stack(
         children: [
-          Container(
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
             height: isFullWidth ? 120 : 185,
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              // GRADIENT SURFACE FOR "PROPER" DEPTH
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFF242424), // Lighter top-left
-                  Color(0xFF1F1F1F), // Background base
-                  Color(0xFF1F1F1F),
+                  const Color(0xFF222222),
+                  const Color(0xFF181818),
                 ],
-                stops: [0.0, 0.4, 1.0],
               ),
-              borderRadius: BorderRadius.circular(20),
-              // MICRO-BEZEL (PRO LOOK)
+              borderRadius: BorderRadius.circular(28),
               border: Border.all(
-                color: Colors.white.withOpacity(0.04), // Sharp light reflection
-                width: 0.35,
+                color: Colors.white.withOpacity(0.06),
+                width: 0.8,
               ),
               boxShadow: [
-                // Soft Light Glow (Top-Left)
                 BoxShadow(
-                  color: Colors.white.withOpacity(0.015),
-                  offset: const Offset(-8, -8),
-                  blurRadius: 20,
-                ),
-                // Precise Deep Shadow (Bottom-Right)
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.55),
-                  offset: const Offset(10, 10),
+                  color: Colors.black.withOpacity(0.4),
+                  offset: const Offset(0, 15),
                   blurRadius: 30,
+                  spreadRadius: -10,
                 ),
               ],
             ),
             child:
                 isFullWidth ? _buildHorizontalLayout() : _buildVerticalLayout(),
           ),
-
-          // Badge at the "Last" (Top Right Corner)
           Positioned(
-            top: 18,
-            right: 18,
+            top: 20,
+            right: 20,
             child: _buildBadge(),
           ),
         ],
@@ -325,25 +407,29 @@ class _HomeFeatureCard extends StatelessWidget {
         _buildIconCircle(),
         const SizedBox(width: 20),
         Expanded(child: _buildTextContent()),
-        const SizedBox(width: 40), // Space for the badge in Stack
       ],
     );
   }
 
   Widget _buildIconCircle() {
     return Container(
-      width: 60,
-      height: 60,
-      constraints: const BoxConstraints(maxWidth: 60, maxHeight: 60),
+      width: 54,
+      height: 54,
       decoration: BoxDecoration(
-        color: const Color(0xFF181818),
+        color: const Color(0xFF151515),
         shape: BoxShape.circle,
-        border: Border.all(color: Colors.white.withOpacity(0.04), width: 1),
+        border: Border.all(color: Colors.white.withOpacity(0.04), width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.3),
+            blurRadius: 8,
+          ),
+        ],
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       child: SvgPicture.asset(
         item.icon,
-        color: Colors.white,
+        color: Colors.white.withOpacity(0.9),
       ),
     );
   }
@@ -353,33 +439,38 @@ class _HomeFeatureCard extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: AppColors.neonPurple.withOpacity(0.12),
-          borderRadius: BorderRadius.circular(12),
+          gradient: LinearGradient(
+            colors: [
+              AppColors.neonPurple.withOpacity(0.15),
+              AppColors.neonPurple.withOpacity(0.05),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(10),
           border: Border.all(
-              color: AppColors.neonPurple.withOpacity(0.4), width: 0.8),
+              color: AppColors.neonPurple.withOpacity(0.3), width: 0.8),
         ),
         child: const Text(
-          'AD',
+          'PRO',
           style: TextStyle(
               color: AppColors.neonPurple,
-              fontSize: 9,
+              fontSize: 8,
               fontWeight: FontWeight.w900,
-              letterSpacing: 0.5),
+              letterSpacing: 1.0),
         ),
       );
     } else {
       return Container(
-        width: 10,
-        height: 10,
-        margin: const EdgeInsets.only(top: 10, right: 4),
+        width: 8,
+        height: 8,
         decoration: BoxDecoration(
           color: AppColors.neonPurple,
           shape: BoxShape.circle,
           boxShadow: [
             BoxShadow(
-                color: AppColors.neonPurple.withOpacity(0.4),
-                blurRadius: 6,
-                spreadRadius: 1),
+              color: AppColors.neonPurple.withOpacity(0.6),
+              blurRadius: 8,
+              spreadRadius: 1,
+            ),
           ],
         ),
       );
@@ -392,25 +483,26 @@ class _HomeFeatureCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          item.title,
+          item.title.toUpperCase(),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-              color: AppColors.white,
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.2),
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 0.5),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         Text(
           item.subtitle,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-              color: AppColors.subTextColor.withOpacity(0.4),
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-              height: 1.2),
+              color: Colors.white.withOpacity(0.35),
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.2,
+              height: 1.3),
         ),
       ],
     );
