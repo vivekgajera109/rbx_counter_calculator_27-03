@@ -15,6 +15,7 @@ import 'package:rbx_counter/Provider/wallet_provider.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/firebase_options.dart';
 import 'package:rbx_counter/helper/notification_service.dart';
+import 'package:rbx_counter/helper/background_task_helper.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
 import 'package:rbx_counter/screen/splash_screen.dart';
 
@@ -31,6 +32,8 @@ Future<void> main() async {
 
   // Initialize Notifications
   await NotificationService.initialize();
+  await BackgroundTaskHelper.initialize();
+  await BackgroundTaskHelper.schedulePeriodicTask();
 
   runApp(
     MultiProvider(

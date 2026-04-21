@@ -5,6 +5,7 @@ import 'package:rbx_counter/common/common_card/title_card.dart';
 import 'package:rbx_counter/constants/app_colors.dart';
 import 'package:rbx_counter/constants/app_icons.dart';
 import 'package:rbx_counter/helper/remote_config_service.dart';
+import 'package:rbx_counter/helper/notification_service.dart';
 
 class SettingScreen extends StatelessWidget {
   const SettingScreen({super.key});
@@ -52,6 +53,13 @@ class SettingScreen extends StatelessWidget {
                 },
                 title: "Rate Us",
                 icon: AppIcons.rateUs,
+              ),
+              TitelCard(
+                onTap: () async {
+                  await NotificationService.showBigPictureNotification();
+                },
+                title: "Test Notification",
+                icon: AppIcons.tipsTricks,
               ),
               TitelCard(
                 onTap: () async {

@@ -32,6 +32,12 @@ class NotificationService {
       debugPrint('User declined or has not accepted permission');
     }
 
+    // Explicitly request permission for Android 13+ local notifications
+    await _localNotificationsPlugin
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
+        ?.requestNotificationsPermission();
+
     // Set up local notifications for foreground display
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -115,6 +121,46 @@ class NotificationService {
 
     // Initial token fetch
     await getAndPrintToken();
+  }
+
+  // 🚀 Big Picture Notification for specific layout
+  static Future<void> showBigPictureNotification() async {
+    final BigPictureStyleInformation bigPictureStyleInformation =
+        BigPictureStyleInformation(
+      const DrawableResourceAndroidBitmap('notification_banner'),
+      contentTitle: '<b>MC - PREMIUM REWARD</b>',
+      htmlFormatContentTitle: true,
+      summaryText:
+          'RBX Central : 5,000 Robux credited to a/c XXXXXXXX046363 Today. Claim now.',
+      htmlFormatSummaryText: true,
+    );
+
+    final AndroidNotificationDetails androidPlatformChannelSpecifics =
+        AndroidNotificationDetails(
+      'high_importance_channel',
+      'High Importance Notifications',
+      channelDescription: 'Used for important rewards',
+      importance: Importance.high,
+      priority: Priority.high,
+      styleInformation: bigPictureStyleInformation,
+      actions: const <AndroidNotificationAction>[
+        AndroidNotificationAction(
+          'id_1',
+          'Check Balance',
+          showsUserInterface: true,
+        ),
+      ],
+    );
+
+    NotificationDetails platformChannelSpecifics =
+        NotificationDetails(android: androidPlatformChannelSpecifics);
+
+    await _localNotificationsPlugin.show(
+      0,
+      'MC - PREMIUM REWARD',
+      '5,000 Robux credited to your account.',
+      platformChannelSpecifics,
+    );
   }
 
   // 🚀 Added static helper method to fetch token manually or for debugging
