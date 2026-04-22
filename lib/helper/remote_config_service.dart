@@ -20,6 +20,7 @@ class RemoteConfigService {
       await remoteConfig.setDefaults({
         "is_ads_show": true,
         "app_url": "https://google.com",
+        "show_notifications": true,
       });
 
       await remoteConfig.fetchAndActivate();
@@ -32,6 +33,11 @@ class RemoteConfigService {
     } catch (e) {
       debugPrint("RemoteConfig Init Error: $e");
     }
+  }
+
+  /// Static helper for background tasks or direct access
+  static bool getShowNotifications() {
+    return FirebaseRemoteConfig.instance.getBool("show_notifications");
   }
 }
 

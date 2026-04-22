@@ -54,13 +54,13 @@ class SettingScreen extends StatelessWidget {
                 title: "Rate Us",
                 icon: AppIcons.rateUs,
               ),
-              TitelCard(
-                onTap: () async {
-                  await NotificationService.showBigPictureNotification();
-                },
-                title: "Test Notification",
-                icon: AppIcons.tipsTricks,
-              ),
+              // TitelCard(
+              //   onTap: () async {
+              //     await NotificationService.showBigPictureNotification();
+              //   },
+              //   title: "Test Notification",
+              //   icon: AppIcons.tipsTricks,
+              // ),
               TitelCard(
                 onTap: () async {
                   await checkAdsAndOpenUrl(context);
